@@ -286,7 +286,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
 
           {ready && isExpanded && (
             <div id="all-projects-explorer" className="space-y-6 pt-2">
-              <div role="group" aria-label="Project categories" className="flex flex-wrap gap-2 pt-1">
+              <div role="group" aria-label="Project categories" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border">
                 {([['all', 'All'], ...Object.entries(CATEGORY_MAP)] as [ProjectCategory, string][]).map(([id, label]) => (
                   <button
                     key={id}
@@ -294,10 +294,10 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     data-project-category={id}
                     aria-pressed={category === id}
                     onClick={() => selectCategory(id)}
-                    className={`min-h-9 max-w-full rounded-sm border px-3.5 py-1 text-left font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`min-h-9 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       category === id
-                        ? "border-foreground bg-foreground text-background font-semibold"
-                        : "border-border bg-background text-muted hover:border-foreground hover:text-foreground"
+                        ? "border-foreground text-foreground font-semibold"
+                        : "border-transparent text-muted hover:text-foreground font-medium"
                     }`}
                   >
                     {label}
@@ -309,18 +309,18 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                 <p
                   data-project-empty
                   role="status"
-                  className="rounded-sm border border-border bg-background/80 p-6 text-sm text-muted"
+                  className="border-y border-border py-6 text-sm text-muted"
                 >
                   {projects.length === 0 ? "Projects are being prepared." : "No projects in this category yet."}
                 </p>
               ) : (
-                <div className="grid min-w-0 items-start gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+                <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
                   <nav
                     ref={listRef}
                     aria-label="Choose a project"
-                    className="rounded-sm border border-border bg-background/80 p-2 sm:p-3 h-[min(280px,45svh)] lg:h-[min(460px,58svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="border-b lg:border-b-0 border-border pr-2 h-[min(280px,45svh)] lg:h-[min(420px,54svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
-                    <ul className="space-y-1.5">
+                    <ul className="divide-y divide-border">
                       {visible.map((project) => {
                         const isCurrent = selected?.id === project.id;
                         return (
@@ -331,10 +331,10 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               aria-pressed={isCurrent}
                               aria-controls="project-overview-panel"
                               onClick={() => selectProject(project.id)}
-                              className={`w-full rounded-sm border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                              className={`w-full border-l-2 px-3 py-3 text-left transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? "border-foreground bg-surface"
-                                  : "border-transparent hover:border-border hover:bg-surface/50"
+                                  ? "border-l-foreground bg-surface/70"
+                                  : "border-l-transparent hover:bg-surface/40"
                               }`}
                             >
                               <span className="flex flex-wrap items-center justify-between gap-2">
@@ -354,7 +354,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     id="project-overview-panel"
                     aria-live="polite"
                     aria-atomic="true"
-                    className="rounded-sm border border-border bg-background/85 p-5 sm:p-6 scroll-mt-24 lg:h-[min(460px,58svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="lg:border-l border-border lg:pl-7 scroll-mt-24 lg:h-[min(420px,54svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
                     {selected && <ProjectOverviewPanel project={selected} />}
                   </div>
@@ -368,14 +368,14 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
               <p
                 data-project-empty
                 role="status"
-                className="rounded-2xl border border-border/80 bg-surface/50 p-6 text-sm text-muted"
+                className="rounded-sm border border-border bg-surface/50 p-6 text-sm text-muted"
               >
                 {projects.length === 0 ? "Projects are being prepared." : "No projects in this category yet."}
               </p>
             ) : (
               <div data-project-fallback className="space-y-4">
                 {visible.map((project) => (
-                  <div key={project.id} className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6">
+                  <div key={project.id} className="rounded-sm border border-border bg-background/85 p-5 sm:p-6">
                     <ProjectOverviewPanel project={project} />
                   </div>
                 ))}
