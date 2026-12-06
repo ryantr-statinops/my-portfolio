@@ -55,12 +55,12 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [category, setCategory] = useState<ProjectCategory>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [featuredIndex, setFeaturedIndex] = useState(0);
+  const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
+  const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const visible = projectsForCategory(projects, category);
   const selected = resolveSelectedProject(visible, selectedId);
   const featuredProjects = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p): p is ProjectOverview => Boolean(p));
-  const count = featuredProjects.length || 1;
-  const currentFeatured = featuredProjects[featuredIndex % count] ?? projects[0];
+  const activeFeaturedId = pinnedFeaturedId ?? hoveredFeaturedId;
 
   useEffect(() => {
     setReady(true);
@@ -106,7 +106,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   }
 
   return (
-    <section id="projects" data-project-hub aria-labelledby="project-hub-title" className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section id="projects" data-project-hub aria-labelledby="project-hub-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <span id="intelligence-hub" aria-hidden="true" className="absolute left-0 top-0" />
       <div className="w-full space-y-6 sm:space-y-8">
         <header className="space-y-2">
@@ -121,93 +121,125 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
           </p>
         </header>
 
-        {/* Featured Work Showcase - Compact Flagship Card */}
-        {currentFeatured && (
+        {/* Featured Work — Minimalist Editorial Index Accordion */}
+        {featuredProjects.length > 0 && (
           <div className="space-y-3">
-            <div className="flex items-center justify-between">
+            <div className="flex items-baseline justify-between gap-4">
               <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                 Featured Work
               </h3>
-              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-foreground">Flagship Spotlight</span>
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+                Hover or tap to inspect
+              </span>
             </div>
 
-            <article className="group relative overflow-hidden rounded-sm border border-border bg-background/85 p-5 sm:p-6 transition-colors hover:border-foreground/50">
-              {/* Header: Category + Flagship tag + Status + Interactive Tab Navigation */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
-                    {CATEGORY_MAP[currentFeatured.category]}
-                  </span>
-                  <span className="rounded-sm border border-border bg-surface px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
-                    FLAGSHIP 0{featuredIndex + 1}
-                  </span>
-                  <ProjectStatusBadge status={currentFeatured.status} />
-                </div>
+            <div
+              className="divide-y divide-border border-y border-border"
+              onMouseLeave={() => setHoveredFeaturedId(null)}
+            >
+              {featuredProjects.map((project, idx) => {
+                const isOpen = activeFeaturedId === project.id;
+                const isPinned = pinnedFeaturedId === project.id;
 
-                {/* Tab Navigation Pill Switcher */}
-                <div
-                  className="flex items-center gap-1 rounded-sm border border-border bg-surface/60 p-0.5"
-                  role="tablist"
-                  aria-label="Featured projects navigation"
-                >
-                  {featuredProjects.map((p, idx) => (
+                return (
+                  <article
+                    key={project.id}
+                    onMouseEnter={() => setHoveredFeaturedId(project.id)}
+                    className="transition-colors duration-200"
+                  >
                     <button
-                      key={p.id}
                       type="button"
-                      role="tab"
-                      aria-selected={idx === featuredIndex}
-                      aria-label={`Show ${p.title}`}
-                      onClick={() => setFeaturedIndex(idx)}
-                      className={`rounded-sm px-2.5 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer ${
-                        idx === featuredIndex
-                          ? "bg-foreground text-background font-semibold"
-                          : "text-muted hover:text-foreground"
+                      aria-expanded={isOpen}
+                      onFocus={() => setHoveredFeaturedId(project.id)}
+                      onBlur={() => setHoveredFeaturedId(null)}
+                      onClick={() => {
+                        setPinnedFeaturedId((prev) => (prev === project.id ? null : project.id));
+                      }}
+                      className="w-full flex items-center justify-between gap-4 py-3.5 sm:py-4 text-left group cursor-pointer"
+                    >
+                      <div className="min-w-0 flex items-baseline gap-3 sm:gap-4">
+                        <span className="font-mono text-[11px] text-muted shrink-0">
+                          0{idx + 1}
+                        </span>
+                        <h4 className="font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground truncate">
+                          {project.title}
+                        </h4>
+                      </div>
+
+                      <div className="shrink-0 flex items-center gap-3">
+                        <span className="hidden sm:inline font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                          {CATEGORY_MAP[project.category]}
+                        </span>
+                        {isPinned && (
+                          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-foreground" />
+                        )}
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className={`h-3.5 w-3.5 text-muted transition-transform duration-[260ms] group-hover:text-foreground ${
+                            isOpen ? "rotate-90 text-foreground" : ""
+                          }`}
+                        >
+                          <path d="M9 6l6 6-6 6" />
+                        </svg>
+                      </div>
+                    </button>
+
+                    <div
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+                        isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
                       }`}
                     >
-                      0{idx + 1}<span className="hidden sm:inline"> {p.title.split(" ")[0]}</span>
-                    </button>
-                  ))}
-                </div>
-              </div>
+                      <div className="overflow-hidden">
+                        <div className="pb-5 pt-1 pl-7 sm:pl-8 space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="sm:hidden font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                                {CATEGORY_MAP[project.category]}
+                              </span>
+                              <ProjectStatusBadge status={project.status} />
+                            </div>
+                            <a
+                              href={project.links.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              tabIndex={isOpen ? 0 : -1}
+                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
+                            >
+                              View repository <span aria-hidden="true">↗</span>
+                              <span className="sr-only"> (opens in a new tab)</span>
+                            </a>
+                          </div>
 
-              {/* Animated Content Body */}
-              <div
-                key={currentFeatured.id}
-                className="pt-4 space-y-3 transition-all duration-300 ease-out animate-in fade-in"
-              >
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                  <h3 className="font-serif text-2xl sm:text-[1.65rem] font-medium tracking-tight text-foreground">
-                    {currentFeatured.title}
-                  </h3>
-                  <a
-                    href={currentFeatured.links.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-sm bg-foreground px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-                  >
-                    View repository <span aria-hidden="true">↗</span>
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                </div>
+                          <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-2xl">
+                            {project.description}
+                          </p>
 
-                <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-2xl">
-                  {currentFeatured.description}
-                </p>
-
-                {currentFeatured.stack.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 pt-0.5">
-                    {currentFeatured.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-muted"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </article>
+                          {project.stack.length > 0 && (
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.stack.map((tech) => (
+                                <span
+                                  key={tech}
+                                  className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-muted"
+                                >
+                                  {tech}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         )}
 
