@@ -1,5 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 
+let activeThemeTransition: ViewTransition | null = null;
+
 type Props = {
   id: string;
   variant?: "sound" | "default";
@@ -52,9 +54,13 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       Math.max(y, window.innerHeight - y),
     );
 
+    activeThemeTransition?.skipTransition();
+    root.classList.add("theme-transitioning");
+
     const transition = document.startViewTransition(() => {
       applyTheme();
     });
+    activeThemeTransition = transition;
 
     void transition.ready.then(() => {
       root.animate(
@@ -70,6 +76,13 @@ export default function ThemeToggle({ id, className = "" }: Props) {
           pseudoElement: "::view-transition-new(root)",
         },
       );
+    });
+
+    void transition.finished.finally(() => {
+      if (activeThemeTransition === transition) {
+        activeThemeTransition = null;
+        root.classList.remove("theme-transitioning");
+      }
     });
   }
 
