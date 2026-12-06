@@ -10,25 +10,27 @@ type Props = {
   defaultExpanded?: boolean;
 };
 
-function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
+const LINE_SLIDE_DURATION_MS = 420;
+
+function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOverview; baseDelayMs?: number }) {
   return (
     <article data-project-overview className="min-w-0 space-y-4 break-words">
       <div
         className="animate-editorial-rise flex flex-wrap items-center justify-between gap-3"
-        style={{ animationDelay: "0ms" }}
+        style={{ animationDelay: `${baseDelayMs}ms` }}
       >
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{CATEGORY_MAP[project.category]}</p>
         <ProjectStatusBadge status={project.status} />
       </div>
       <h3
         className="animate-editorial-mask font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground"
-        style={{ animationDelay: "120ms" }}
+        style={{ animationDelay: `${baseDelayMs + 120}ms` }}
       >
         {project.title}
       </h3>
       <p
         className="animate-editorial-rise whitespace-pre-line text-xs sm:text-sm leading-relaxed text-muted"
-        style={{ animationDelay: "260ms" }}
+        style={{ animationDelay: `${baseDelayMs + 260}ms` }}
       >
         {project.description}
       </p>
@@ -38,14 +40,14 @@ function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
             <li
               key={`${technology}-${index}`}
               className="animate-editorial-rise max-w-full rounded-sm border border-border bg-surface/60 px-2.5 py-0.5 font-sans text-[11px] text-muted transition-colors hover:border-foreground hover:text-foreground"
-              style={{ animationDelay: `${380 + Math.min(index, 7) * 55}ms` }}
+              style={{ animationDelay: `${baseDelayMs + 380 + Math.min(index, 7) * 55}ms` }}
             >
               {technology}
             </li>
           ))}
         </ul>
       )}
-      <div className="animate-editorial-rise pt-2" style={{ animationDelay: "520ms" }}>
+      <div className="animate-editorial-rise pt-2" style={{ animationDelay: `${baseDelayMs + 520}ms` }}>
         <a
           href={project.links.github}
           target="_blank"
@@ -70,6 +72,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [category, setCategory] = useState<ProjectCategory>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [hasSwitchedProject, setHasSwitchedProject] = useState(false);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
@@ -132,6 +135,9 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   }, [ready, isExpanded, category, selected?.id]);
 
   function selectProject(id: string) {
+    if (id !== selected?.id) {
+      setHasSwitchedProject(true);
+    }
     setSelectedId(id);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       requestAnimationFrame(() => panelRef.current?.scrollIntoView({
@@ -144,7 +150,11 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
 
   function selectCategory(next: ProjectCategory) {
     const nextProjects = projectsForCategory(projects, next);
-    setSelectedId(resolveSelectedProject(nextProjects, selected?.id ?? null)?.id ?? null);
+    const nextSelectedId = resolveSelectedProject(nextProjects, selected?.id ?? null)?.id ?? null;
+    if (nextSelectedId !== selected?.id) {
+      setHasSwitchedProject(true);
+    }
+    setSelectedId(nextSelectedId);
     setCategory(next);
   }
 
@@ -414,7 +424,13 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     aria-atomic="true"
                     className="lg:border-l border-border lg:pl-7 scroll-mt-24 lg:h-[min(420px,54svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
-                    {selected && <ProjectOverviewPanel key={selected.id} project={selected} />}
+                    {selected && (
+                      <ProjectOverviewPanel
+                        key={selected.id}
+                        project={selected}
+                        baseDelayMs={hasSwitchedProject ? LINE_SLIDE_DURATION_MS : 0}
+                      />
+                    )}
                   </div>
                 </div>
               )}
