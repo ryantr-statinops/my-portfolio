@@ -1,9 +1,9 @@
 /* Shared information surfaces. Layout and typography belong to the caller. */
 :root {
-  --box-radius: 0.875rem;
-  --box-border: color-mix(in srgb, var(--border) 70%, transparent);
-  --box-background: rgb(var(--background-rgb) / 0.7);
-  --box-blur: 16px;
+  --box-radius: 0.125rem;
+  --box-border: color-mix(in srgb, var(--border) 85%, transparent);
+  --box-background: rgb(var(--background-rgb) / 0.88);
+  --box-blur: 10px;
   --box-padding: 1.25rem;
   --box-padding-compact: 0.75rem;
   --box-padding-filter: 1rem;
@@ -38,7 +38,7 @@
 
   .nav-control {
     min-height: 2.75rem;
-    border-radius: calc(var(--box-radius) - 0.5rem);
+    border-radius: var(--box-radius);
     color: var(--foreground);
   }
 
@@ -53,7 +53,7 @@
   .navbar-compact .nav-section-link {
     min-height: 1.75rem;
     padding-inline: 0.5rem;
-    border-radius: 0.375rem;
+    border-radius: var(--box-radius);
   }
 
   .nav-control:hover {

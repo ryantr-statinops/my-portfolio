@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/plus-jakarta-sans";
 @import "./boxes.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -30,6 +32,8 @@
   --color-success: var(--success);
   --color-muted: var(--muted);
 
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono Local", "MesloLGS NF", "Meslo Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -98,11 +102,11 @@
 
 @layer base {
   body {
-    @apply bg-background text-foreground font-mono antialiased selection:bg-accent/30;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-foreground/15;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold tracking-tight text-foreground;
+    @apply font-semibold tracking-tight text-foreground;
   }
 }
 
