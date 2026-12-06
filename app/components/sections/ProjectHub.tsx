@@ -137,7 +137,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
               className="divide-y divide-border border-y border-border"
               onMouseLeave={() => setHoveredFeaturedId(null)}
             >
-              {featuredProjects.map((project, idx) => {
+              {featuredProjects.map((project) => {
                 const isOpen = activeFeaturedId === project.id;
                 const isPinned = pinnedFeaturedId === project.id;
 
@@ -157,14 +157,9 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                       }}
                       className="w-full flex items-center justify-between gap-4 py-3.5 sm:py-4 text-left group cursor-pointer"
                     >
-                      <div className="min-w-0 flex items-baseline gap-3 sm:gap-4">
-                        <span className="font-mono text-[11px] text-muted shrink-0">
-                          0{idx + 1}
-                        </span>
-                        <h4 className="font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground truncate">
-                          {project.title}
-                        </h4>
-                      </div>
+                      <h4 className="min-w-0 font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground truncate">
+                        {project.title}
+                      </h4>
 
                       <div className="shrink-0 flex items-center gap-3">
                         <span className="hidden sm:inline font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
@@ -197,7 +192,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="pb-5 pt-1 pl-7 sm:pl-8 space-y-3">
+                        <div className="pb-5 pt-1 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
                               <span className="sm:hidden font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
