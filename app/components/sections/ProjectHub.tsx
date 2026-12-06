@@ -50,6 +50,7 @@ const FEATURED_IDS = ["factorsbt", "lattice-terminal", "fundamental-ranking-lab"
 
 export default function ProjectHub({ projects, defaultExpanded = false }: Props) {
   const listRef = useRef<HTMLElement>(null);
+  const listInnerRef = useRef<HTMLUListElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
@@ -57,6 +58,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
+  const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
   const visible = projectsForCategory(projects, category);
   const selected = resolveSelectedProject(visible, selectedId);
   const featuredProjects = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p): p is ProjectOverview => Boolean(p));
@@ -87,6 +89,33 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
     if (item.top < viewport.top) list.scrollTop -= viewport.top - item.top;
     else if (item.bottom > viewport.bottom) list.scrollTop += item.bottom - viewport.bottom;
   }, [ready, category, selected?.id]);
+
+  useEffect(() => {
+    const ul = listInnerRef.current;
+    if (!ul) {
+      setIndicatorStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      return;
+    }
+
+    const syncIndicator = () => {
+      const activeBtn = ul.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!activeBtn) {
+        setIndicatorStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+        return;
+      }
+      setIndicatorStyle({
+        top: activeBtn.offsetTop,
+        height: activeBtn.offsetHeight,
+        visible: true,
+      });
+    };
+
+    syncIndicator();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(syncIndicator);
+    observer.observe(ul);
+    return () => observer.disconnect();
+  }, [ready, isExpanded, category, selected?.id]);
 
   function selectProject(id: string) {
     setSelectedId(id);
@@ -324,7 +353,17 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     aria-label="Choose a project"
                     className="border-b lg:border-b-0 border-border pr-2 h-[min(280px,45svh)] lg:h-[min(420px,54svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
-                    <ul className="divide-y divide-border">
+                    <div className="relative">
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-0 top-0 z-10 w-0.5 bg-foreground transition-[transform,height,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                        style={{
+                          transform: `translateY(${indicatorStyle.top}px)`,
+                          height: `${indicatorStyle.height}px`,
+                          opacity: indicatorStyle.visible ? 1 : 0,
+                        }}
+                      />
+                      <ul ref={listInnerRef} className="divide-y divide-border">
                       {visible.map((project) => {
                         const isCurrent = selected?.id === project.id;
                         return (
@@ -335,10 +374,10 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               aria-pressed={isCurrent}
                               aria-controls="project-overview-panel"
                               onClick={() => selectProject(project.id)}
-                              className={`w-full border-l-2 px-3 py-3 text-left transition-colors cursor-pointer ${
+                              className={`w-full pl-3.5 pr-3 py-3 text-left transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? "border-l-foreground bg-surface/70"
-                                  : "border-l-transparent hover:bg-surface/40"
+                                  ? "bg-surface/70"
+                                  : "hover:bg-surface/40"
                               }`}
                             >
                               <span className="flex flex-wrap items-center justify-between gap-2">
@@ -351,7 +390,8 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                           </li>
                         );
                       })}
-                    </ul>
+                      </ul>
+                    </div>
                   </nav>
                   <div
                     ref={panelRef}
