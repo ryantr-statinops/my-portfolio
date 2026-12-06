@@ -77,6 +77,10 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
             title="Search catalog"
             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
             onClick={() => {
+              const expandBtn = document.querySelector<HTMLButtonElement>(
+                'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
+              );
+              expandBtn?.click();
               const projectsSection = document.getElementById("projects");
               if (projectsSection) {
                 projectsSection.scrollIntoView({ behavior: "smooth" });
@@ -101,7 +105,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
 
           <ThemeToggle
             id="navbar-theme-toggle"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
           />
         </div>
       </nav>

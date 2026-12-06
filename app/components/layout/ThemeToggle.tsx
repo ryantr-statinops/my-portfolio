@@ -42,7 +42,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
     >
       {isDark ? (
         <svg
-          className="h-4 w-4 text-foreground transition-transform duration-300"
+          className="h-4 w-4 transition-transform duration-300"
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
@@ -56,7 +56,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
         </svg>
       ) : (
         <svg
-          className="h-4 w-4 text-foreground transition-transform duration-300"
+          className="h-4 w-4 transition-transform duration-300"
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
