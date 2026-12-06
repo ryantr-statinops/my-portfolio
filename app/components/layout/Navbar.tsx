@@ -43,7 +43,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
 
         {/* Center/Right: Inline Navigation Links & Controls */}
         <div className="flex items-center gap-4 sm:gap-6">
-          <div className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-muted sm:flex md:gap-7">
+          <div className="hidden items-center gap-5 text-[12px] font-medium uppercase tracking-[0.16em] text-muted sm:flex md:gap-7 md:text-[13px]">
             <Link
               to="/#projects"
               data-nav-section="projects"
