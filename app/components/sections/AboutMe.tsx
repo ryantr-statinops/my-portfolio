@@ -81,12 +81,22 @@ const contacts = [
 export default function AboutMe() {
   const [hoveredFocus, setHoveredFocus] = useState<string | null>(null);
   const [pinnedFocus, setPinnedFocus] = useState<string | null>(null);
+  const [lastFocusTitle, setLastFocusTitle] = useState<string | null>(null);
 
   const activeFocusTitle = pinnedFocus ?? hoveredFocus;
   const activeFocus = focusAreas.find((area) => area.title === activeFocusTitle) ?? null;
+  const displayedFocusTitle = activeFocusTitle ?? lastFocusTitle;
+  const displayedFocus = focusAreas.find((area) => area.title === displayedFocusTitle) ?? null;
+  const isDrawerOpen = Boolean(activeFocus);
   const isMarqueePaused = Boolean(hoveredFocus || pinnedFocus);
 
+  const activateHover = (title: string) => {
+    setHoveredFocus(title);
+    setLastFocusTitle(title);
+  };
+
   const handleTogglePin = (title: string) => {
+    setLastFocusTitle(title);
     setPinnedFocus((prev) => (prev === title ? null : title));
   };
 
@@ -210,15 +220,15 @@ export default function AboutMe() {
             </span>
           </div>
 
-          <div
-            data-focus-grid
-            className="relative overflow-hidden py-2"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
-            }}
-            onMouseLeave={() => setHoveredFocus(null)}
-          >
+          <div className="space-y-3" onMouseLeave={() => setHoveredFocus(null)}>
+            <div
+              data-focus-grid
+              className="relative overflow-hidden py-2"
+              style={{
+                maskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
+                WebkitMaskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
+              }}
+            >
             <div className={`animate-focus-marquee items-center gap-3 pr-3 ${isMarqueePaused ? "focus-marquee-paused" : ""}`}>
               {[...focusAreas, ...focusAreas].map((area, idx) => {
                 const isPrimary = idx < focusAreas.length;
@@ -231,15 +241,15 @@ export default function AboutMe() {
                     type="button"
                     {...(isPrimary ? { "data-focus-card": true } : { "aria-hidden": true, tabIndex: -1 })}
                     aria-expanded={isPrimary ? isActive : undefined}
-                    onMouseEnter={() => setHoveredFocus(area.title)}
+                    onMouseEnter={() => activateHover(area.title)}
                     onFocus={() => {
-                      if (isPrimary) setHoveredFocus(area.title);
+                      if (isPrimary) activateHover(area.title);
                     }}
                     onBlur={() => {
                       if (isPrimary) setHoveredFocus(null);
                     }}
                     onClick={() => handleTogglePin(area.title)}
-                    className={`shrink-0 inline-flex items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-200 select-none cursor-pointer ${
+                    className={`shrink-0 inline-flex items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
                       isPrimary ? "" : "hidden motion-safe:inline-flex"
                     } ${
                       isActive
@@ -255,7 +265,7 @@ export default function AboutMe() {
                       strokeWidth="2.2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`h-3 w-3 shrink-0 transition-transform duration-200 ${isActive ? "rotate-90" : ""}`}
+                      className={`h-3 w-3 shrink-0 transition-transform duration-[260ms] ${isActive ? "rotate-90" : ""}`}
                     >
                       <path d="M9 6l6 6-6 6" />
                     </svg>
@@ -279,12 +289,18 @@ export default function AboutMe() {
 
           {/* Smoothly Revealed Focus Details */}
           <div
-            className={`grid transition-all duration-300 ease-out ${
-              activeFocus ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+            aria-hidden={!isDrawerOpen}
+            onTransitionEnd={(e) => {
+              if (!isDrawerOpen && e.propertyName === "grid-template-rows") {
+                setLastFocusTitle(null);
+              }
+            }}
+            className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+              isDrawerOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
             }`}
           >
             <div className="overflow-hidden">
-              {activeFocus && (
+              {displayedFocus && (
                 <article className="rounded-sm border border-border bg-surface/50 p-4 sm:p-5 space-y-3">
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
@@ -302,18 +318,18 @@ export default function AboutMe() {
                           <path d="M9 6l6 6-6 6" />
                         </svg>
                         <h5 className="font-serif text-lg sm:text-xl font-medium tracking-tight text-foreground">
-                          {activeFocus.title}
+                          {displayedFocus.title}
                         </h5>
                       </div>
                       <p className="text-xs sm:text-sm text-muted leading-relaxed pl-3.5">
-                        {activeFocus.description}
+                        {displayedFocus.description}
                       </p>
                     </div>
                     {pinnedFocus && (
                       <button
                         type="button"
                         onClick={() => setPinnedFocus(null)}
-                        aria-label={`Close ${activeFocus.title} details`}
+                        aria-label={`Close ${displayedFocus.title} details`}
                         className="shrink-0 rounded-sm border border-border px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
                       >
                         Close
@@ -321,7 +337,7 @@ export default function AboutMe() {
                     )}
                   </div>
                   <div className="flex flex-wrap gap-1.5 pl-3.5">
-                    {activeFocus.tags.map((tag) => (
+                    {displayedFocus.tags.map((tag) => (
                       <span
                         key={tag}
                         className="inline-flex items-center rounded-sm border border-border bg-background/80 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-foreground"
@@ -333,6 +349,7 @@ export default function AboutMe() {
                 </article>
               )}
             </div>
+          </div>
           </div>
         </div>
       </div>

@@ -178,7 +178,7 @@
   .animate-focus-marquee {
     display: flex;
     width: max-content;
-    animation: marquee-left 36s linear infinite;
+    animation: marquee-left 47s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
