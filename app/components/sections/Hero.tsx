@@ -19,7 +19,7 @@ export default function Hero() {
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">Ryan Tran</h2>
+                <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-foreground">Ryan Tran</h2>
                 <svg
                   aria-label="Verified"
                   className="h-4 w-4 text-accent fill-accent shrink-0"
@@ -28,7 +28,7 @@ export default function Hero() {
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
               </div>
-              <p className="text-xs sm:text-sm text-muted font-normal mt-0.5">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-muted font-medium mt-0.5">
                 Quant Researcher - AI/ML Engineering
               </p>
               {/* Quick Social Link Icons */}
@@ -73,8 +73,8 @@ export default function Hero() {
           </div>
           {/* Headline */}
           <div className="space-y-3">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground leading-[1.15] sm:whitespace-nowrap">
-              Explore, develop <span className="text-gradient">&amp;&nbsp;iterate.</span>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.25rem] font-medium tracking-tight text-foreground leading-[1.08]">
+              Explore, develop <span className="font-light text-foreground/80">&amp;&nbsp;iterate.</span>
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-muted font-normal leading-relaxed">
               Mathematics and Statistics student exploring different areas of technology, particularly quantitative finance, data, and AI.
@@ -85,13 +85,13 @@ export default function Hero() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               to="/#projects"
-              className="inline-flex min-h-10 items-center justify-center rounded-full bg-foreground px-6 font-mono text-xs font-bold uppercase tracking-wider text-background transition-all hover:scale-105 hover:bg-foreground/90 shadow-sm"
+              className="inline-flex min-h-10 items-center justify-center rounded-sm bg-foreground px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-foreground/85"
             >
               VIEW PROJECTS
             </Link>
             <Link
               to="/#connect"
-              className="inline-flex min-h-10 items-center justify-center rounded-full border border-border/80 bg-background/50 px-5 font-mono text-xs font-semibold uppercase tracking-wider text-muted hover:text-foreground hover:border-accent transition-all hover:scale-105 backdrop-blur-sm"
+              className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border bg-background/80 px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground hover:bg-surface"
             >
               GET IN TOUCH →
             </Link>
