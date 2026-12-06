@@ -12,26 +12,40 @@ type Props = {
 
 function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
   return (
-    <article data-project-overview className="animate-editorial-fade-in min-w-0 space-y-4 break-words">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <article data-project-overview className="min-w-0 space-y-4 break-words">
+      <div
+        className="animate-editorial-rise flex flex-wrap items-center justify-between gap-3"
+        style={{ animationDelay: "0ms" }}
+      >
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{CATEGORY_MAP[project.category]}</p>
         <ProjectStatusBadge status={project.status} />
       </div>
-      <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">{project.title}</h3>
-      <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-muted">{project.description}</p>
+      <h3
+        className="animate-editorial-mask font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground"
+        style={{ animationDelay: "120ms" }}
+      >
+        {project.title}
+      </h3>
+      <p
+        className="animate-editorial-rise whitespace-pre-line text-xs sm:text-sm leading-relaxed text-muted"
+        style={{ animationDelay: "260ms" }}
+      >
+        {project.description}
+      </p>
       {project.stack.length > 0 && (
         <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5 pt-1">
           {project.stack.map((technology, index) => (
             <li
               key={`${technology}-${index}`}
-              className="max-w-full rounded-sm border border-border bg-surface/60 px-2.5 py-0.5 font-sans text-[11px] text-muted transition-colors hover:border-foreground hover:text-foreground"
+              className="animate-editorial-rise max-w-full rounded-sm border border-border bg-surface/60 px-2.5 py-0.5 font-sans text-[11px] text-muted transition-colors hover:border-foreground hover:text-foreground"
+              style={{ animationDelay: `${380 + Math.min(index, 7) * 55}ms` }}
             >
               {technology}
             </li>
           ))}
         </ul>
       )}
-      <div className="pt-2">
+      <div className="animate-editorial-rise pt-2" style={{ animationDelay: "520ms" }}>
         <a
           href={project.links.github}
           target="_blank"
