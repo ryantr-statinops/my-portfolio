@@ -33,8 +33,13 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       setIsDark(nextDark);
     };
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (typeof document.startViewTransition !== "function" || prefersReducedMotion) {
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (
+      typeof document.startViewTransition !== "function" ||
+      prefersReducedMotion
+    ) {
       applyTheme();
       return;
     }
@@ -60,8 +65,8 @@ export default function ThemeToggle({ id, className = "" }: Props) {
           ],
         },
         {
-          duration: 480,
-          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          duration: 1200,
+          easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
           pseudoElement: "::view-transition-new(root)",
         },
       );
