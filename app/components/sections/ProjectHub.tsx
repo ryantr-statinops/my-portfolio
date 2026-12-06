@@ -370,7 +370,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     <div className="relative">
                       <span
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-0 top-0 z-10 w-0.5 bg-foreground transition-[transform,height,opacity] duration-[280ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                        className="pointer-events-none absolute left-0 top-0 z-10 w-0.5 bg-foreground transition-[transform,height,opacity] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                         style={{
                           transform: `translateY(${indicatorStyle.top}px)`,
                           height: `${indicatorStyle.height}px`,
