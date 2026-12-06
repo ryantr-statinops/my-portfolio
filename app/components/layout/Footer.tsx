@@ -14,10 +14,10 @@ export default function Footer({ transparentBackground = false }: Props) {
   const layer = transparentBackground ? "z-10" : "";
   return (
     <footer id="connect" aria-labelledby="connect-title" className={`relative w-full ${background} ${layer}`}>
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-12 sm:pt-16 sm:pb-16 border-t border-dashed border-border/80">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-12 sm:pt-16 sm:pb-16 border-t border-border">
         {/* Connect Section Header */}
         <div className="min-w-0">
-          <h2 id="connect-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+          <h2 id="connect-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
             Let’s connect
           </h2>
           <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
@@ -36,10 +36,10 @@ export default function Footer({ transparentBackground = false }: Props) {
                 href={contact.href}
                 target={contact.external ? "_blank" : undefined}
                 rel={contact.external ? "noopener noreferrer" : undefined}
-                className="group flex min-h-11 items-center justify-between rounded-xl border border-border/60 bg-surface/40 p-4 transition-all duration-200 hover:border-primary/40 hover:bg-surface/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group flex min-h-11 items-center justify-between rounded-sm border border-border bg-background/80 p-4 transition-colors duration-200 hover:border-foreground hover:bg-surface/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 <div>
-                  <span className="block text-xs font-mono uppercase tracking-wider text-muted">{contact.label}</span>
+                  <span className="block font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{contact.label}</span>
                   <span className={`mt-0.5 block font-medium text-foreground group-hover:text-primary transition-colors [overflow-wrap:anywhere] ${contact.label === "Email" ? "text-sm sm:text-base" : "text-sm"}`}>
                     {contact.value}
                   </span>
@@ -63,7 +63,7 @@ export default function Footer({ transparentBackground = false }: Props) {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
             aria-label="Scroll to top"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-xs sm:text-sm text-muted hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm px-3 py-2 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted hover:text-foreground transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Back to top <span aria-hidden="true">↑</span>
           </button>

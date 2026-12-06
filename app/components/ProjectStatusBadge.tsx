@@ -14,7 +14,7 @@ export default function ProjectStatusBadge({ status }: { status: ProjectStatus }
   return (
     <span
       data-project-status={status}
-      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider ${color}`}
+      className={`inline-flex shrink-0 items-center rounded-sm border px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] ${color}`}
     >
       <span className="sr-only">Status: </span>
       {label}

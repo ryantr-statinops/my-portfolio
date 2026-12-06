@@ -113,7 +113,7 @@ export default function FloatingContact() {
           aria-modal="false"
           aria-labelledby="floating-contact-heading"
           aria-hidden={!isOpen}
-          className={`absolute right-0 bottom-full mb-3 w-80 max-w-[calc(100vw-2rem)] origin-bottom-right rounded-2xl border border-border/80 bg-surface/95 backdrop-blur-xl p-4 shadow-2xl transition-all duration-200 motion-reduce:transition-none ${
+          className={`absolute right-0 bottom-full mb-3 w-80 max-w-[calc(100vw-2rem)] origin-bottom-right rounded-sm border border-border bg-background/95 backdrop-blur-md p-4 shadow-xl transition-all duration-200 motion-reduce:transition-none ${
             isOpen
               ? "opacity-100 scale-100 translate-y-0 pointer-events-auto"
               : "opacity-0 scale-95 translate-y-2 pointer-events-none invisible"
@@ -124,7 +124,7 @@ export default function FloatingContact() {
             <div>
               <h2
                 id="floating-contact-heading"
-                className="text-base font-semibold text-foreground"
+                className="font-serif text-xl font-medium text-foreground"
               >
                 Work with me
               </h2>
@@ -167,9 +167,9 @@ export default function FloatingContact() {
                 href={option.href}
                 target={option.external ? "_blank" : undefined}
                 rel={option.external ? "noopener noreferrer" : undefined}
-                className="group flex items-center gap-3 rounded-xl border border-border/60 bg-surface/50 p-3 transition-colors hover:border-primary/40 hover:bg-surface-elevated/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                className="group flex items-center gap-3 rounded-sm border border-border bg-surface/50 p-3 transition-colors hover:border-foreground hover:bg-surface-elevated/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-surface-elevated text-foreground group-hover:text-primary transition-colors">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-surface-elevated text-foreground group-hover:text-primary transition-colors">
                   {option.icon}
                 </span>
                 <span className="min-w-0 flex-1">
@@ -206,7 +206,7 @@ export default function FloatingContact() {
           ref={triggerRef}
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 rounded-lg shadow-lg flex items-center gap-2.5 px-5 py-3 transition-all transform active:scale-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900 cursor-pointer"
+          className="bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 rounded-sm shadow-lg flex items-center gap-2.5 px-5 py-3 transition-all transform active:scale-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900 cursor-pointer"
           aria-expanded={isOpen}
           aria-controls="floating-contact-panel"
         >
@@ -227,7 +227,7 @@ export default function FloatingContact() {
             <path d="M22 13a18.15 18.15 0 0 1-20 0" />
             <rect width="20" height="14" x="2" y="6" rx="2" />
           </svg>
-          <span className="font-semibold text-sm">Work with me</span>
+          <span className="font-semibold text-xs uppercase tracking-[0.12em]">Work with me</span>
         </button>
       </div>
     </div>
