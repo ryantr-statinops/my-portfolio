@@ -11,13 +11,13 @@ type Props = {
 
 export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menuButtonRef }: Props) {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/80 backdrop-blur-xl transition-colors">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md transition-colors">
       <nav aria-label="Primary" className="mx-auto flex w-full max-w-3xl items-center justify-between px-4 py-3 sm:px-6 sm:py-3.5">
         {/* Left: Brand + Editorial Menu Button */}
         <div className="flex items-center gap-4 sm:gap-6">
           <Link
             to="/"
-            className="font-mono text-base font-bold tracking-tight text-foreground transition-colors hover:text-accent sm:text-lg"
+            className="font-serif text-xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70 sm:text-2xl"
             aria-label="Ryan Tran — Home"
           >
             RT
@@ -37,13 +37,13 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
               <span className="block h-[1.5px] w-full bg-foreground transition-transform group-hover:translate-x-0.5" />
               <span className="block h-[1.5px] w-3.5 bg-foreground transition-transform group-hover:translate-x-1" />
             </div>
-            <span className="font-sans text-xs font-medium">Menu</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em]">Menu</span>
           </button>
         </div>
 
         {/* Center/Right: Inline Navigation Links & Controls */}
         <div className="flex items-center gap-4 sm:gap-6">
-          <div className="hidden items-center gap-4 text-xs font-medium text-muted sm:flex md:gap-6 md:text-sm">
+          <div className="hidden items-center gap-5 text-[11px] font-medium uppercase tracking-[0.16em] text-muted sm:flex md:gap-7">
             <Link
               to="/#projects"
               data-nav-section="projects"
@@ -75,7 +75,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
             type="button"
             aria-label="Search catalog"
             title="Search catalog"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/50 text-foreground backdrop-blur-sm transition-all hover:scale-105 hover:border-accent hover:shadow-[0_0_12px_rgba(var(--accent-rgb),0.35)] active:scale-95 md:h-10 md:w-10"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
             onClick={() => {
               const projectsSection = document.getElementById("projects");
               if (projectsSection) {
@@ -101,7 +101,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
 
           <ThemeToggle
             id="navbar-theme-toggle"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-border/80 bg-background/50 text-foreground backdrop-blur-sm transition-all hover:scale-105 hover:border-accent hover:shadow-[0_0_12px_rgba(var(--accent-rgb),0.35)] active:scale-95 md:h-10 md:w-10"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
           />
         </div>
       </nav>

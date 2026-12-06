@@ -58,7 +58,7 @@ export default function VerticalStepper({ onNavigate }: Props) {
       aria-label="Primary"
       className="fixed left-6 md:left-8 lg:left-12 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-start select-none pointer-events-auto"
     >
-      <div className="relative flex flex-col gap-6 font-mono text-xs">
+      <div className="relative flex flex-col gap-6 font-sans text-[11px]">
         {/* Continuous vertical tracking line running exactly down the center (left = 7px of 15px column) */}
         <div className="absolute left-[7px] top-2 bottom-2 w-[1px] bg-border/40 pointer-events-none" />
 
@@ -83,20 +83,19 @@ export default function VerticalStepper({ onNavigate }: Props) {
               <div className="relative flex h-[15px] w-[15px] items-center justify-center shrink-0">
                 {isActive ? (
                   <span className="relative flex h-2.5 w-2.5 items-center justify-center">
-                    <span className="absolute inline-flex h-4 w-4 rounded-full bg-accent/20 ring-1 ring-accent/40 animate-pulse" />
-                    <span className="relative h-2.5 w-2.5 rounded-full border-2 border-accent bg-background" />
+                    <span className="relative h-2 w-2 rounded-full border border-foreground bg-foreground" />
                   </span>
                 ) : (
-                  <span className="h-1.5 w-1.5 rounded-full bg-transparent group-hover:bg-muted/40 transition-colors" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-transparent group-hover:bg-muted/50 transition-colors" />
                 )}
               </div>
 
               {/* Label text: only text shifts on active, the circle stays dead-center */}
               <span
-                className={`tracking-wider text-xs font-mono transition-all duration-200 ${
+                className={`uppercase tracking-[0.16em] text-[11px] font-sans transition-all duration-200 ${
                   isActive
-                    ? "!text-accent font-bold translate-x-1"
-                    : "!text-muted/60 group-hover:!text-foreground group-hover:translate-x-0.5"
+                    ? "!text-foreground font-semibold translate-x-1"
+                    : "!text-muted/65 group-hover:!text-foreground group-hover:translate-x-0.5"
                 }`}
               >
                 {item.label}
