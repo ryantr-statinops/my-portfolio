@@ -15,7 +15,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
   const [isDark, setIsDark] = useState<boolean>(true);
   const [visualDark, setVisualDark] = useState<boolean>(true);
   const [isPriming, setIsPriming] = useState<boolean>(false);
-  const [isFillBlack, setIsFillBlack] = useState<boolean>(false);
+  const [targetFill, setTargetFill] = useState<"dark" | "light" | null>(null);
 
   useEffect(() => {
     const currentDark = document.documentElement.classList.contains("dark");
@@ -80,14 +80,14 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       activeTransitionButton = null;
     }
 
-    setIsFillBlack(false);
+    setTargetFill(null);
     setVisualDark(nextDark);
     setIsPriming(true);
 
     pendingFillTimer = window.setTimeout(() => {
       pendingFillTimer = null;
       setIsPriming(false);
-      setIsFillBlack(true);
+      setTargetFill(nextDark ? "dark" : "light");
 
       pendingThemeTimer = window.setTimeout(() => {
         pendingThemeTimer = null;
@@ -124,7 +124,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
               activeTransitionButton.style.viewTransitionName = "";
               activeTransitionButton = null;
             }
-            setIsFillBlack(false);
+            setTargetFill(null);
           }
         });
       }, 220);
@@ -139,9 +139,11 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       className={`relative nav-control inline-flex items-center justify-center cursor-pointer select-none transition-all duration-200 hover:scale-105 active:scale-95 ${
         className || "w-11 shrink-0"
       } ${
-        isFillBlack
-          ? "!bg-neutral-950 !text-white !border-neutral-950 dark:!border-white/30"
-          : ""
+        targetFill === "dark"
+          ? "!bg-neutral-950 !text-white !border-white/30"
+          : targetFill === "light"
+            ? "!bg-white !text-neutral-950 !border-neutral-300"
+            : ""
       }`}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
