@@ -141,7 +141,7 @@ const row3: readonly OfficialTechItem[] = [
 
 function TechBadge({ tech }: { tech: OfficialTechItem }) {
   return (
-    <span className="shrink-0 inline-flex items-center gap-2 rounded-lg border border-dashed border-border/80 dark:border-border/60 bg-surface/30 dark:bg-surface/20 px-3.5 py-1.75 text-xs sm:text-[0.92rem] font-mono leading-none text-foreground shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-accent hover:bg-surface/70 select-none cursor-default">
+    <span className="shrink-0 inline-flex items-center gap-2 rounded-sm border border-border bg-background/80 px-3.5 py-1.75 text-xs font-sans font-medium leading-none text-foreground transition-colors duration-200 hover:border-foreground hover:bg-surface select-none cursor-default">
       <span aria-hidden="true" className="inline-block shrink-0 w-4 h-4" style={{ color: tech.color }}>
         <svg viewBox="0 0 24 24" fill="currentColor" className="w-full h-full" style={{ display: "block" }}>
           <path d={tech.path} />
@@ -158,11 +158,11 @@ export default function Technologies() {
       <div className="w-full space-y-6">
         {/* Section Header */}
         <div className="space-y-1.5">
-          <div className="flex items-center justify-between">
-            <h2 id="technologies-title" className="text-2xl sm:text-3xl font-light tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="technologies-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
               Technologies
             </h2>
-            <span className="rounded-full border border-border/60 bg-surface/40 px-3 py-1 font-mono text-[11px] text-muted">
+            <span className="rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
               25 Official Tools
             </span>
           </div>

@@ -81,12 +81,12 @@ export default function AboutMe() {
     <section id="about-me" aria-labelledby="about-me-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <div className="w-full space-y-12">
         {/* Active Status & Contact Card */}
-        <article data-about-contact className="info-box p-4 sm:p-5 rounded-xl border border-border/80 bg-surface/50 space-y-3">
+        <article data-about-contact className="info-box p-5 space-y-3">
           <div className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
-            <span className="font-mono text-xs uppercase tracking-widest text-accent font-semibold">Active Status</span>
+            <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-foreground font-semibold">Active Status</span>
           </div>
-          <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground">Open to work</h3>
+          <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Open to work</h3>
           <p className="text-xs sm:text-sm text-muted leading-relaxed">
             Open to internship and entry-level opportunities in data, AI and software engineering.
           </p>
@@ -97,7 +97,7 @@ export default function AboutMe() {
                   href={contact.href}
                   target={contact.external ? "_blank" : undefined}
                   rel={contact.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border/80 bg-background/60 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-accent transition-all hover:scale-105"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-foreground transition-colors"
                 >
                   <span className="break-all">{contact.label}</span>
                   {contact.external && (
@@ -114,14 +114,14 @@ export default function AboutMe() {
 
         {/* Section Header: Experience */}
         <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h2 id="about-me-title" className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="about-me-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
               Experience
             </h2>
-            <span className="text-xs font-mono text-muted">2024–Present</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">2024–Present</span>
           </div>
           <p className="text-xs sm:text-sm font-medium text-muted">
-            <span className="text-foreground font-semibold">Statistics Student</span> · <span className="text-gradient font-semibold">Data · AI · Software</span>
+            <span className="text-foreground font-semibold">Statistics Student</span> · <span className="text-foreground/85 font-medium">Data · AI · Software</span>
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export default function AboutMe() {
         <div className="space-y-8">
           {experiences.map((exp) => (
             <div key={exp.company} className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6 text-sm">
-              <div className="w-32 sm:w-36 shrink-0 text-xs font-mono text-muted">{exp.period}</div>
+              <div className="w-32 sm:w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{exp.period}</div>
               <div className="min-w-0 flex-1 space-y-1.5">
                 <h3 className="text-sm font-semibold text-foreground">{exp.company}</h3>
                 <div className="text-xs font-medium text-muted">{exp.role}</div>
@@ -145,14 +145,14 @@ export default function AboutMe() {
 
         {/* Education Timeline */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">
               Education
             </h3>
-            <span className="text-xs font-mono text-muted">Undergraduate</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Undergraduate</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-sm">
-            <div className="w-32 sm:w-36 shrink-0 text-xs font-mono text-muted">2024–Present</div>
+            <div className="w-32 sm:w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">2024–Present</div>
             <div className="min-w-0 flex-1 space-y-1">
               <h4 className="text-sm font-semibold text-foreground">BSc in Statistics</h4>
               <p className="text-xs text-muted">
@@ -167,16 +167,16 @@ export default function AboutMe() {
 
         {/* Organizations Section */}
         <div className="space-y-4" aria-labelledby="organizations-title">
-          <div className="flex items-center justify-between">
-            <h3 id="organizations-title" className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 id="organizations-title" className="font-serif text-2xl font-medium tracking-tight text-foreground">
               Organizations
             </h3>
-            <span className="text-xs font-mono uppercase tracking-wider text-muted">Community &amp; Involvement</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Community &amp; Involvement</span>
           </div>
           <div className="space-y-4">
             {organizations.map((org) => (
               <div key={org.name} className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-sm">
-                <div className="w-32 sm:w-36 shrink-0 text-xs font-mono text-muted">{org.period}</div>
+                <div className="w-32 sm:w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{org.period}</div>
                 <div className="min-w-0 flex-1 space-y-0.5">
                   <h4 className="text-sm font-semibold text-foreground">{org.name}</h4>
                   <p className="text-xs text-muted">{org.role}</p>
@@ -188,22 +188,22 @@ export default function AboutMe() {
 
         {/* Current Focus Grid */}
         <div className="space-y-4" aria-labelledby="current-focus-title">
-          <div className="flex items-center justify-between">
-            <h3 id="current-focus-title" className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 id="current-focus-title" className="font-serif text-2xl font-medium tracking-tight text-foreground">
               Current Focus
             </h3>
-            <span className="text-xs text-muted">Specialization Areas</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Specialization Areas</span>
           </div>
           <div data-focus-grid className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {focusAreas.map((area) => (
               <article
                 data-focus-card
                 key={area.title}
-                className="group relative rounded-xl border border-border/80 bg-surface/50 p-4 transition-all duration-200 hover:border-accent/50 hover:bg-surface/80 hover:shadow-sm flex flex-col justify-between gap-3"
+                className="group relative rounded-sm border border-border bg-background/85 p-4 transition-colors duration-200 hover:border-foreground hover:bg-surface/60 flex flex-col justify-between gap-3"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs text-accent font-semibold select-none">›</span>
+                    <span className="font-sans text-xs text-foreground font-semibold select-none">›</span>
                     <h4 className="text-sm font-semibold tracking-tight text-foreground transition-colors group-hover:text-foreground">
                       {area.title}
                     </h4>
@@ -216,7 +216,7 @@ export default function AboutMe() {
                   {area.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center rounded-md border border-border/70 bg-background/60 px-2 py-0.5 font-mono text-[11px] text-muted transition-colors group-hover:border-accent/40 group-hover:text-foreground"
+                      className="inline-flex items-center rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-muted transition-colors group-hover:border-foreground/40 group-hover:text-foreground"
                     >
                       {tag}
                     </span>
