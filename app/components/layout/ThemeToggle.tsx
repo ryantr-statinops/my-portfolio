@@ -1,6 +1,7 @@
 import { useEffect, useState, type MouseEvent } from "react";
 
 let activeThemeTransition: ViewTransition | null = null;
+let pendingThemeTimer: number | null = null;
 
 type Props = {
   id: string;
@@ -10,12 +11,18 @@ type Props = {
 
 export default function ThemeToggle({ id, className = "" }: Props) {
   const [isDark, setIsDark] = useState<boolean>(true);
+  const [visualDark, setVisualDark] = useState<boolean>(true);
+  const [isPriming, setIsPriming] = useState<boolean>(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
+    const currentDark = document.documentElement.classList.contains("dark");
+    setIsDark(currentDark);
+    setVisualDark(currentDark);
 
     const observer = new MutationObserver(() => {
-      setIsDark(document.documentElement.classList.contains("dark"));
+      const next = document.documentElement.classList.contains("dark");
+      setIsDark(next);
+      setVisualDark(next);
     });
     observer.observe(document.documentElement, {
       attributes: true,
@@ -33,6 +40,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       root.classList.toggle("dark", nextDark);
       window.localStorage.setItem("theme", nextDark ? "dark" : "light");
       setIsDark(nextDark);
+      setVisualDark(nextDark);
     };
 
     const prefersReducedMotion = window.matchMedia(
@@ -54,36 +62,47 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       Math.max(y, window.innerHeight - y),
     );
 
+    if (pendingThemeTimer !== null) {
+      window.clearTimeout(pendingThemeTimer);
+      pendingThemeTimer = null;
+    }
     activeThemeTransition?.skipTransition();
-    root.classList.add("theme-transitioning");
+    setVisualDark(nextDark);
+    setIsPriming(true);
 
-    const transition = document.startViewTransition(() => {
-      applyTheme();
-    });
-    activeThemeTransition = transition;
+    pendingThemeTimer = window.setTimeout(() => {
+      pendingThemeTimer = null;
+      setIsPriming(false);
+      root.classList.add("theme-transitioning");
 
-    void transition.ready.then(() => {
-      root.animate(
-        {
-          clipPath: [
-            `circle(0px at ${x}px ${y}px)`,
-            `circle(${endRadius}px at ${x}px ${y}px)`,
-          ],
-        },
-        {
-          duration: 1200,
-          easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
-          pseudoElement: "::view-transition-new(root)",
-        },
-      );
-    });
+      const transition = document.startViewTransition(() => {
+        applyTheme();
+      });
+      activeThemeTransition = transition;
 
-    void transition.finished.finally(() => {
-      if (activeThemeTransition === transition) {
-        activeThemeTransition = null;
-        root.classList.remove("theme-transitioning");
-      }
-    });
+      void transition.ready.then(() => {
+        root.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`,
+            ],
+          },
+          {
+            duration: 1200,
+            easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
+            pseudoElement: "::view-transition-new(root)",
+          },
+        );
+      });
+
+      void transition.finished.finally(() => {
+        if (activeThemeTransition === transition) {
+          activeThemeTransition = null;
+          root.classList.remove("theme-transitioning");
+        }
+      });
+    }, 460);
   }
 
   return (
@@ -91,13 +110,21 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       id={id}
       type="button"
       onClick={toggleTheme}
-      className={`nav-control inline-flex items-center justify-center cursor-pointer select-none transition-transform hover:scale-105 active:scale-95 ${className || "w-11 shrink-0"}`}
+      className={`relative nav-control inline-flex items-center justify-center cursor-pointer select-none transition-transform duration-150 hover:scale-105 active:scale-95 ${className || "w-11 shrink-0"}`}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
-      {isDark ? (
+      {isPriming && (
+        <span
+          aria-hidden="true"
+          className="animate-theme-btn-pulse pointer-events-none absolute inset-0 rounded-sm border border-foreground"
+        />
+      )}
+      <span className="relative h-4 w-4">
         <svg
-          className="h-4 w-4 transition-transform duration-300"
+          className={`absolute inset-0 h-4 w-4 transition-all duration-400 ease-out ${
+            visualDark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0"
+          }`}
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
@@ -109,9 +136,10 @@ export default function ThemeToggle({ id, className = "" }: Props) {
           <circle cx="12" cy="12" r="4" />
           <path d="M12 2v2m0 16v2m7.07-16.07-1.41 1.41M6.34 17.66l-1.41 1.41M2 12h2m16 0h2M6.34 6.34 4.93 4.93m14.14 14.14-1.41-1.41" />
         </svg>
-      ) : (
         <svg
-          className="h-4 w-4 transition-transform duration-300"
+          className={`absolute inset-0 h-4 w-4 transition-all duration-400 ease-out ${
+            visualDark ? "-rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
+          }`}
           aria-hidden="true"
           viewBox="0 0 24 24"
           fill="none"
@@ -122,7 +150,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
         >
           <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
         </svg>
-      )}
+      </span>
       <span className="sr-only">Toggle theme</span>
     </button>
   );
