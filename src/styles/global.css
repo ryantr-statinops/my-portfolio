@@ -169,14 +169,28 @@
   }
 
   .animate-marquee-left:hover,
-  .animate-marquee-right:hover {
+  .animate-marquee-right:hover,
+  .animate-focus-marquee:hover,
+  .focus-marquee-paused {
     animation-play-state: paused;
+  }
+
+  .animate-focus-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee-left 36s linear infinite;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .animate-marquee-left,
-    .animate-marquee-right {
+    .animate-marquee-right,
+    .animate-focus-marquee {
       animation: none;
+    }
+
+    .animate-focus-marquee {
+      flex-wrap: wrap;
+      width: 100%;
     }
   }
 
