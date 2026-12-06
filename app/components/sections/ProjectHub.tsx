@@ -12,7 +12,7 @@ type Props = {
 
 function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
   return (
-    <article data-project-overview className="min-w-0 space-y-4 break-words">
+    <article data-project-overview className="animate-editorial-fade-in min-w-0 space-y-4 break-words">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{CATEGORY_MAP[project.category]}</p>
         <ProjectStatusBadge status={project.status} />
@@ -270,7 +270,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+                  className={`transition-transform duration-[260ms] ${isExpanded ? "rotate-180" : ""}`}
                   aria-hidden="true"
                 >
                   <path d="m6 9 6 6 6-6" />
@@ -279,8 +279,17 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
             )}
           </div>
 
-          {ready && isExpanded && (
-            <div id="all-projects-explorer" className="space-y-6 pt-2">
+          {ready && (
+            <div
+              id="all-projects-explorer"
+              aria-hidden={!isExpanded}
+              inert={!isExpanded}
+              className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+                isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div className="space-y-6 pt-2">
               <div role="group" aria-label="Project categories" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border">
                 {([['all', 'All'], ...Object.entries(CATEGORY_MAP)] as [ProjectCategory, string][]).map(([id, label]) => (
                   <button
@@ -351,10 +360,12 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     aria-atomic="true"
                     className="lg:border-l border-border lg:pl-7 scroll-mt-24 lg:h-[min(420px,54svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
-                    {selected && <ProjectOverviewPanel project={selected} />}
+                    {selected && <ProjectOverviewPanel key={selected.id} project={selected} />}
                   </div>
                 </div>
               )}
+                </div>
+              </div>
             </div>
           )}
 
