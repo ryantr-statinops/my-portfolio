@@ -245,7 +245,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
 
         {/* Project Catalog Archive & Explorer Header */}
         <div className="space-y-4 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div>
               <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">
                 All Projects Archive
