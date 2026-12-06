@@ -2,6 +2,8 @@ import { useEffect, useState, type MouseEvent } from "react";
 
 let activeThemeTransition: ViewTransition | null = null;
 let pendingThemeTimer: number | null = null;
+let pendingFillTimer: number | null = null;
+let activeTransitionButton: HTMLButtonElement | null = null;
 
 type Props = {
   id: string;
@@ -13,6 +15,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
   const [isDark, setIsDark] = useState<boolean>(true);
   const [visualDark, setVisualDark] = useState<boolean>(true);
   const [isPriming, setIsPriming] = useState<boolean>(false);
+  const [isFillBlack, setIsFillBlack] = useState<boolean>(false);
 
   useEffect(() => {
     const currentDark = document.documentElement.classList.contains("dark");
@@ -54,7 +57,8 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       return;
     }
 
-    const rect = event.currentTarget.getBoundingClientRect();
+    const buttonEl = event.currentTarget;
+    const rect = buttonEl.getBoundingClientRect();
     const x = rect.left + rect.width / 2;
     const y = rect.top + rect.height / 2;
     const endRadius = Math.hypot(
@@ -62,46 +66,68 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       Math.max(y, window.innerHeight - y),
     );
 
+    if (pendingFillTimer !== null) {
+      window.clearTimeout(pendingFillTimer);
+      pendingFillTimer = null;
+    }
     if (pendingThemeTimer !== null) {
       window.clearTimeout(pendingThemeTimer);
       pendingThemeTimer = null;
     }
     activeThemeTransition?.skipTransition();
+    if (activeTransitionButton) {
+      activeTransitionButton.style.viewTransitionName = "";
+      activeTransitionButton = null;
+    }
+
+    setIsFillBlack(false);
     setVisualDark(nextDark);
     setIsPriming(true);
 
-    pendingThemeTimer = window.setTimeout(() => {
-      pendingThemeTimer = null;
+    pendingFillTimer = window.setTimeout(() => {
+      pendingFillTimer = null;
       setIsPriming(false);
-      root.classList.add("theme-transitioning");
+      setIsFillBlack(true);
 
-      const transition = document.startViewTransition(() => {
-        applyTheme();
-      });
-      activeThemeTransition = transition;
+      pendingThemeTimer = window.setTimeout(() => {
+        pendingThemeTimer = null;
+        buttonEl.style.viewTransitionName = "theme-toggle-btn";
+        activeTransitionButton = buttonEl;
+        root.classList.add("theme-transitioning");
 
-      void transition.ready.then(() => {
-        root.animate(
-          {
-            clipPath: [
-              `circle(0px at ${x}px ${y}px)`,
-              `circle(${endRadius}px at ${x}px ${y}px)`,
-            ],
-          },
-          {
-            duration: 1200,
-            easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
-            pseudoElement: "::view-transition-new(root)",
-          },
-        );
-      });
+        const transition = document.startViewTransition(() => {
+          applyTheme();
+        });
+        activeThemeTransition = transition;
 
-      void transition.finished.finally(() => {
-        if (activeThemeTransition === transition) {
-          activeThemeTransition = null;
-          root.classList.remove("theme-transitioning");
-        }
-      });
+        void transition.ready.then(() => {
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 1200,
+              easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          );
+        });
+
+        void transition.finished.finally(() => {
+          if (activeThemeTransition === transition) {
+            activeThemeTransition = null;
+            root.classList.remove("theme-transitioning");
+            if (activeTransitionButton) {
+              activeTransitionButton.style.viewTransitionName = "";
+              activeTransitionButton = null;
+            }
+            setIsFillBlack(false);
+          }
+        });
+      }, 220);
     }, 460);
   }
 
@@ -110,7 +136,13 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       id={id}
       type="button"
       onClick={toggleTheme}
-      className={`relative nav-control inline-flex items-center justify-center cursor-pointer select-none transition-transform duration-150 hover:scale-105 active:scale-95 ${className || "w-11 shrink-0"}`}
+      className={`relative nav-control inline-flex items-center justify-center cursor-pointer select-none transition-all duration-200 hover:scale-105 active:scale-95 ${
+        className || "w-11 shrink-0"
+      } ${
+        isFillBlack
+          ? "!bg-neutral-950 !text-white !border-neutral-950 dark:!border-white/30"
+          : ""
+      }`}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
     >
