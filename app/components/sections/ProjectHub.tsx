@@ -14,17 +14,17 @@ function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
   return (
     <article data-project-overview className="min-w-0 space-y-4 break-words">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-xs uppercase tracking-widest text-muted">{CATEGORY_MAP[project.category]}</p>
+        <p className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">{CATEGORY_MAP[project.category]}</p>
         <ProjectStatusBadge status={project.status} />
       </div>
-      <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">{project.title}</h3>
+      <h3 className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">{project.title}</h3>
       <p className="whitespace-pre-line text-xs sm:text-sm leading-relaxed text-muted">{project.description}</p>
       {project.stack.length > 0 && (
         <ul aria-label="Tech stack" className="flex flex-wrap gap-1.5 pt-1">
           {project.stack.map((technology, index) => (
             <li
               key={`${technology}-${index}`}
-              className="max-w-full rounded border border-border/80 bg-background/60 px-2.5 py-0.5 font-mono text-[11px] text-muted transition-colors hover:border-accent hover:text-accent"
+              className="max-w-full rounded-sm border border-border bg-surface/60 px-2.5 py-0.5 font-sans text-[11px] text-muted transition-colors hover:border-foreground hover:text-foreground"
             >
               {technology}
             </li>
@@ -36,7 +36,7 @@ function ProjectOverviewPanel({ project }: { project: ProjectOverview }) {
           href={project.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 font-mono text-xs font-bold text-background transition-all hover:scale-105 hover:bg-foreground/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-foreground px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           View repository <span aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
@@ -110,11 +110,11 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
       <span id="intelligence-hub" aria-hidden="true" className="absolute left-0 top-0" />
       <div className="w-full space-y-6 sm:space-y-8">
         <header className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h2 id="project-hub-title" className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 id="project-hub-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
               Projects
             </h2>
-            <span className="text-xs font-mono text-muted">{projects.length} Repositories</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{projects.length} Repositories</span>
           </div>
           <p className="text-xs sm:text-sm text-muted leading-relaxed">
             Explore projects by domain, read the overview and browse the source repository.
@@ -125,20 +125,20 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
         {currentFeatured && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-muted">
+              <h3 className="font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
                 Featured Work
               </h3>
-              <span className="text-xs font-mono text-accent">Flagship Spotlight</span>
+              <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-foreground">Flagship Spotlight</span>
             </div>
 
-            <article className="group relative overflow-hidden rounded-2xl border border-border/80 bg-surface/50 p-4 sm:p-5 transition-all hover:border-accent/40 shadow-sm">
+            <article className="group relative overflow-hidden rounded-sm border border-border bg-background/85 p-5 sm:p-6 transition-colors hover:border-foreground/50">
               {/* Header: Category + Flagship tag + Status + Interactive Tab Navigation */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/40 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs uppercase tracking-widest text-muted">
+                  <span className="font-sans text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
                     {CATEGORY_MAP[currentFeatured.category]}
                   </span>
-                  <span className="rounded-full bg-accent/10 border border-accent/25 px-2 py-0.5 font-mono text-[10px] text-accent font-medium">
+                  <span className="rounded-sm border border-border bg-surface px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground">
                     FLAGSHIP 0{featuredIndex + 1}
                   </span>
                   <ProjectStatusBadge status={currentFeatured.status} />
@@ -146,7 +146,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
 
                 {/* Tab Navigation Pill Switcher */}
                 <div
-                  className="flex items-center gap-1 rounded-full border border-border/70 bg-background/60 p-0.5"
+                  className="flex items-center gap-1 rounded-sm border border-border bg-surface/60 p-0.5"
                   role="tablist"
                   aria-label="Featured projects navigation"
                 >
@@ -158,9 +158,9 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                       aria-selected={idx === featuredIndex}
                       aria-label={`Show ${p.title}`}
                       onClick={() => setFeaturedIndex(idx)}
-                      className={`rounded-full px-2.5 py-1 font-mono text-[11px] font-medium transition-all cursor-pointer ${
+                      className={`rounded-sm px-2.5 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.08em] transition-colors cursor-pointer ${
                         idx === featuredIndex
-                          ? "bg-foreground text-background font-bold shadow-sm"
+                          ? "bg-foreground text-background font-semibold"
                           : "text-muted hover:text-foreground"
                       }`}
                     >
@@ -173,17 +173,17 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
               {/* Animated Content Body */}
               <div
                 key={currentFeatured.id}
-                className="pt-3.5 space-y-2.5 transition-all duration-300 ease-out animate-in fade-in"
+                className="pt-4 space-y-3 transition-all duration-300 ease-out animate-in fade-in"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
+                  <h3 className="font-serif text-2xl sm:text-[1.65rem] font-medium tracking-tight text-foreground">
                     {currentFeatured.title}
                   </h3>
                   <a
                     href={currentFeatured.links.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-full bg-foreground px-3.5 py-1 font-mono text-xs font-bold text-background transition-all hover:scale-105 hover:bg-foreground/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                    className="inline-flex min-h-8 shrink-0 items-center gap-1.5 self-start sm:self-auto rounded-sm bg-foreground px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                   >
                     View repository <span aria-hidden="true">↗</span>
                     <span className="sr-only"> (opens in a new tab)</span>
@@ -199,7 +199,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     {currentFeatured.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded border border-border/70 bg-background/60 px-2 py-0.5 font-mono text-[10px] text-muted"
+                        className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-muted"
                       >
                         {tech}
                       </span>
@@ -213,9 +213,9 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
 
         {/* Project Catalog Archive & Explorer Header */}
         <div className="space-y-4 pt-2">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-border/80 pt-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
             <div>
-              <h3 className="text-base sm:text-lg font-semibold tracking-tight text-foreground">
+              <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">
                 All Projects Archive
               </h3>
               <p className="text-xs sm:text-sm text-muted">
@@ -230,7 +230,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                 aria-expanded={isExpanded}
                 aria-controls="all-projects-explorer"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                className="inline-flex min-h-9 items-center gap-2 rounded-xl border border-border/80 bg-surface/50 px-4 py-2 font-mono text-xs font-medium text-foreground transition-all hover:border-accent hover:bg-surface-elevated active:scale-95 cursor-pointer shadow-sm"
+                className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 cursor-pointer"
               >
                 <span>{isExpanded ? "Collapse Archive" : `View All Projects (${projects.length})`}</span>
                 <svg
@@ -262,10 +262,10 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     data-project-category={id}
                     aria-pressed={category === id}
                     onClick={() => selectCategory(id)}
-                    className={`min-h-9 max-w-full rounded-full border px-3.5 py-1 text-left font-mono text-xs transition-all hover:scale-105 cursor-pointer ${
+                    className={`min-h-9 max-w-full rounded-sm border px-3.5 py-1 text-left font-sans text-[11px] font-medium uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       category === id
-                        ? "border-foreground bg-foreground text-background font-bold shadow-sm"
-                        : "border-border/80 bg-surface/50 text-muted hover:border-accent hover:text-foreground"
+                        ? "border-foreground bg-foreground text-background font-semibold"
+                        : "border-border bg-background text-muted hover:border-foreground hover:text-foreground"
                     }`}
                   >
                     {label}
@@ -277,7 +277,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                 <p
                   data-project-empty
                   role="status"
-                  className="rounded-2xl border border-border/80 bg-surface/50 p-6 text-sm text-muted"
+                  className="rounded-sm border border-border bg-background/80 p-6 text-sm text-muted"
                 >
                   {projects.length === 0 ? "Projects are being prepared." : "No projects in this category yet."}
                 </p>
@@ -286,7 +286,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                   <nav
                     ref={listRef}
                     aria-label="Choose a project"
-                    className="rounded-2xl border border-border/80 bg-surface/40 p-2 sm:p-3 h-[min(280px,45svh)] lg:h-[min(460px,58svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="rounded-sm border border-border bg-background/80 p-2 sm:p-3 h-[min(280px,45svh)] lg:h-[min(460px,58svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
                     <ul className="space-y-1.5">
                       {visible.map((project) => {
@@ -299,10 +299,10 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               aria-pressed={isCurrent}
                               aria-controls="project-overview-panel"
                               onClick={() => selectProject(project.id)}
-                              className={`w-full rounded-xl border px-3.5 py-2.5 text-left transition-all cursor-pointer ${
+                              className={`w-full rounded-sm border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                                 isCurrent
-                                  ? "border-accent/60 bg-surface shadow-sm"
-                                  : "border-transparent hover:border-border/60 hover:bg-surface/50"
+                                  ? "border-foreground bg-surface"
+                                  : "border-transparent hover:border-border hover:bg-surface/50"
                               }`}
                             >
                               <span className="flex flex-wrap items-center justify-between gap-2">
@@ -322,7 +322,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     id="project-overview-panel"
                     aria-live="polite"
                     aria-atomic="true"
-                    className="rounded-2xl border border-border/80 bg-surface/50 p-5 sm:p-6 scroll-mt-24 lg:h-[min(460px,58svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="rounded-sm border border-border bg-background/85 p-5 sm:p-6 scroll-mt-24 lg:h-[min(460px,58svh)] lg:overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
                     {selected && <ProjectOverviewPanel project={selected} />}
                   </div>
