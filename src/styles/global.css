@@ -197,6 +197,16 @@
   will-change: clip-path;
 }
 
+::view-transition-group(theme-toggle-btn) {
+  z-index: 10000;
+}
+
+::view-transition-old(theme-toggle-btn),
+::view-transition-new(theme-toggle-btn) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 html.theme-transitioning *,
 html.theme-transitioning *::before,
 html.theme-transitioning *::after {
