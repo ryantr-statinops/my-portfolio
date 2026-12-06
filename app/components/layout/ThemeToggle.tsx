@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
 
 type Props = {
   id: string;
@@ -23,12 +23,49 @@ export default function ThemeToggle({ id, className = "" }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  function toggleTheme() {
+  function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
     const nextDark = !root.classList.contains("dark");
-    root.classList.toggle("dark", nextDark);
-    window.localStorage.setItem("theme", nextDark ? "dark" : "light");
-    setIsDark(nextDark);
+
+    const applyTheme = () => {
+      root.classList.toggle("dark", nextDark);
+      window.localStorage.setItem("theme", nextDark ? "dark" : "light");
+      setIsDark(nextDark);
+    };
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (typeof document.startViewTransition !== "function" || prefersReducedMotion) {
+      applyTheme();
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    );
+
+    const transition = document.startViewTransition(() => {
+      applyTheme();
+    });
+
+    void transition.ready.then(() => {
+      root.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`,
+          ],
+        },
+        {
+          duration: 480,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          pseudoElement: "::view-transition-new(root)",
+        },
+      );
+    });
   }
 
   return (
