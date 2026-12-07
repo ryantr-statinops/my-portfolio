@@ -7,6 +7,7 @@ import {
 } from "../../data/github-activity-schema";
 
 const snapshot = githubActivitySchema.parse(rawSnapshot);
+const recentWeeks = snapshot.weeks.slice(-26);
 const EVENTS_CACHE_KEY = "gh_recent_events_v1";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -177,34 +178,34 @@ export default function GitHubActivity() {
         </div>
 
         {/* Summary Metrics */}
-        <div className="grid grid-cols-3 gap-3 border-y border-border py-4">
-          <div className="space-y-0.5">
-            <div className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+        <div className="grid grid-cols-3 divide-x divide-border border-y border-border py-4">
+          <div className="pr-3 sm:pr-5 space-y-1">
+            <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.totalContributions.toLocaleString("en-US")}
             </div>
-            <div className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
-              Contributions (12M)
+            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
+              Contributions
             </div>
           </div>
-          <div className="space-y-0.5">
-            <div className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+          <div className="px-3 sm:px-5 space-y-1">
+            <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.activeDays}
             </div>
-            <div className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
+            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
               Active Days
             </div>
           </div>
-          <div className="space-y-0.5">
-            <div className="font-serif text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
+          <div className="pl-3 sm:pl-5 space-y-1">
+            <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.currentStreak}d
             </div>
-            <div className="font-sans text-[11px] font-medium uppercase tracking-[0.12em] text-muted">
-              Current Streak
+            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
+              Streak
             </div>
           </div>
         </div>
 
-        {/* Monochrome Contribution Heatmap */}
+        {/* Monochrome Contribution Heatmap (Last 180 Days) */}
         <div className="space-y-3">
           <div
             ref={heatmapScrollRef}
@@ -212,12 +213,12 @@ export default function GitHubActivity() {
           >
             <div
               role="grid"
-              aria-label="52-week GitHub contribution heatmap"
+              aria-label="180-day GitHub contribution heatmap"
               onMouseLeave={() => setSelectedDay(null)}
-              className="inline-flex gap-[3px] min-w-max"
+              className="inline-flex gap-1 sm:gap-1.5 min-w-max"
             >
-              {snapshot.weeks.map((week, weekIdx) => (
-                <div key={weekIdx} role="row" className="flex flex-col gap-[3px]">
+              {recentWeeks.map((week, weekIdx) => (
+                <div key={weekIdx} role="row" className="flex flex-col gap-1 sm:gap-1.5">
                   {week.map((day) => {
                     const isSelected = selectedDay?.date === day.date;
                     return (
@@ -229,7 +230,7 @@ export default function GitHubActivity() {
                         onMouseEnter={() => setSelectedDay(day)}
                         onFocus={() => setSelectedDay(day)}
                         onClick={() => setSelectedDay(day)}
-                        className={`h-2.5 w-2.5 sm:h-[11px] sm:w-[11px] rounded-[2px] transition-transform duration-150 cursor-pointer ${
+                        className={`h-3 w-3 sm:h-4 sm:w-4 md:h-[18px] md:w-[18px] rounded-[2px] transition-transform duration-150 cursor-pointer ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : "hover:scale-110"}`}
                       />

@@ -19,7 +19,7 @@ describe("GitHub activity snapshot", () => {
     expect(html).toContain('aria-labelledby="activity-title"');
     expect(html).toContain("GitHub Activity");
     expect(html).toContain("@ryantr-statinops");
-    expect(html).toContain("52-week GitHub contribution heatmap");
+    expect(html).toContain("180-day GitHub contribution heatmap");
     expect(html).toContain("Recent Activity");
   });
 });
