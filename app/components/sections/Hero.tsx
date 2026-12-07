@@ -74,7 +74,7 @@ export default function Hero() {
           {/* Headline */}
           <div className="space-y-3">
             <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.25rem] font-medium tracking-tight text-foreground leading-[1.08]">
-              Explore, develop <span className="font-light">&amp;&nbsp;iterate.</span>
+              Explore, develop &amp;&nbsp;iterate.
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-muted font-normal leading-relaxed">
               Mathematics and Statistics student exploring different areas of technology, particularly quantitative finance, data, and AI.
