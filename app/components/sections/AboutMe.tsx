@@ -301,7 +301,10 @@ export default function AboutMe() {
           >
             <div className="overflow-hidden">
               {displayedFocus && (
-                <article className="rounded-sm border border-border bg-surface/50 p-4 sm:p-5 space-y-3">
+                <article
+                  key={displayedFocus.title}
+                  className="animate-editorial-fade-in rounded-sm border border-border bg-surface/50 p-4 sm:p-5 space-y-3"
+                >
                   <div className="flex items-start justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
