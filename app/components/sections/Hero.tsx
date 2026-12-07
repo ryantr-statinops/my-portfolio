@@ -29,7 +29,7 @@ export default function Hero() {
                 </svg>
               </div>
               <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-muted font-medium mt-0.5">
-                Quant Researcher - AI/ML Engineering
+                Quantitative Research - Financial Engineering
               </p>
               {/* Quick Social Link Icons */}
               <div className="mt-2 flex items-center gap-3 text-muted">
