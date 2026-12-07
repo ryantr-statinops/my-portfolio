@@ -34,7 +34,7 @@ test("mobile menu and keyboard navigation work without overflow", async ({ page 
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
   await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "PROJECTS", exact: true }).click();
+  await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL(/#projects$/);
   await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
   const expandBtnMobile = page.getByRole("button", { name: /View All Projects/i });
