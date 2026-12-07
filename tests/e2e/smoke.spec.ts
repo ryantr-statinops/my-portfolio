@@ -77,7 +77,6 @@ test("published projects expose matching status and repository in every category
       const button = page.locator(`[data-project-select="${project.id}"]`);
       await button.click();
       await expect(button).toHaveAttribute("aria-pressed", "true");
-      await expect(button.locator("[data-project-status]")).toHaveAttribute("data-project-status", project.status);
       const panel = page.locator("#project-overview-panel");
       await expect(panel.getByRole("heading")).toHaveText(project.title);
       await expect(panel.locator("[data-project-status]")).toHaveAttribute("data-project-status", project.status);

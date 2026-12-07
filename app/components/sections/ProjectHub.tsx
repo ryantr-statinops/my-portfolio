@@ -404,11 +404,8 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                                   : "hover:bg-surface/40"
                               }`}
                             >
-                              <span className="flex flex-wrap items-center justify-between gap-2">
-                                <span data-project-title className="text-xs sm:text-sm font-medium text-foreground">
-                                  {project.title}
-                                </span>
-                                <ProjectStatusBadge status={project.status} />
+                              <span data-project-title className="block text-xs sm:text-sm font-medium text-foreground">
+                                {project.title}
                               </span>
                             </button>
                           </li>

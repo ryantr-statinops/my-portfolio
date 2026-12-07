@@ -8,7 +8,7 @@ test("populated Hub orders, filters and resolves project selection", async ({ pa
   await expect(page.locator("[data-project-title]")).toHaveText(["Data First", "Software First", "Software Later"]);
   await expect(panel).toContainText("Overview of the first data engineering project.");
   await expect(panel.locator("[data-project-status]")).toHaveText("Status: Completed");
-  await expect(page.locator('[data-project-select="data-first"]')).toHaveAccessibleName("Data First Status: Completed");
+  await expect(page.locator('[data-project-select="data-first"]')).toHaveAccessibleName("Data First");
   const listBox = await page.getByRole("navigation", { name: "Choose a project" }).boundingBox();
   const panelBox = await panel.boundingBox();
   expect(panelBox!.x).toBeGreaterThan(listBox!.x + listBox!.width);
