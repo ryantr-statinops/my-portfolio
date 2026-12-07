@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import GitHubActivity from "../app/components/sections/GitHubActivity";
 import rawSnapshot from "../app/data/github-activity.json";
 import { githubActivitySchema } from "../app/data/github-activity-schema";
 
@@ -9,5 +12,14 @@ describe("GitHub activity snapshot", () => {
     expect(parsed.weeks.length).toBeGreaterThanOrEqual(20);
     expect(parsed.totalContributions).toBeGreaterThanOrEqual(0);
     expect(parsed.recentEvents.length).toBeGreaterThan(0);
+  });
+
+  it("prerenders GitHub Activity section with heatmap and recent events", () => {
+    const html = renderToStaticMarkup(createElement(GitHubActivity));
+    expect(html).toContain('aria-labelledby="activity-title"');
+    expect(html).toContain("GitHub Activity");
+    expect(html).toContain("@ryantr-statinops");
+    expect(html).toContain("52-week GitHub contribution heatmap");
+    expect(html).toContain("Recent Activity");
   });
 });
