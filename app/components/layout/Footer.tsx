@@ -23,7 +23,7 @@ export default function Footer({ transparentBackground = false }: Props) {
           <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
             Have an idea, a project, or a shared interest in data, AI or software? I’d love to hear from you.
           </p>
-          <p className="mt-1 text-xs sm:text-sm text-muted/80">
+          <p className="mt-1 text-sm text-muted">
             I’m also open to internship and entry-level opportunities in these fields.
           </p>
         </div>

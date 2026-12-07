@@ -28,7 +28,7 @@ export default function Hero() {
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
               </div>
-              <p className="text-[11px] sm:text-xs uppercase tracking-[0.14em] text-muted font-medium mt-0.5">
+              <p className="text-xs sm:text-[13px] uppercase tracking-[0.14em] text-muted font-medium mt-0.5">
                 Quantitative Research - Financial Engineering
               </p>
               {/* Quick Social Link Icons */}
@@ -76,7 +76,7 @@ export default function Hero() {
             <h1 className="font-serif text-4xl sm:text-5xl md:text-[3.25rem] font-medium tracking-tight text-foreground leading-[1.08]">
               Explore, develop &amp;&nbsp;iterate.
             </h1>
-            <p className="max-w-2xl text-sm sm:text-base text-muted font-normal leading-relaxed">
+            <p className="max-w-2xl text-[15px] sm:text-base text-muted font-normal leading-relaxed">
               Uniting quantitative finance, backend engineering, and applied AI through systematic research and resilient systems.
             </p>
           </div>
