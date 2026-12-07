@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md)
 
-Find behavior and state ownership for the homepage and Project Hub.
+User-facing sections, interactive widgets, and navigation behavior on the single-page portfolio.
 
 ## Contents
 
@@ -12,13 +12,16 @@ Find behavior and state ownership for the homepage and Project Hub.
 
 ## Pages
 
-- [Homepage and navigation](homepage-and-navigation.md)
-- [Project Hub](project-hub.md)
+- [Homepage and navigation](homepage-and-navigation.md) — `Hero`, `AboutMe`, `Technologies`, `Footer`, `Navbar`, `MobileOverlay`, `VerticalStepper`, `FloatingContact`, and `ThemeToggle`.
+- [Project Hub](project-hub.md) — Option 1 Editorial Index, `Featured Work` lookbook accordion, category filtering, and Dior-style mask reveal.
+- [GitHub Activity](github-activity.md) — 30-week monochrome contribution heatmap, summary metrics, recent events, and client refresh.
 
 ## Source references
 
-- [app/routes/home.tsx](../../app/routes/home.tsx) — `export default function Home` ([line 19](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19)).
+- `app/routes/home.tsx` → `Home`
+- `app/components/layout/SiteShell.tsx` → `SiteShell`
 
 ## Related documents
 
-- [Documentation index](../README.md)
+- [Source code map](../reference/code-map.md)
+- [Data](../data/README.md)
