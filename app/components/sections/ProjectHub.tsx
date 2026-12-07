@@ -375,7 +375,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                   <nav
                     ref={listRef}
                     aria-label="Choose a project"
-                    className="border-b lg:border-b-0 border-border pr-2 h-[min(280px,45svh)] lg:h-[min(420px,54svh)] overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="border-b lg:border-b-0 border-border pr-2 max-h-[min(260px,40svh)] lg:h-[min(420px,54svh)] lg:max-h-none overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
                     <div className="relative">
                       <span
