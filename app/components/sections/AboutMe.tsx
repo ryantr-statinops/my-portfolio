@@ -34,7 +34,7 @@ const organizations = [
   {
     name: "Ton Duc Thang University Startup Club",
     role: "Member / Contributor",
-    period: "Active",
+    period: "2024 - Present",
   },
 ];
 
@@ -188,14 +188,11 @@ export default function AboutMe() {
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Undergraduate</span>
           </div>
           <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6 text-sm">
-            <div className="w-32 sm:w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">2024–Present</div>
+            <div className="w-32 sm:w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">2024 - 2028</div>
             <div className="min-w-0 flex-1 space-y-1">
               <h4 className="text-sm font-semibold text-foreground">BSc in Statistics</h4>
               <p className="text-xs text-muted">
-                Ton Duc Thang University<br />Faculty of Mathematics &amp; Statistics · 2024–Present
-              </p>
-              <p className="text-sm sm:text-[15px] text-muted leading-relaxed pt-1">
-                Curriculum focused on mathematical statistics, probability theory, computational analytics, and data-driven systems.
+                Ton Duc Thang University<br />Faculty of Mathematics &amp; Statistics · 2024 - 2028
               </p>
             </div>
           </div>
