@@ -119,7 +119,7 @@ test("About Me navigation and responsive cards work at every breakpoint", async 
     await page.goto("./");
     if (width === 320) {
       await page.getByRole("button", { name: "Open menu" }).click();
-      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "ABOUT ME", exact: true }).click();
+      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Experience", exact: true }).click();
     } else {
       await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Experience", exact: true }).click();
     }
@@ -182,7 +182,7 @@ test("Connect navigation, compact layout and Back to top work responsively", asy
     await page.goto("./");
     if (width === 320) {
       await page.getByRole("button", { name: "Open menu" }).click();
-      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "CONNECT", exact: true }).click();
+      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Contact", exact: true }).click();
     } else {
       await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact", exact: true }).click();
     }
