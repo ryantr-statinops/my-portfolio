@@ -199,13 +199,13 @@ Follow the [deployment guide](docs/deployment/github-pages.md) to diagnose a fai
 
 ## Documentation
 
-Start at the [documentation index](docs/README.md). Each area includes navigation and references to source files and verified code revisions.
+Start at the [documentation index](docs/README.md). Each area includes navigation, invariants, and symbol-level source references.
 
 | Area | Guide |
 |---|---|
 | Purpose and current state | [Overview](docs/overview.md) |
 | Routing and rendering | [Architecture](docs/architecture/README.md) |
-| Homepage and Project Hub | [Features](docs/features/README.md) |
+| Homepage, Project Hub and GitHub Activity | [Features](docs/features/README.md) |
 | Schema and authoring | [Data](docs/data/README.md) |
 | Styling and assets | [Design](docs/design/README.md) |
 | Setup and tests | [Development](docs/development/README.md) |

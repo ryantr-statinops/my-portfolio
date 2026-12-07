@@ -1,8 +1,8 @@
-# Data and content
+# Data
 
 [Documentation index](../README.md)
 
-Author repository overviews and understand their validation contract.
+Validated JSON catalogs, Zod schemas, authoring rules, and automated data sync pipelines.
 
 ## Contents
 
@@ -12,13 +12,17 @@ Author repository overviews and understand their validation contract.
 
 ## Pages
 
-- [Project overview authoring](content-authoring.md)
-- [Project overview schema](project-schema.md)
+- [Project overview authoring](content-authoring.md) — Rules for adding and maintaining records in `app/data/projects.json`.
+- [Project overview schema](project-schema.md) — Zod constraints, lifecycle statuses, and repository URL validation.
+- [GitHub activity schema](github-activity-schema.md) — `githubActivitySchema`, `app/data/github-activity.json`, `scripts/fetch-github-activity.mjs`, and `sync-github-activity.yml`.
 
 ## Source references
 
-- [app/routes/home.tsx](../../app/routes/home.tsx) — `export default function Home` ([line 19](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19)).
+- `app/data/projects.ts` → `projects`
+- `app/data/project-schema.ts` → `projectCatalogSchema`
+- `app/data/github-activity-schema.ts` → `githubActivitySchema`
 
 ## Related documents
 
-- [Documentation index](../README.md)
+- [Project Hub](../features/project-hub.md)
+- [GitHub Activity](../features/github-activity.md)

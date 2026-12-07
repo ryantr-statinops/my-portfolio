@@ -16,7 +16,7 @@ This repository (`my-portfolio`) is a personal Command Center Portfolio built wi
   - `app/components/interactive/` — Dynamic widgets (e.g. `VideoBackground`).
   - `app/components/layout/` — Shell, Navbar, Footer, Theme toggle.
   - `app/data/` — Static project catalog (`projects.json`), Zod schema, and catalog helpers.
-- `docs/` — Architecture, design, data authoring, and operational guides.
+- `docs/` — Architecture, design, data authoring, operational guides, and agent lookup index (`docs/README.md`, `docs/reference/code-map.md`).
 - `tests/` — Test suites and baseline snapshots.
 - `.agents/` — Custom agent workspace definitions:
   - `.agents/skills/` — Reusable domain skills and instructions.

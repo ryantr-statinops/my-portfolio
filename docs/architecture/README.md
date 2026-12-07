@@ -30,7 +30,7 @@ flowchart TD
 
 root.tsx owns the HTML document, assets, metadata and SiteShell around the outlet. SiteShell owns navigation, shared footer, background media and reveal behavior. Home passes parsed project records into ProjectHub. Filtering and selection helpers are pure functions.
 
-The catalog is imported at build time and bundled for the browser; nothing fetches GitHub data at runtime. No secret is needed. The static fallback exposes every overview before JavaScript activates list/panel controls.
+The project catalog is imported and validated at build time (`projects.ts`). `GitHubActivity` also ships a build-time validated snapshot (`github-activity.json`) and performs an optional client-side REST refresh cached in `sessionStorage`. No secret is required. Static fallbacks expose content before JavaScript hydrates interactive controls.
 
 ## Pages
 
@@ -39,9 +39,10 @@ The catalog is imported at build time and bundled for the browser; nothing fetch
 
 ## Source references
 
-- [app/root.tsx](../../app/root.tsx) — `export default function App` ([line 43](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/root.tsx#L43)).
-- [app/data/projects.ts](../../app/data/projects.ts) — `export const projects` ([line 4](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/projects.ts#L4)).
-- [app/data/project-hub.ts](../../app/data/project-hub.ts) — `export function projectsForCategory` ([line 5](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-hub.ts#L5)).
+- `app/root.tsx` → `App`, `Layout`, `meta`, `links`
+- `app/data/projects.ts` → `projects`
+- `app/data/project-hub.ts` → `projectsForCategory`, `resolveSelectedProject`
+- `app/data/github-activity-schema.ts` → `githubActivitySchema`
 
 ## Related documents
 

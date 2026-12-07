@@ -17,7 +17,7 @@ Validate the twelve-project production catalog and isolated populated/empty Hub 
 
 | Command | Coverage |
 |---|---|
-| npm run test:unit | Schema, six lifecycle statuses, published catalog, category/selection helpers and static fallback rendering |
+| `npm run test:unit` | Schema (`project-schema`, `github-activity-schema`), lifecycle statuses, catalog, selection helpers, and SSR render tests (`about`, `footer`, `floating-contact`, `project-hub`) |
 | npm run check | Route type generation and TypeScript |
 | npm run mcp:check | Read-only check that generated MCP client configurations match the shared manifest |
 | npm run mcp:test | Offline Node tests for MCP adapters, sync preservation/conflicts and credential-header resolution |
@@ -40,7 +40,7 @@ Connect tests cover four link destinations, external-link hints, 44 px targets, 
 
 Install browsers with npx playwright install chromium (or --with-deps chromium where Linux dependency installation is permitted). Playwright builds/serves the production artifact on port 4173 and starts a separate Vite fixture server on 4174. Fixtures live under tests/fixtures and are not imported by application routes or copied into dist. The fixture stylesheet imports real global styles and explicitly scans app classes.
 
-CI uses the pinned Playwright 1.63.0 Noble container, one worker and two retries. Local defaults use parallel workers and no retries. Match the browser/container before accepting environment-sensitive screenshot changes.
+Playwright writes artifacts into `test-results/` by default. If a local `test-results/` directory is root-owned (e.g., after container runs), pass `--output=/tmp/pw-test-results` to Playwright commands. See [Pre-Deploy Verification Checklist](../deployment/github-pages.md#pre-deploy-verification-checklist) for the full release gate sequence.
 
 ## Visual contract
 
@@ -56,10 +56,12 @@ Production smoke tests read the validated catalog and check all project selectio
 
 ## Source references
 
-- [tests/project-hub-render.test.ts](../../tests/project-hub-render.test.ts) — `describe(` ([line 10](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/project-hub-render.test.ts#L10)).
-- [tests/e2e/project-hub.spec.ts](../../tests/e2e/project-hub.spec.ts) — `test(` ([line 5](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/tests/e2e/project-hub.spec.ts#L5)).
-- [tests/e2e/visual.spec.ts](../../tests/e2e/visual.spec.ts) — `const viewports` ([line 2](https://github.com/ryantr-statinops/my-portfolio/blob/28ad4c6caacdb33f8abfd3d0e54303d346401587/tests/e2e/visual.spec.ts#L2)).
-- [playwright.config.ts](../../playwright.config.ts) — `webServer:` ([line 22](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/playwright.config.ts#L22)).
+- `tests/project-hub-render.test.ts` → SSR Hub fallback assertions
+- `tests/github-activity.test.ts` → `githubActivitySchema` & snapshot checks
+- `tests/e2e/project-hub.spec.ts` → Project Hub browser interactions
+- `tests/e2e/smoke.spec.ts` → Navigation, mobile menu, GitHub Activity & 404 checks
+- `tests/e2e/visual.spec.ts` → `viewports`
+- `playwright.config.ts` → `webServer`
 
 ## Related documents
 

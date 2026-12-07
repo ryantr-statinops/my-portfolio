@@ -16,7 +16,9 @@ Trace CI validation and publication of the static site.
 
 ## Source references
 
-- [app/routes/home.tsx](../../app/routes/home.tsx) — `export default function Home` ([line 19](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19)).
+- `app/routes/home.tsx` → `Home`
+- `.github/workflows/deploy.yml` → `Deploy to GitHub Pages`
+- `.github/workflows/sync-github-activity.yml` → `Sync GitHub Activity`
 
 ## Related documents
 

@@ -16,7 +16,9 @@ Find token, typography, media and responsive-layout ownership.
 
 ## Source references
 
-- [app/routes/home.tsx](../../app/routes/home.tsx) — `export default function Home` ([line 19](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19)).
+- `app/routes/home.tsx` → `Home`
+- `src/styles/global.css` → `@theme`
+- `src/styles/boxes.css` → `.info-box`
 
 ## Related documents
 
