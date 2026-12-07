@@ -77,7 +77,7 @@ export default function Hero() {
               Explore, develop &amp;&nbsp;iterate.
             </h1>
             <p className="max-w-2xl text-sm sm:text-base text-muted font-normal leading-relaxed">
-              Mathematics and Statistics student exploring different areas of technology, particularly quantitative finance, data, and AI.
+              Uniting quantitative finance, backend engineering, and applied AI through systematic research and resilient systems.
             </p>
           </div>
 
