@@ -21,10 +21,7 @@ export default function Footer({ transparentBackground = false }: Props) {
             Let’s connect
           </h2>
           <p className="mt-2 text-sm sm:text-base text-muted leading-relaxed">
-            Have an idea, a project, or a shared interest in data, AI or software? I’d love to hear from you.
-          </p>
-          <p className="mt-1 text-sm text-muted">
-            I’m also open to internship and entry-level opportunities in these fields.
+            Have an ambitious idea, a research question, or a shared curiosity in quantitative finance, backend systems, and applied AI? Let’s exchange notes and build together.
           </p>
         </div>
 
