@@ -73,11 +73,7 @@ This is test/example content, not a published repository record. Add your own re
 
 ## Source references
 
-- [app/data/project-schema.ts](../../app/data/project-schema.ts) — [projectStatusSchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L5).
-
-- [app/data/project-schema.ts](../../app/data/project-schema.ts) — `export const repositoryUrlSchema` ([line 8](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L8)).
-- [app/data/project-schema.ts](../../app/data/project-schema.ts) — `export const projectSchema` ([line 17](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L17)).
-- [app/data/project-schema.ts](../../app/data/project-schema.ts) — `export const projectCatalogSchema` ([line 28](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L28)).
+- `app/data/project-schema.ts` → `projectCategorySchema`, `projectStatusSchema`, `ProjectStatus`, `repositoryUrlSchema`, `projectSchema`, `projectCatalogSchema`, `ProjectOverview`
 
 ## Related documents
 
