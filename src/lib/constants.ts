@@ -1,5 +1,5 @@
 export const SITE = {
-  title: "Ryan Tran | Command Center",
+  title: "Ryan Tran — Portfolio",
   description: "Applied Statistics student — Quantitative Finance & System Architecture",
   site: "https://ryantr-statinops.github.io",
   base: "/my-portfolio",

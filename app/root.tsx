@@ -15,11 +15,11 @@ export const links: LinksFunction = () => [
 ];
 
 export const meta: MetaFunction = () => [
-  { title: "Ryan Tran | Command Center" },
+  { title: "Ryan Tran — Portfolio" },
   { name: "description", content: "Applied Statistics student — Quantitative Finance & System Architecture" },
   { name: "robots", content: "index, follow" },
   { property: "og:type", content: "website" },
-  { property: "og:title", content: "Ryan Tran | Command Center" },
+  { property: "og:title", content: "Ryan Tran — Portfolio" },
   { property: "og:description", content: "Applied Statistics student — Quantitative Finance & System Architecture" },
   { name: "twitter:card", content: "summary_large_image" },
 ];
