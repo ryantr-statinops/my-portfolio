@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const experiences = [
   {
@@ -79,8 +79,10 @@ const contacts = [
 ];
 
 export default function AboutMe() {
+  const focusContainerRef = useRef<HTMLDivElement>(null);
   const [hoveredFocus, setHoveredFocus] = useState<string | null>(null);
   const [pinnedFocus, setPinnedFocus] = useState<string | null>(null);
+  const [isTouchPaused, setIsTouchPaused] = useState(false);
   const [lastFocusTitle, setLastFocusTitle] = useState<string | null>(null);
 
   const activeFocusTitle = pinnedFocus ?? hoveredFocus;
@@ -88,7 +90,18 @@ export default function AboutMe() {
   const displayedFocusTitle = activeFocusTitle ?? lastFocusTitle;
   const displayedFocus = focusAreas.find((area) => area.title === displayedFocusTitle) ?? null;
   const isDrawerOpen = Boolean(activeFocus);
-  const isMarqueePaused = Boolean(hoveredFocus || pinnedFocus);
+  const isMarqueePaused = Boolean(hoveredFocus || pinnedFocus || isTouchPaused);
+
+  useEffect(() => {
+    if (!pinnedFocus) return;
+    const handleOutsidePointer = (event: PointerEvent) => {
+      if (focusContainerRef.current && !focusContainerRef.current.contains(event.target as Node)) {
+        setPinnedFocus(null);
+      }
+    };
+    document.addEventListener("pointerdown", handleOutsidePointer);
+    return () => document.removeEventListener("pointerdown", handleOutsidePointer);
+  }, [pinnedFocus]);
 
   const activateHover = (title: string) => {
     setHoveredFocus(title);
@@ -220,7 +233,14 @@ export default function AboutMe() {
             </span>
           </div>
 
-          <div className="space-y-3" onMouseLeave={() => setHoveredFocus(null)}>
+          <div
+            ref={focusContainerRef}
+            className="space-y-3"
+            onMouseLeave={() => setHoveredFocus(null)}
+            onTouchStart={() => setIsTouchPaused(true)}
+            onTouchEnd={() => setIsTouchPaused(false)}
+            onTouchCancel={() => setIsTouchPaused(false)}
+          >
             <div
               data-focus-grid
               className="relative overflow-hidden py-2"
@@ -333,7 +353,7 @@ export default function AboutMe() {
                         type="button"
                         onClick={() => setPinnedFocus(null)}
                         aria-label={`Close ${displayedFocus.title} details`}
-                        className="shrink-0 rounded-sm border border-border px-2 py-0.5 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+                        className="shrink-0 inline-flex min-h-9 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
                       >
                         Close
                       </button>
