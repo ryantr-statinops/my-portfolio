@@ -7,7 +7,7 @@ import {
 } from "../../data/github-activity-schema";
 
 const snapshot = githubActivitySchema.parse(rawSnapshot);
-const recentWeeks = snapshot.weeks.slice(-26);
+const recentWeeks = snapshot.weeks.slice(-30);
 const EVENTS_CACHE_KEY = "gh_recent_events_v1";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
@@ -205,17 +205,18 @@ export default function GitHubActivity() {
           </div>
         </div>
 
-        {/* Monochrome Contribution Heatmap (Last 180 Days) */}
+        {/* Monochrome Contribution Heatmap (Last 30 Weeks) */}
         <div className="space-y-3">
           <div
             ref={heatmapScrollRef}
-            className="overflow-x-auto pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+            className="overflow-x-auto sm:overflow-visible pb-2 [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
           >
             <div
               role="grid"
-              aria-label="180-day GitHub contribution heatmap"
+              aria-label="Recent GitHub contribution heatmap"
               onMouseLeave={() => setSelectedDay(null)}
-              className="inline-flex gap-1 sm:gap-1.5 min-w-max"
+              style={{ "--heatmap-cols": recentWeeks.length } as React.CSSProperties}
+              className="inline-flex sm:grid sm:w-full sm:[grid-template-columns:repeat(var(--heatmap-cols),minmax(0,1fr))] gap-1 sm:gap-1.5 min-w-max sm:min-w-0"
             >
               {recentWeeks.map((week, weekIdx) => (
                 <div key={weekIdx} role="row" className="flex flex-col gap-1 sm:gap-1.5">
@@ -230,7 +231,7 @@ export default function GitHubActivity() {
                         onMouseEnter={() => setSelectedDay(day)}
                         onFocus={() => setSelectedDay(day)}
                         onClick={() => setSelectedDay(day)}
-                        className={`h-3 w-3 sm:h-4 sm:w-4 md:h-[18px] md:w-[18px] rounded-[2px] transition-transform duration-150 cursor-pointer ${
+                        className={`h-3.5 w-3.5 sm:h-auto sm:w-full sm:aspect-square rounded-[2px] transition-transform duration-150 cursor-pointer ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : "hover:scale-110"}`}
                       />
