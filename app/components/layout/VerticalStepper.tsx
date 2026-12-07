@@ -5,6 +5,7 @@ const sections = [
   { id: "main", label: "Intro", isSectionTarget: false },
   { id: "about-me", label: "ABOUT ME", isSectionTarget: true },
   { id: "projects", label: "PROJECTS", isSectionTarget: true },
+  { id: "activity", label: "ACTIVITY", isSectionTarget: true },
   { id: "connect", label: "CONNECT", isSectionTarget: true },
 ];
 

@@ -1,6 +1,7 @@
 import type { MetaFunction } from "react-router";
 import { SITE } from "../../src/lib/constants";
 import AboutMe from "../components/sections/AboutMe";
+import GitHubActivity from "../components/sections/GitHubActivity";
 import Hero from "../components/sections/Hero";
 import ProjectHub from "../components/sections/ProjectHub";
 import Technologies from "../components/sections/Technologies";
@@ -24,6 +25,7 @@ export default function Home() {
       <AboutMe />
       <ProjectHub projects={projects} />
       <Technologies />
+      <GitHubActivity />
     </>
   );
 }
