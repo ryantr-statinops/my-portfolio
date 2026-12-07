@@ -31,7 +31,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
             aria-label="Open menu"
             aria-controls="mobile-nav-overlay"
             aria-expanded={menuOpen}
-            className="group flex cursor-pointer items-center gap-2 text-xs font-medium tracking-wide text-foreground transition-opacity hover:opacity-70 sm:hidden"
+            className="group -ml-2 flex min-h-10 cursor-pointer items-center gap-2 px-2 text-xs font-medium tracking-wide text-foreground transition-opacity hover:opacity-70 sm:hidden"
           >
             <div className="flex w-5 flex-col gap-[5px]">
               <span className="block h-[1.5px] w-full bg-foreground transition-transform group-hover:translate-x-0.5" />
