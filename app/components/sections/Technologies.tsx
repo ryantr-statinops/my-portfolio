@@ -166,7 +166,7 @@ export default function Technologies() {
               25 Official Tools
             </span>
           </div>
-          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-muted leading-relaxed">
             Languages, frameworks, and engineering platforms powering data pipelines, AI models, and distributed systems.
           </p>
         </div>

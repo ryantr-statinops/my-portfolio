@@ -29,7 +29,7 @@ function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOv
         {project.title}
       </h3>
       <p
-        className="animate-editorial-rise whitespace-pre-line text-xs sm:text-sm leading-relaxed text-muted"
+        className="animate-editorial-rise whitespace-pre-line text-sm sm:text-[15px] leading-relaxed text-muted"
         style={{ animationDelay: `${baseDelayMs + 260}ms` }}
       >
         {project.description}
@@ -169,7 +169,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
             </h2>
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{projects.length} Repositories</span>
           </div>
-          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-muted leading-relaxed">
             Explore projects by domain, read the overview and browse the source repository.
           </p>
         </header>
@@ -215,7 +215,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                       </h4>
 
                       <div className="shrink-0 flex items-center gap-3">
-                        <span className="hidden sm:inline font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                        <span className="hidden sm:inline font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                           {CATEGORY_MAP[project.category]}
                         </span>
                         {isPinned && (
@@ -248,7 +248,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                         <div className="pb-5 pt-1 space-y-3">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <span className="sm:hidden font-sans text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                              <span className="sm:hidden font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
                                 {CATEGORY_MAP[project.category]}
                               </span>
                               <ProjectStatusBadge status={project.status} />
@@ -258,14 +258,14 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={isOpen ? 0 : -1}
-                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
+                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
                             >
                               View repository <span aria-hidden="true">↗</span>
                               <span className="sr-only"> (opens in a new tab)</span>
                             </a>
                           </div>
 
-                          <p className="text-xs sm:text-sm text-muted leading-relaxed max-w-2xl">
+                          <p className="text-sm sm:text-[15px] text-muted leading-relaxed max-w-2xl">
                             {project.description}
                           </p>
 
@@ -274,7 +274,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               {project.stack.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-muted"
+                                  className="rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[11px] font-medium uppercase tracking-wider text-muted"
                                 >
                                   {tech}
                                 </span>
@@ -298,7 +298,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
               <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">
                 All Projects Archive
               </h3>
-              <p className="text-xs sm:text-sm text-muted">
+              <p className="text-sm sm:text-[15px] text-muted">
                 {isExpanded
                   ? `Exploring all ${projects.length} repositories across engineering domains`
                   : `Browse ${projects.length} repositories in software, data, and AI`}
@@ -404,7 +404,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                                   : "hover:bg-surface/40"
                               }`}
                             >
-                              <span data-project-title className="block text-xs sm:text-sm font-medium text-foreground">
+                              <span data-project-title className="block text-sm font-medium text-foreground">
                                 {project.title}
                               </span>
                             </button>
