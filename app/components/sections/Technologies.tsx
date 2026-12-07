@@ -157,18 +157,13 @@ export default function Technologies() {
     <section id="skills" aria-labelledby="technologies-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
       <div className="w-full space-y-6">
         {/* Section Header */}
-        <div className="space-y-1.5">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 id="technologies-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
-              Technologies
-            </h2>
-            <span className="rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
-              25 Official Tools
-            </span>
-          </div>
-          <p className="text-sm sm:text-[15px] text-muted leading-relaxed">
-            Languages, frameworks, and engineering platforms powering data pipelines, AI models, and distributed systems.
-          </p>
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="technologies-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
+            Technologies
+          </h2>
+          <span className="rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">
+            25 Official Tools
+          </span>
         </div>
 
         {/* 3-Row Bidirectional Marquee with Gradient Masking */}
