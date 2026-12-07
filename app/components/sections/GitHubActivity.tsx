@@ -213,6 +213,7 @@ export default function GitHubActivity() {
             <div
               role="grid"
               aria-label="52-week GitHub contribution heatmap"
+              onMouseLeave={() => setSelectedDay(null)}
               className="inline-flex gap-[3px] min-w-max"
             >
               {snapshot.weeks.map((week, weekIdx) => (
@@ -227,7 +228,7 @@ export default function GitHubActivity() {
                         aria-label={`${day.count} contributions on ${day.date}`}
                         onMouseEnter={() => setSelectedDay(day)}
                         onFocus={() => setSelectedDay(day)}
-                        onClick={() => setSelectedDay((prev) => (prev?.date === day.date ? null : day))}
+                        onClick={() => setSelectedDay(day)}
                         className={`h-2.5 w-2.5 sm:h-[11px] sm:w-[11px] rounded-[2px] transition-transform duration-150 cursor-pointer ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : "hover:scale-110"}`}
