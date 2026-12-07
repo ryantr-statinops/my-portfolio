@@ -204,7 +204,7 @@ test("Connect remains readable without JavaScript", async ({ browser }) => {
   const footer = page.locator("#connect");
   await expect(footer.getByRole("heading", { name: "Let’s connect", exact: true })).toBeVisible();
   await expect(footer.getByRole("link")).toHaveCount(4);
-  await expect(footer).toContainText("Have an idea, a project");
+  await expect(footer).toContainText("Have an ambitious idea, a research question");
   await context.close();
 });
 
