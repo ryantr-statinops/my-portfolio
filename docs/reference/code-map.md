@@ -2,66 +2,64 @@
 
 [Documentation index](../README.md) · [Section index](README.md)
 
-Relative links open the working copy; permalinks identify exact source locations.
+Layered symbol-to-file index for rapid agent lookup and codebase navigation.
 
-## Contents
+## Routes & Shell
 
-- [Implementation map](#implementation-map)
-- [Other inputs](#other-inputs)
-- [Source references](#source-references)
-- [Related documents](#related-documents)
+| File | Exported Symbols | Role | Tests |
+|---|---|---|---|
+| [app/routes.ts](../../app/routes.ts) | `export default` | React Router route table (`index("routes/home.tsx")`) | `tests/e2e/smoke.spec.ts` |
+| [app/root.tsx](../../app/root.tsx) | `links`, `meta`, `Layout`, `App` | HTML shell, fonts, theme bootstrap, global meta | `tests/e2e/smoke.spec.ts` |
+| [app/entry.server.tsx](../../app/entry.server.tsx) | `streamTimeout`, `handleRequest` | Prerendering server entry | `npm run build` |
+| [app/routes/home.tsx](../../app/routes/home.tsx) | `meta`, `Home` | Single-page composition of all 6 homepage sections | `tests/e2e/smoke.spec.ts`, `tests/e2e/visual.spec.ts` |
+| [app/components/layout/SiteShell.tsx](../../app/components/layout/SiteShell.tsx) | `SiteShell` | Page frame wrapping `Navbar`, `MobileOverlay`, main, `Footer` | `tests/e2e/smoke.spec.ts` |
+| [app/components/layout/Navbar.tsx](../../app/components/layout/Navbar.tsx) | `Navbar` | Fixed header, desktop section links, mobile menu trigger | `tests/e2e/smoke.spec.ts` |
+| [app/components/layout/MobileOverlay.tsx](../../app/components/layout/MobileOverlay.tsx) | `MobileOverlay` | Top-Down Editorial Drawer (M2) with `inert` & backdrop close | `tests/e2e/smoke.spec.ts` |
+| [app/components/layout/ThemeToggle.tsx](../../app/components/layout/ThemeToggle.tsx) | `ThemeToggle` | Light/dark theme toggle persisted to `localStorage` | `tests/e2e/smoke.spec.ts` |
+| [app/components/layout/VerticalStepper.tsx](../../app/components/layout/VerticalStepper.tsx) | `VerticalStepper` | Section progress indicator (`#hero`..`#github`) | `tests/e2e/smoke.spec.ts` |
+| [app/components/layout/Footer.tsx](../../app/components/layout/Footer.tsx) | `Footer` | Closing connect prompt and external links | `tests/footer-render.test.ts` |
 
-## Implementation map
+## Sections & Interactive Widgets
 
-| File | Exact entry points |
-|---|---|
-| [app/components/interactive/VideoBackground.tsx](../../app/components/interactive/VideoBackground.tsx) | [VideoBackground](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/components/interactive/VideoBackground.tsx#L4) |
-| [app/components/interactive/video-background.css](../../app/components/interactive/video-background.css) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/components/interactive/video-background.css#L1) |
-| [app/components/layout/Footer.tsx](../../app/components/layout/Footer.tsx) | [Footer](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/layout/Footer.tsx#L12) |
-| [app/components/layout/MobileOverlay.tsx](../../app/components/layout/MobileOverlay.tsx) | [MobileOverlay](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/layout/MobileOverlay.tsx#L18) |
-| [app/components/layout/Navbar.tsx](../../app/components/layout/Navbar.tsx) | [Navbar](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/layout/Navbar.tsx#L17) |
-| [app/components/layout/SiteShell.tsx](../../app/components/layout/SiteShell.tsx) | [SiteShell](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/layout/SiteShell.tsx#L9) |
-| [app/components/layout/ThemeToggle.tsx](../../app/components/layout/ThemeToggle.tsx) | [ThemeToggle](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/layout/ThemeToggle.tsx#L5) |
-| [app/components/sections/AboutMe.tsx](../../app/components/sections/AboutMe.tsx) | [AboutMe](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/sections/AboutMe.tsx#L17) |
-| [app/components/sections/Hero.tsx](../../app/components/sections/Hero.tsx) | [Hero](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/sections/Hero.tsx#L3) |
-| [app/components/ProjectStatusBadge.tsx](../../app/components/ProjectStatusBadge.tsx) | [PROJECT_STATUS](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/components/ProjectStatusBadge.tsx#L3), [ProjectStatusBadge](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/components/ProjectStatusBadge.tsx#L12) |
-| [app/components/sections/ProjectHub.tsx](../../app/components/sections/ProjectHub.tsx) | [ProjectOverviewPanel](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/sections/ProjectHub.tsx#L10), [ProjectHub](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/app/components/sections/ProjectHub.tsx#L26) |
-| [app/data/project-hub.ts](../../app/data/project-hub.ts) | [ProjectCategory](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-hub.ts#L3), [projectsForCategory](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-hub.ts#L5), [resolveSelectedProject](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-hub.ts#L10) |
-| [app/data/project-schema.ts](../../app/data/project-schema.ts) | [projectStatusSchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L5), [ProjectStatus](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L6), [projectCategorySchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L4), [repositoryUrlSchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L8), [projectSchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L17), [projectCatalogSchema](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L28), [ProjectOverview](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/project-schema.ts#L39) |
-| [app/data/projects.json](../../app/data/projects.json) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/projects.json#L1) |
-| [app/data/projects.ts](../../app/data/projects.ts) | [projects](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/data/projects.ts#L4) |
-| [app/entry.server.tsx](../../app/entry.server.tsx) | [streamTimeout](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/entry.server.tsx#L7), [handleRequest](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/entry.server.tsx#L9) |
-| [app/root.tsx](../../app/root.tsx) | [links](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/root.tsx#L8), [meta](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/root.tsx#L14), [Layout](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/root.tsx#L24), [App](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/root.tsx#L43) |
-| [app/routes.ts](../../app/routes.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/routes.ts#L3) |
-| [app/routes/home.tsx](../../app/routes/home.tsx) | [meta](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L10), [Home](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19) |
-| [scripts/prepare-static-artifact.mjs](../../scripts/prepare-static-artifact.mjs) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/scripts/prepare-static-artifact.mjs#L1) |
-| [scripts/static-preview.mjs](../../scripts/static-preview.mjs) | [resolveFile](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/scripts/static-preview.mjs#L26) |
-| [src/lib/constants.ts](../../src/lib/constants.ts) | [SITE](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/src/lib/constants.ts#L1), [CATEGORY_IDS](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/src/lib/constants.ts#L8), [CATEGORY_MAP](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/src/lib/constants.ts#L15) |
-| [src/lib/sectionNavigation.ts](../../src/lib/sectionNavigation.ts) | [navigateToSection](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/src/lib/sectionNavigation.ts#L1) |
-| [src/styles/global.css](../../src/styles/global.css) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/src/styles/global.css#L1) |
-| [tests/e2e/project-hub.spec.ts](../../tests/e2e/project-hub.spec.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/tests/e2e/project-hub.spec.ts#L5) |
-| [tests/e2e/smoke.spec.ts](../../tests/e2e/smoke.spec.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/tests/e2e/smoke.spec.ts#L6) |
-| [tests/e2e/static-artifact.spec.ts](../../tests/e2e/static-artifact.spec.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/e2e/static-artifact.spec.ts#L9) |
-| [tests/e2e/visual.spec.ts](../../tests/e2e/visual.spec.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/28ad4c6caacdb33f8abfd3d0e54303d346401587/tests/e2e/visual.spec.ts#L43) |
-| [tests/fixtures/hub.html](../../tests/fixtures/hub.html) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/fixtures/hub.html#L1) |
-| [tests/fixtures/hub.tsx](../../tests/fixtures/hub.tsx) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/fixtures/hub.tsx#L1) |
-| [tests/fixtures/projects.ts](../../tests/fixtures/projects.ts) | [fixtureProjects](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/fixtures/projects.ts#L3) |
-| [tests/fixtures/styles.css](../../tests/fixtures/styles.css) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/fixtures/styles.css#L1) |
-| [tests/fixtures/vite.config.ts](../../tests/fixtures/vite.config.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/fixtures/vite.config.ts#L5) |
-| [tests/project-catalog.test.ts](../../tests/project-catalog.test.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/project-catalog.test.ts#L7) |
-| [tests/project-hub-render.test.ts](../../tests/project-hub-render.test.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/project-hub-render.test.ts#L10) |
-| [tests/project-hub.test.ts](../../tests/project-hub.test.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/tests/project-hub.test.ts#L10) |
-| [tests/about-render.test.ts](../../tests/about-render.test.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/28ad4c6caacdb33f8abfd3d0e54303d346401587/tests/about-render.test.ts#L6) |
-| [tests/footer-render.test.ts](../../tests/footer-render.test.ts) | [entry](https://github.com/ryantr-statinops/my-portfolio/blob/bc71cdaa778c74acdc05ae548bccad1b7379c700/tests/footer-render.test.ts#L6) |
+| File | Exported Symbols | Role | Tests |
+|---|---|---|---|
+| [app/components/sections/Hero.tsx](../../app/components/sections/Hero.tsx) | `Hero` | Avatar (`avt.webp`), subtitle, headline, summary | `tests/e2e/visual.spec.ts` |
+| [app/components/sections/AboutMe.tsx](../../app/components/sections/AboutMe.tsx) | `AboutMe` | Bio, `Current Focus` 47s marquee + hover/tap drawer, Education, Club | `tests/about-render.test.ts` |
+| [app/components/sections/ProjectHub.tsx](../../app/components/sections/ProjectHub.tsx) | `ProjectOverviewPanel`, `ProjectHub` | Option 1 Editorial Index, Featured Work accordion, lookbook mask reveal | `tests/project-hub-render.test.ts`, `tests/e2e/project-hub.spec.ts` |
+| [app/components/sections/Technologies.tsx](../../app/components/sections/Technologies.tsx) | `Technologies` | Categorized technical stack grid | `tests/e2e/smoke.spec.ts` |
+| [app/components/sections/GitHubActivity.tsx](../../app/components/sections/GitHubActivity.tsx) | `GitHubActivity` | 30-week monochrome heatmap, 3-col summary, 5 events, `sessionStorage` sync | `tests/github-activity.test.ts`, `tests/e2e/smoke.spec.ts` |
+| [app/components/ProjectStatusBadge.tsx](../../app/components/ProjectStatusBadge.tsx) | `PROJECT_STATUS`, `ProjectStatusBadge` | Editorial lifecycle status badge | `tests/project-hub-render.test.ts` |
+| [app/components/interactive/FloatingContact.tsx](../../app/components/interactive/FloatingContact.tsx) | `FloatingContact` | Floating quick-contact popover | `tests/floating-contact-render.test.ts` |
+| [app/components/interactive/VideoBackground.tsx](../../app/components/interactive/VideoBackground.tsx) | `VideoBackground` | Optional ambient video background layer | `tests/e2e/smoke.spec.ts` |
 
-## Other inputs
+## Data, Schemas & Shared Utilities
 
-Public media is under public; bundled fonts/license are under src/assets/fonts. Snapshot PNGs are expected test inputs. The configuration reference covers root tool settings. Test fixture entries are intentionally separate from production routing.
+| File | Exported Symbols | Role | Tests |
+|---|---|---|---|
+| [app/data/project-schema.ts](../../app/data/project-schema.ts) | `projectCategorySchema`, `projectStatusSchema`, `ProjectStatus`, `repositoryUrlSchema`, `projectSchema`, `projectCatalogSchema`, `ProjectOverview` | Zod schema for 12-project catalog | `tests/project-catalog.test.ts` |
+| [app/data/projects.json](../../app/data/projects.json) | JSON catalog | Curated production project overviews | `tests/project-catalog.test.ts` |
+| [app/data/projects.ts](../../app/data/projects.ts) | `projects` | Validated project catalog export | `tests/project-catalog.test.ts` |
+| [app/data/github-activity-schema.ts](../../app/data/github-activity-schema.ts) | `githubActivitySchema`, `GitHubActivityData` | Zod schema for GitHub contribution heatmap & events | `tests/github-activity.test.ts` |
+| [app/data/github-activity.json](../../app/data/github-activity.json) | JSON snapshot | Daily-synced GitHub contribution & event snapshot | `tests/github-activity.test.ts` |
+| [src/lib/constants.ts](../../src/lib/constants.ts) | `SITE`, `CATEGORY_IDS`, `CATEGORY_MAP` | Site metadata (`Ryan Tran — Portfolio`), base URL, category definitions | `tests/project-hub.test.ts` |
+| [src/lib/sectionNavigation.ts](../../src/lib/sectionNavigation.ts) | `navigateToSection` | Smooth section scroll helper | `tests/e2e/smoke.spec.ts` |
+| [src/styles/global.css](../../src/styles/global.css) | CSS tokens & keyframes | Light/dark variables, `animate-focus-marquee`, `animate-editorial-mask`, `animate-editorial-rise` | `tests/e2e/visual.spec.ts` |
+| [src/styles/boxes.css](../../src/styles/boxes.css) | Scoped box styles | Brutalist/editorial container accents | `tests/e2e/visual.spec.ts` |
 
-## Source references
+## Scripts, CI & Tests
 
-- [app/routes.ts](../../app/routes.ts) — `export default` ([line 3](https://github.com/ryantr-statinops/my-portfolio/blob/61d2f0700d82eb1fc892d99256578d06352d56cc/app/routes.ts#L3)).
+| File | Entry / Export | Role |
+|---|---|---|
+| [scripts/prepare-static-artifact.mjs](../../scripts/prepare-static-artifact.mjs) | CLI script | Copies `dist/client` into `dist/`, builds `sitemap-*.xml` and `404.html` |
+| [scripts/static-preview.mjs](../../scripts/static-preview.mjs) | `resolveFile` | Local static preview server at `/my-portfolio/` |
+| [scripts/fetch-github-activity.mjs](../../scripts/fetch-github-activity.mjs) | CLI script | Fetches GitHub GraphQL/REST activity into `app/data/github-activity.json` |
+| [.github/workflows/deploy.yml](../../.github/workflows/deploy.yml) | `Deploy to GitHub Pages` | Validates (`unit`, `check`, `build`, `smoke`, `visual`) and deploys `main` to Pages |
+| [.github/workflows/sync-github-activity.yml](../../.github/workflows/sync-github-activity.yml) | `Sync GitHub Activity` | Daily cron + manual sync of `app/data/github-activity.json` |
+| `tests/*.test.ts` | Vitest suite | Unit & SSR render assertions (`project-catalog`, `project-hub`, `project-hub-render`, `about-render`, `footer-render`, `floating-contact-render`, `github-activity`) |
+| `tests/e2e/*.spec.ts` | Playwright suite | Browser E2E (`smoke`, `project-hub`, `static-artifact`, `visual`) |
+| `tests/fixtures/*` | Fixture app | Isolated `ProjectHub` harness on port `4174` |
 
 ## Related documents
 
-- [Configuration](configuration.md)
+- [Configuration and commands](configuration.md)
+- [Documentation index](../README.md)

@@ -2,7 +2,7 @@
 
 [Documentation index](../README.md)
 
-Find symbols, scripts and configuration ownership.
+Symbol-to-file index, script definitions, and runtime/build configuration ownership.
 
 ## Contents
 
@@ -12,13 +12,15 @@ Find symbols, scripts and configuration ownership.
 
 ## Pages
 
-- [Source code map](code-map.md)
-- [Configuration and commands](configuration.md)
+- [Source code map](code-map.md) — Layered lookup table of all routes, components, schemas, scripts, workflows, and tests.
+- [Configuration and commands](configuration.md) — Root config files, npm scripts, environment variables, and base-URL checklist.
 
 ## Source references
 
-- [app/routes/home.tsx](../../app/routes/home.tsx) — `export default function Home` ([line 19](https://github.com/ryantr-statinops/my-portfolio/blob/8fceddadcb5a368eb6fc155954840582ead88b61/app/routes/home.tsx#L19)).
+- `app/routes/home.tsx` → `Home`, `meta`
+- `package.json` → `"scripts"`
 
 ## Related documents
 
 - [Documentation index](../README.md)
+- [Overview](../overview.md)
