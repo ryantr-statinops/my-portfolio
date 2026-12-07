@@ -124,7 +124,7 @@ export default function AboutMe() {
           </div>
           <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Open to work</h3>
           <p className="text-sm sm:text-[15px] text-muted leading-relaxed">
-            Open to internship and entry-level opportunities in data, AI and software engineering.
+            Open to internship and entry-level opportunities in quantitative research, backend engineering, and applied AI.
           </p>
           <ul className="flex flex-wrap gap-2 pt-1">
             {contacts.map((contact) => (
