@@ -110,7 +110,7 @@ export default function AboutMe() {
             <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-foreground font-semibold">Active Status</span>
           </div>
           <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Open to work</h3>
-          <p className="text-xs sm:text-sm text-muted leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-muted leading-relaxed">
             Open to internship and entry-level opportunities in data, AI and software engineering.
           </p>
           <ul className="flex flex-wrap gap-2 pt-1">
@@ -143,7 +143,7 @@ export default function AboutMe() {
             </h2>
             <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">2024–Present</span>
           </div>
-          <p className="text-xs sm:text-sm font-medium text-muted">
+          <p className="text-sm sm:text-[15px] font-medium text-muted">
             <span className="text-foreground font-semibold">Statistics Student</span> · <span className="text-foreground/85 font-medium">Data · AI · Software</span>
           </p>
         </div>
@@ -156,7 +156,7 @@ export default function AboutMe() {
               <div className="min-w-0 flex-1 space-y-1.5">
                 <h3 className="text-sm font-semibold text-foreground">{exp.company}</h3>
                 <div className="text-xs font-medium text-muted">{exp.role}</div>
-                <ul className="space-y-1 pt-1 text-xs sm:text-sm text-muted leading-relaxed list-disc list-inside">
+                <ul className="space-y-1 pt-1 text-sm sm:text-[15px] text-muted leading-relaxed list-disc list-inside">
                   {exp.highlights.map((item, i) => (
                     <li key={i}>{item}</li>
                   ))}
@@ -181,7 +181,7 @@ export default function AboutMe() {
               <p className="text-xs text-muted">
                 Ton Duc Thang University<br />Faculty of Mathematics &amp; Statistics · 2024–Present
               </p>
-              <p className="text-xs sm:text-sm text-muted leading-relaxed pt-1">
+              <p className="text-sm sm:text-[15px] text-muted leading-relaxed pt-1">
                 Curriculum focused on mathematical statistics, probability theory, computational analytics, and data-driven systems.
               </p>
             </div>
@@ -270,11 +270,11 @@ export default function AboutMe() {
                       <path d="M9 6l6 6-6 6" />
                     </svg>
                     {isPrimary ? (
-                      <h4 className={`text-xs sm:text-sm font-medium tracking-tight ${isActive ? "text-background" : "text-foreground"}`}>
+                      <h4 className={`text-sm font-medium tracking-tight ${isActive ? "text-background" : "text-foreground"}`}>
                         {area.title}
                       </h4>
                     ) : (
-                      <span className={`text-xs sm:text-sm font-medium tracking-tight ${isActive ? "text-background" : "text-foreground"}`}>
+                      <span className={`text-sm font-medium tracking-tight ${isActive ? "text-background" : "text-foreground"}`}>
                         {area.title}
                       </span>
                     )}
@@ -324,7 +324,7 @@ export default function AboutMe() {
                           {displayedFocus.title}
                         </h5>
                       </div>
-                      <p className="text-xs sm:text-sm text-muted leading-relaxed pl-3.5">
+                      <p className="text-sm sm:text-[15px] text-muted leading-relaxed pl-3.5">
                         {displayedFocus.description}
                       </p>
                     </div>
@@ -333,7 +333,7 @@ export default function AboutMe() {
                         type="button"
                         onClick={() => setPinnedFocus(null)}
                         aria-label={`Close ${displayedFocus.title} details`}
-                        className="shrink-0 rounded-sm border border-border px-2 py-0.5 font-sans text-[10px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+                        className="shrink-0 rounded-sm border border-border px-2 py-0.5 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
                       >
                         Close
                       </button>
@@ -343,7 +343,7 @@ export default function AboutMe() {
                     {displayedFocus.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="inline-flex items-center rounded-sm border border-border bg-background/80 px-2.5 py-0.5 font-sans text-[10px] font-medium uppercase tracking-wider text-foreground"
+                        className="inline-flex items-center rounded-sm border border-border bg-background/80 px-2.5 py-0.5 font-sans text-[11px] font-medium uppercase tracking-wider text-foreground"
                       >
                         {tag}
                       </span>
