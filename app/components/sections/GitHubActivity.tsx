@@ -169,7 +169,7 @@ export default function GitHubActivity() {
             href={snapshot.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground hover:text-foreground"
+            className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground hover:text-foreground"
           >
             <span>@{snapshot.username}</span>
             <span aria-hidden="true">↗</span>
@@ -179,27 +179,27 @@ export default function GitHubActivity() {
 
         {/* Summary Metrics */}
         <div className="grid grid-cols-3 divide-x divide-border border-y border-border py-4">
-          <div className="pr-3 sm:pr-5 space-y-1">
+          <div className="pr-2 sm:pr-5 space-y-1">
             <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.totalContributions.toLocaleString("en-US")}
             </div>
-            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
+            <div className="font-sans text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.12em] text-muted">
               Contributions
             </div>
           </div>
-          <div className="px-3 sm:px-5 space-y-1">
+          <div className="px-2 sm:px-5 space-y-1">
             <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.activeDays}
             </div>
-            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
+            <div className="font-sans text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.12em] text-muted">
               Active Days
             </div>
           </div>
-          <div className="pl-3 sm:pl-5 space-y-1">
+          <div className="pl-2 sm:pl-5 space-y-1">
             <div className="font-sans text-xl sm:text-2xl font-semibold tracking-tight tabular-nums text-foreground">
               {snapshot.currentStreak}d
             </div>
-            <div className="font-sans text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-muted truncate">
+            <div className="font-sans text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.06em] sm:tracking-[0.12em] text-muted">
               Streak
             </div>
           </div>
@@ -231,7 +231,7 @@ export default function GitHubActivity() {
                         onMouseEnter={() => setSelectedDay(day)}
                         onFocus={() => setSelectedDay(day)}
                         onClick={() => setSelectedDay(day)}
-                        className={`h-3.5 w-3.5 sm:h-auto sm:w-full sm:aspect-square rounded-[2px] transition-transform duration-150 cursor-pointer ${
+                        className={`h-4 w-4 sm:h-auto sm:w-full sm:aspect-square rounded-[2px] touch-manipulation transition-transform duration-150 cursor-pointer ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : "hover:scale-110"}`}
                       />
@@ -284,11 +284,11 @@ export default function GitHubActivity() {
                     className="group flex min-h-11 items-center justify-between gap-4 py-3 transition-colors hover:bg-surface/40 px-1 -mx-1 rounded-sm"
                   >
                     <div className="min-w-0 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-3">
-                      <div className="flex items-center gap-2 shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 shrink-0">
                         <span className="inline-flex rounded-sm border border-border bg-surface/60 px-2 py-0.5 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground">
                           {ev.actionLabel}
                         </span>
-                        <span className="text-sm font-medium text-foreground truncate max-w-[210px] sm:max-w-none">
+                        <span className="text-sm font-medium text-foreground break-words sm:truncate">
                           {ev.repo}
                         </span>
                       </div>
