@@ -138,7 +138,7 @@ export default function FloatingContact() {
                 setIsOpen(false);
                 triggerRef.current?.focus();
               }}
-              className="-mr-1 -mt-1 rounded-md p-1.5 text-muted transition-colors hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="-mr-2 -mt-2 inline-flex h-11 w-11 sm:h-8 sm:w-8 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
               aria-label="Close contact options"
             >
               <svg
@@ -206,7 +206,7 @@ export default function FloatingContact() {
           ref={triggerRef}
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 rounded-sm shadow-lg flex items-center gap-2.5 px-5 py-3 transition-all transform active:scale-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900 cursor-pointer"
+          className="min-h-11 bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 rounded-sm shadow-lg flex items-center gap-2.5 px-5 py-3 transition-all transform active:scale-95 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:focus-visible:ring-offset-neutral-900 cursor-pointer"
           aria-expanded={isOpen}
           aria-controls="floating-contact-panel"
         >

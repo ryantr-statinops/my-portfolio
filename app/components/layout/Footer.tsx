@@ -13,8 +13,8 @@ export default function Footer({ transparentBackground = false }: Props) {
   const background = transparentBackground ? "bg-transparent" : "bg-background";
   const layer = transparentBackground ? "z-10" : "";
   return (
-    <footer id="connect" aria-labelledby="connect-title" className={`relative w-full ${background} ${layer}`}>
-      <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-12 sm:pt-16 sm:pb-16 border-t border-border">
+    <footer id="connect" aria-labelledby="connect-title" className={`relative w-full scroll-mt-20 ${background} ${layer}`}>
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 pt-12 pb-24 sm:pt-16 sm:pb-16 border-t border-border">
         {/* Connect Section Header */}
         <div className="min-w-0">
           <h2 id="connect-title" className="font-serif text-3xl sm:text-4xl font-medium tracking-tight text-foreground">
