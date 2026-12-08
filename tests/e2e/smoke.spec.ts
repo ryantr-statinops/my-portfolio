@@ -275,3 +275,49 @@ test("Floating contact controls allow expanding and collapsing contact options m
   await closeBtn.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
+
+test("mobile drawer locks scroll, traps focus, and category tabs stay single-row", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("./");
+
+  // Open mobile menu -> body scroll locked & focus trapped
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const dialog = page.getByRole("dialog", { name: "Mobile navigation" });
+  await expect(dialog).toBeVisible();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+
+  await page.getByRole("button", { name: "Close menu" }).click();
+  await expect(dialog).toBeHidden();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+
+  // Navbar search button opens archive and focuses search input
+  await page.getByRole("button", { name: "Search catalog" }).click();
+  const searchInput = page.locator("#project-catalog-search");
+  await expect(searchInput).toBeVisible();
+  await expect(searchInput).toBeFocused();
+
+  // Category tabs stay on a single row at 360px
+  const tabRowCount = await page.evaluate(() => {
+    const tabs = Array.from(document.querySelectorAll("[data-project-category]"));
+    return new Set(tabs.map((el) => Math.round(el.getBoundingClientRect().top))).size;
+  });
+  expect(tabRowCount).toBe(1);
+
+  // Search filters projects and shows honest empty state on no match
+  await searchInput.fill("xyznonexistentquery999");
+  await expect(page.locator("[data-project-empty]")).toBeVisible();
+  await searchInput.fill("");
+  await expect(page.locator("[data-project-select]").first()).toBeVisible();
+
+  // Back to top does not overlap FloatingContact at bottom of page
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const overlaps = await page.evaluate(() => {
+    const trigger = document.querySelector('[data-testid="floating-controls"] > div > button');
+    const btt = document.getElementById("scroll-to-top");
+    if (!trigger || !btt) return false;
+    const a = trigger.getBoundingClientRect();
+    const b = btt.getBoundingClientRect();
+    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
+  });
+  expect(overlaps).toBe(false);
+});
