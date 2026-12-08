@@ -309,6 +309,13 @@ test("mobile drawer locks scroll, traps focus, and category tabs stay single-row
   await searchInput.fill("");
   await expect(page.locator("[data-project-select]").first()).toBeVisible();
 
+  // Current Focus renders only the 6 primary cards on mobile (no duplicate marquee items)
+  const visibleFocusCount = await page.evaluate(() => {
+    const buttons = Array.from(document.querySelectorAll("[data-focus-grid] button"));
+    return buttons.filter((el) => getComputedStyle(el).display !== "none").length;
+  });
+  expect(visibleFocusCount).toBe(6);
+
   // Back to top does not overlap FloatingContact at bottom of page
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const overlaps = await page.evaluate(() => {

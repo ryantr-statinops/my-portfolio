@@ -242,7 +242,7 @@ export default function AboutMe() {
               data-focus-grid
               className="relative overflow-hidden py-2 sm:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]"
             >
-            <div className={`animate-focus-marquee items-center gap-3 pr-3 max-sm:flex-wrap max-sm:w-full max-sm:animate-none ${isMarqueePaused ? "focus-marquee-paused" : ""}`}>
+            <div className={`flex flex-wrap items-center gap-2.5 sm:flex-nowrap sm:gap-3 sm:pr-3 sm:animate-focus-marquee ${isMarqueePaused ? "focus-marquee-paused" : ""}`}>
               {[...focusAreas, ...focusAreas].map((area, idx) => {
                 const isPrimary = idx < focusAreas.length;
                 const isActive = activeFocusTitle === area.title;
@@ -262,8 +262,8 @@ export default function AboutMe() {
                       if (isPrimary) setHoveredFocus(null);
                     }}
                     onClick={() => handleTogglePin(area.title)}
-                    className={`shrink-0 inline-flex min-h-11 items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
-                      isPrimary ? "" : "hidden sm:motion-safe:inline-flex"
+                    className={`shrink-0 min-h-11 items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
+                      isPrimary ? "inline-flex" : "hidden sm:motion-safe:inline-flex"
                     } ${
                       isActive
                         ? "border-foreground bg-foreground text-background"
