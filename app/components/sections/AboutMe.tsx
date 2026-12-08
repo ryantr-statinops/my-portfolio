@@ -114,7 +114,7 @@ export default function AboutMe() {
   };
 
   return (
-    <section id="about-me" aria-labelledby="about-me-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section id="about-me" aria-labelledby="about-me-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 scroll-mt-20">
       <div className="w-full space-y-12">
         {/* Active Status & Contact Card */}
         <article data-about-contact className="info-box p-5 space-y-3">
@@ -133,7 +133,7 @@ export default function AboutMe() {
                   href={contact.href}
                   target={contact.external ? "_blank" : undefined}
                   rel={contact.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-foreground transition-colors"
+                  className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-foreground transition-colors"
                 >
                   <span className="break-all">{contact.label}</span>
                   {contact.external && (
@@ -240,13 +240,9 @@ export default function AboutMe() {
           >
             <div
               data-focus-grid
-              className="relative overflow-hidden py-2"
-              style={{
-                maskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
-                WebkitMaskImage: "linear-gradient(to right, transparent, black 2rem, black calc(100% - 2rem), transparent)",
-              }}
+              className="relative overflow-hidden py-2 sm:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]"
             >
-            <div className={`animate-focus-marquee items-center gap-3 pr-3 ${isMarqueePaused ? "focus-marquee-paused" : ""}`}>
+            <div className={`animate-focus-marquee items-center gap-3 pr-3 max-sm:flex-wrap max-sm:w-full max-sm:animate-none ${isMarqueePaused ? "focus-marquee-paused" : ""}`}>
               {[...focusAreas, ...focusAreas].map((area, idx) => {
                 const isPrimary = idx < focusAreas.length;
                 const isActive = activeFocusTitle === area.title;
@@ -266,8 +262,8 @@ export default function AboutMe() {
                       if (isPrimary) setHoveredFocus(null);
                     }}
                     onClick={() => handleTogglePin(area.title)}
-                    className={`shrink-0 inline-flex items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
-                      isPrimary ? "" : "hidden motion-safe:inline-flex"
+                    className={`shrink-0 inline-flex min-h-11 items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
+                      isPrimary ? "" : "hidden sm:motion-safe:inline-flex"
                     } ${
                       isActive
                         ? "border-foreground bg-foreground text-background"
@@ -350,7 +346,7 @@ export default function AboutMe() {
                         type="button"
                         onClick={() => setPinnedFocus(null)}
                         aria-label={`Close ${displayedFocus.title} details`}
-                        className="shrink-0 inline-flex min-h-9 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+                        className="shrink-0 inline-flex min-h-11 sm:min-h-9 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
                       >
                         Close
                       </button>

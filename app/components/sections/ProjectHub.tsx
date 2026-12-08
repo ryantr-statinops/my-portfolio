@@ -52,7 +52,7 @@ function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOv
           href={project.links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-foreground px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          className="inline-flex min-h-11 sm:min-h-9 items-center gap-1.5 rounded-sm bg-foreground px-4 py-1.5 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           View repository <span aria-hidden="true">↗</span>
           <span className="sr-only"> (opens in a new tab)</span>
@@ -71,12 +71,21 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   const [ready, setReady] = useState(false);
   const [isExpanded, setIsExpanded] = useState(defaultExpanded);
   const [category, setCategory] = useState<ProjectCategory>("all");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hasSwitchedProject, setHasSwitchedProject] = useState(false);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
-  const visible = projectsForCategory(projects, category);
+  const categoryProjects = projectsForCategory(projects, category);
+  const normalizedQuery = searchQuery.trim().toLowerCase();
+  const visible = normalizedQuery
+    ? categoryProjects.filter((p) =>
+        p.title.toLowerCase().includes(normalizedQuery) ||
+        p.description.toLowerCase().includes(normalizedQuery) ||
+        p.stack.some((tech) => tech.toLowerCase().includes(normalizedQuery)),
+      )
+    : categoryProjects;
   const selected = resolveSelectedProject(visible, selectedId);
   const featuredProjects = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p): p is ProjectOverview => Boolean(p));
   const activeFeaturedId = pinnedFeaturedId ?? hoveredFeaturedId;
@@ -159,7 +168,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   }
 
   return (
-    <section id="projects" data-project-hub aria-labelledby="project-hub-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+    <section id="projects" data-project-hub aria-labelledby="project-hub-title" className="relative w-full max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 scroll-mt-20">
       <span id="intelligence-hub" aria-hidden="true" className="absolute left-0 top-0" />
       <div className="w-full space-y-6 sm:space-y-8">
         <header className="space-y-2">
@@ -210,7 +219,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                       }}
                       className="w-full flex items-center justify-between gap-4 py-3.5 sm:py-4 text-left group cursor-pointer"
                     >
-                      <h4 className="min-w-0 font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground truncate">
+                      <h4 className="min-w-0 font-serif text-xl sm:text-2xl font-medium tracking-tight text-foreground sm:truncate">
                         {project.title}
                       </h4>
 
@@ -258,7 +267,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={isOpen ? 0 : -1}
-                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
+                              className="inline-flex min-h-11 sm:min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
                             >
                               View repository <span aria-hidden="true">↗</span>
                               <span className="sr-only"> (opens in a new tab)</span>
@@ -310,7 +319,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                 aria-expanded={isExpanded}
                 aria-controls="all-projects-explorer"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 cursor-pointer"
+                className="inline-flex min-h-11 sm:min-h-9 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 cursor-pointer"
               >
                 <span>{isExpanded ? "Collapse Archive" : `View All Projects (${projects.length})`}</span>
                 <svg
@@ -343,7 +352,20 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
             >
               <div className="overflow-hidden">
                 <div className="space-y-6 pt-2">
-              <div role="group" aria-label="Project categories" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border">
+              <div className="relative">
+                <label htmlFor="project-catalog-search" className="sr-only">
+                  Search projects by title, stack, or description
+                </label>
+                <input
+                  id="project-catalog-search"
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Filter by title, tech stack, or keyword..."
+                  className="min-h-11 w-full rounded-sm border border-border bg-background px-3.5 py-2 text-base sm:text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+                />
+              </div>
+              <div role="group" aria-label="Project categories" className="flex flex-nowrap overflow-x-auto sm:flex-wrap sm:overflow-visible gap-x-5 gap-y-2 border-b border-border [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {([['all', 'All'], ...Object.entries(CATEGORY_MAP)] as [ProjectCategory, string][]).map(([id, label]) => (
                   <button
                     key={id}
@@ -351,7 +373,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                     data-project-category={id}
                     aria-pressed={category === id}
                     onClick={() => selectCategory(id)}
-                    className={`min-h-9 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                    className={`shrink-0 whitespace-nowrap min-h-11 sm:min-h-9 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                       category === id
                         ? "border-foreground text-foreground font-semibold"
                         : "border-transparent text-muted hover:text-foreground font-medium"
@@ -375,7 +397,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                   <nav
                     ref={listRef}
                     aria-label="Choose a project"
-                    className="border-b lg:border-b-0 border-border pr-2 max-h-[min(260px,40svh)] lg:h-[min(420px,54svh)] lg:max-h-none overflow-y-auto scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
+                    className="border-b lg:border-b-0 border-border pr-2 max-h-[min(280px,42svh)] lg:h-[min(420px,54svh)] lg:max-h-none overflow-y-auto overscroll-contain scrollbar-thin [scrollbar-width:thin] [scrollbar-color:var(--border)_transparent]"
                   >
                     <div className="relative">
                       <span
@@ -398,7 +420,7 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
                               aria-pressed={isCurrent}
                               aria-controls="project-overview-panel"
                               onClick={() => selectProject(project.id)}
-                              className={`w-full pl-3.5 pr-3 py-3 text-left transition-colors cursor-pointer ${
+                              className={`w-full min-h-11 pl-3.5 pr-3 py-3 text-left transition-colors cursor-pointer ${
                                 isCurrent
                                   ? "bg-surface/70"
                                   : "hover:bg-surface/40"
