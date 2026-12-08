@@ -17,7 +17,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
         <div className="flex items-center gap-4 sm:gap-6">
           <Link
             to="/"
-            className="font-serif text-xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70 sm:text-2xl"
+            className="inline-flex min-h-11 min-w-11 sm:min-h-0 sm:min-w-0 items-center font-serif text-xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70 sm:text-2xl"
             aria-label="Ryan Tran — Home"
           >
             RT
@@ -31,7 +31,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
             aria-label="Open menu"
             aria-controls="mobile-nav-overlay"
             aria-expanded={menuOpen}
-            className="group -ml-2 flex min-h-10 cursor-pointer items-center gap-2 px-2 text-xs font-medium tracking-wide text-foreground transition-opacity hover:opacity-70 sm:hidden"
+            className="group -ml-2 flex min-h-11 cursor-pointer items-center gap-2 px-2 text-xs font-medium tracking-wide text-foreground transition-opacity hover:opacity-70 sm:hidden"
           >
             <div className="flex w-5 flex-col gap-[5px]">
               <span className="block h-[1.5px] w-full bg-foreground transition-transform group-hover:translate-x-0.5" />
@@ -42,7 +42,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
         </div>
 
         {/* Center/Right: Inline Navigation Links & Controls */}
-        <div className="flex items-center gap-4 sm:gap-6">
+        <div className="flex items-center gap-2.5 sm:gap-6">
           <div className="hidden items-center gap-5 text-[12px] font-medium uppercase tracking-[0.16em] text-muted sm:flex md:gap-7 md:text-[13px]">
             <Link
               to="/#projects"
@@ -75,7 +75,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
             type="button"
             aria-label="Search catalog"
             title="Search catalog"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex h-11 w-11 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
             onClick={() => {
               const expandBtn = document.querySelector<HTMLButtonElement>(
                 'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
@@ -85,6 +85,9 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
               if (projectsSection) {
                 projectsSection.scrollIntoView({ behavior: "smooth" });
               }
+              window.setTimeout(() => {
+                document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
+              }, 220);
             }}
           >
             <svg
@@ -105,7 +108,7 @@ export default function Navbar({ onOpenMenu, onNavigateToSection, menuOpen, menu
 
           <ThemeToggle
             id="navbar-theme-toggle"
-            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex !min-h-0 h-11 w-11 sm:h-9 sm:w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
           />
         </div>
       </nav>

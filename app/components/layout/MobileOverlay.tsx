@@ -15,17 +15,49 @@ type Props = {
 };
 
 export default function MobileOverlay({ open, onClose, onNavigateToSection }: Props) {
+  const overlayRef = useRef<HTMLDivElement>(null);
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const timer = window.setTimeout(() => firstLink.current?.focus(), 60);
-    return () => window.clearTimeout(timer);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !overlayRef.current) return;
+      const focusable = Array.from(
+        overlayRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(timer);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, [open]);
 
   return (
     <div
+      ref={overlayRef}
       id="mobile-nav-overlay"
+      role="dialog"
+      aria-modal={open ? "true" : undefined}
+      aria-label="Mobile navigation"
       data-open={open}
       aria-hidden={!open}
       inert={!open}
