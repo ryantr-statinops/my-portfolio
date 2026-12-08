@@ -1,8 +1,6 @@
 import { useEffect, useState, type MouseEvent } from "react";
 
 let activeThemeTransition: ViewTransition | null = null;
-let pendingThemeTimer: number | null = null;
-let pendingFillTimer: number | null = null;
 let activeTransitionButton: HTMLButtonElement | null = null;
 
 type Props = {
@@ -66,69 +64,39 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       Math.max(y, window.innerHeight - y),
     );
 
-    if (pendingFillTimer !== null) {
-      window.clearTimeout(pendingFillTimer);
-      pendingFillTimer = null;
-    }
-    if (pendingThemeTimer !== null) {
-      window.clearTimeout(pendingThemeTimer);
-      pendingThemeTimer = null;
-    }
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${endRadius}px`);
+
     activeThemeTransition?.skipTransition();
     if (activeTransitionButton) {
       activeTransitionButton.style.viewTransitionName = "";
       activeTransitionButton = null;
     }
 
-    setTargetFill(null);
-    setVisualDark(nextDark);
     setIsPriming(true);
+    setTargetFill(nextDark ? "dark" : "light");
+    buttonEl.style.viewTransitionName = "theme-toggle-btn";
+    activeTransitionButton = buttonEl;
+    root.classList.add("theme-transitioning");
 
-    pendingFillTimer = window.setTimeout(() => {
-      pendingFillTimer = null;
-      setIsPriming(false);
-      setTargetFill(nextDark ? "dark" : "light");
+    const transition = document.startViewTransition(() => {
+      applyTheme();
+    });
+    activeThemeTransition = transition;
 
-      pendingThemeTimer = window.setTimeout(() => {
-        pendingThemeTimer = null;
-        buttonEl.style.viewTransitionName = "theme-toggle-btn";
-        activeTransitionButton = buttonEl;
-        root.classList.add("theme-transitioning");
-
-        const transition = document.startViewTransition(() => {
-          applyTheme();
-        });
-        activeThemeTransition = transition;
-
-        void transition.ready.then(() => {
-          root.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x}px ${y}px)`,
-                `circle(${endRadius}px at ${x}px ${y}px)`,
-              ],
-            },
-            {
-              duration: 1200,
-              easing: "cubic-bezier(0.3, 0.3, 0.7, 0)",
-              pseudoElement: "::view-transition-new(root)",
-            },
-          );
-        });
-
-        void transition.finished.finally(() => {
-          if (activeThemeTransition === transition) {
-            activeThemeTransition = null;
-            root.classList.remove("theme-transitioning");
-            if (activeTransitionButton) {
-              activeTransitionButton.style.viewTransitionName = "";
-              activeTransitionButton = null;
-            }
-            setTargetFill(null);
-          }
-        });
-      }, 220);
-    }, 460);
+    void transition.finished.finally(() => {
+      if (activeThemeTransition === transition) {
+        activeThemeTransition = null;
+        root.classList.remove("theme-transitioning");
+        if (activeTransitionButton) {
+          activeTransitionButton.style.viewTransitionName = "";
+          activeTransitionButton = null;
+        }
+        setIsPriming(false);
+        setTargetFill(null);
+      }
+    });
   }
 
   return (

@@ -249,17 +249,24 @@
 
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+@keyframes theme-circle-reveal {
+  from {
+    clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%));
+  }
 }
 
 ::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
   z-index: 1;
 }
 
 ::view-transition-new(root) {
+  animation: theme-circle-reveal 1200ms cubic-bezier(0.3, 0.3, 0.7, 0) both;
+  mix-blend-mode: normal;
   z-index: 9999;
   will-change: clip-path;
 }
