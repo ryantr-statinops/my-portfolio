@@ -1,7 +1,8 @@
-import { useEffect, type MouseEvent, type ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { navigateToSection } from "../../../src/lib/sectionNavigation";
 import ThemeToggle from "../../components/shared/ThemeToggle";
+import { useRevealObserver } from "../../hooks/useRevealObserver";
 
 /**
  * Mobile application shell (< 768px): compact sticky header with quick-jump links,
@@ -11,27 +12,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
 
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      revealItems.forEach((item) => item.classList.add("active"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08 },
-    );
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [location.pathname]);
+  useRevealObserver(location.pathname);
 
   function navigateToHomeSection(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
     navigateToSection(event.nativeEvent, event.currentTarget, sectionId);

@@ -3,6 +3,7 @@ import { useLocation } from "react-router";
 import { navigateToSection } from "../../../src/lib/sectionNavigation";
 import FloatingContact from "../../components/interactive/FloatingContact";
 import Footer from "../../components/layout/Footer";
+import { useRevealObserver } from "../../hooks/useRevealObserver";
 import DesktopNavbar from "./DesktopNavbar";
 
 /**
@@ -52,27 +53,7 @@ export default function DesktopShell({ children }: { children: ReactNode }) {
     };
   }, [location.pathname]);
 
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      revealItems.forEach((item) => item.classList.add("active"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [location.pathname]);
+  useRevealObserver(location.pathname);
 
   function navigateToHomeSection(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
     navigateToSection(event.nativeEvent, event.currentTarget, sectionId);

@@ -306,4 +306,9 @@ test("mobile full-scroll keeps category tabs single-row, searches archive, and r
     return buttons.filter((el) => getComputedStyle(el).display !== "none").length;
   });
   expect(visibleFocusCount).toBe(6);
+
+  // Mobile reveal sections become visible on scroll even with motion enabled
+  await expect(page.locator("#main h1")).toBeVisible();
+  await page.locator("#about-me").scrollIntoViewIfNeeded();
+  await expect(page.locator("#about-me .reveal")).toHaveClass(/active/);
 });

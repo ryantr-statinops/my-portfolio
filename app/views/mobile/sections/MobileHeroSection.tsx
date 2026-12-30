@@ -9,7 +9,7 @@ const avatarUrl = `${import.meta.env.BASE_URL}images/avt.webp`;
 export default function MobileHeroSection() {
   return (
     <section id="main" className="relative w-full px-4 pt-8 pb-8 scroll-mt-16">
-      <div className="space-y-6 reveal">
+      <div className="space-y-6 animate-editorial-fade-in">
         <div className="flex items-center gap-4">
           <img
             src={avatarUrl}
