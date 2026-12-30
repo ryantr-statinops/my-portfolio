@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_MAP } from "../../../src/lib/constants";
-import { projectsForCategory, resolveSelectedProject, type ProjectCategory } from "../../data/project-hub";
+import type { ProjectCategory } from "../../data/project-hub";
 import type { ProjectOverview } from "../../data/project-schema";
+import { useProjectCatalog } from "../../hooks/useProjectCatalog";
 
-import ProjectStatusBadge from "../ProjectStatusBadge";
+import ProjectStatusBadge from "../shared/ProjectStatusBadge";
 
 type Props = {
   projects: readonly ProjectOverview[];
@@ -62,49 +63,28 @@ function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOv
   );
 }
 
-const FEATURED_IDS = ["factorsbt", "lattice-terminal", "fundamental-ranking-lab"] as const;
-
 export default function ProjectHub({ projects, defaultExpanded = false }: Props) {
   const listRef = useRef<HTMLElement>(null);
   const listInnerRef = useRef<HTMLUListElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(defaultExpanded);
-  const [category, setCategory] = useState<ProjectCategory>("all");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [hasSwitchedProject, setHasSwitchedProject] = useState(false);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
-  const categoryProjects = projectsForCategory(projects, category);
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const visible = normalizedQuery
-    ? categoryProjects.filter((p) =>
-        p.title.toLowerCase().includes(normalizedQuery) ||
-        p.description.toLowerCase().includes(normalizedQuery) ||
-        p.stack.some((tech) => tech.toLowerCase().includes(normalizedQuery)),
-      )
-    : categoryProjects;
-  const selected = resolveSelectedProject(visible, selectedId);
-  const featuredProjects = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter((p): p is ProjectOverview => Boolean(p));
+  const {
+    ready,
+    isExpanded,
+    setIsExpanded,
+    category,
+    searchQuery,
+    setSearchQuery,
+    visible,
+    selected,
+    featuredProjects,
+    hasSwitchedProject,
+    selectProject: selectCatalogProject,
+    selectCategory,
+  } = useProjectCatalog(projects, defaultExpanded);
   const activeFeaturedId = pinnedFeaturedId ?? hoveredFeaturedId;
-
-  useEffect(() => {
-    setReady(true);
-    const checkHash = () => {
-      if (typeof window !== "undefined" && window.location.hash === "#projects") {
-        setIsExpanded(true);
-      }
-    };
-    checkHash();
-    window.addEventListener("hashchange", checkHash);
-    window.addEventListener("popstate", checkHash);
-    return () => {
-      window.removeEventListener("hashchange", checkHash);
-      window.removeEventListener("popstate", checkHash);
-    };
-  }, []);
 
   useEffect(() => {
     const list = listRef.current;
@@ -144,27 +124,13 @@ export default function ProjectHub({ projects, defaultExpanded = false }: Props)
   }, [ready, isExpanded, category, selected?.id]);
 
   function selectProject(id: string) {
-    if (id !== selected?.id) {
-      setHasSwitchedProject(true);
-    }
-    setSelectedId(id);
+    selectCatalogProject(id);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       requestAnimationFrame(() => panelRef.current?.scrollIntoView({
         block: "start",
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       }));
     }
-  }
-
-
-  function selectCategory(next: ProjectCategory) {
-    const nextProjects = projectsForCategory(projects, next);
-    const nextSelectedId = resolveSelectedProject(nextProjects, selected?.id ?? null)?.id ?? null;
-    if (nextSelectedId !== selected?.id) {
-      setHasSwitchedProject(true);
-    }
-    setSelectedId(nextSelectedId);
-    setCategory(next);
   }
 
   return (

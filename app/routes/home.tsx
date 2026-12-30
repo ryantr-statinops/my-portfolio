@@ -1,11 +1,8 @@
 import type { MetaFunction } from "react-router";
 import { SITE } from "../../src/lib/constants";
-import AboutMe from "../components/sections/AboutMe";
-import GitHubActivity from "../components/sections/GitHubActivity";
-import Hero from "../components/sections/Hero";
-import ProjectHub from "../components/sections/ProjectHub";
-import Technologies from "../components/sections/Technologies";
-import { projects } from "../data/projects";
+import { useIsMobile } from "../hooks/useIsMobile";
+import DesktopHome from "../views/desktop/DesktopHome";
+import MobileHome from "../views/mobile/MobileHome";
 
 const canonical = `${SITE.site}${SITE.base}/`;
 
@@ -19,13 +16,7 @@ export const meta: MetaFunction = () => [
 ];
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <AboutMe />
-      <ProjectHub projects={projects} />
-      <Technologies />
-      <GitHubActivity />
-    </>
-  );
+  const { isMobile, ready } = useIsMobile();
+
+  return ready && isMobile ? <MobileHome /> : <DesktopHome />;
 }
