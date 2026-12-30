@@ -1,24 +1,23 @@
+import Technologies from "../../components/sections/Technologies";
 import { projects } from "../../data/projects";
-import { useMobileTab } from "./MobileTabContext";
-import MobileAboutTab from "./sections/MobileAboutTab";
-import MobileConnectTab from "./sections/MobileConnectTab";
-import MobileHomeTab from "./sections/MobileHomeTab";
-import MobileProjectsTab from "./sections/MobileProjectsTab";
+import MobileAboutSection from "./sections/MobileAboutSection";
+import MobileActivitySection from "./sections/MobileActivitySection";
+import MobileFooter from "./sections/MobileFooter";
+import MobileHeroSection from "./sections/MobileHeroSection";
+import MobileProjectsSection from "./sections/MobileProjectsSection";
 
 /**
- * Mobile home page composition (< 768px), switched by bottom tab bar.
+ * Mobile home page composition (< 768px): full-scroll narrative with mobile-tuned animations.
  */
 export default function MobileHome() {
-  const { activeTab } = useMobileTab();
-
-  switch (activeTab) {
-    case "home":
-      return <MobileHomeTab projects={projects} />;
-    case "projects":
-      return <MobileProjectsTab projects={projects} />;
-    case "about":
-      return <MobileAboutTab />;
-    case "connect":
-      return <MobileConnectTab />;
-  }
+  return (
+    <>
+      <MobileHeroSection />
+      <MobileAboutSection />
+      <MobileProjectsSection projects={projects} />
+      <Technologies />
+      <MobileActivitySection />
+      <MobileFooter />
+    </>
+  );
 }
