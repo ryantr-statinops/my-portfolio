@@ -63,11 +63,8 @@ for (const theme of ["dark", "light"] as const) {
 
         if (viewport.name === "mobile") {
           await screenshotSectionViewport(page, "section#main", `${theme}-${viewport.name}-home-hero.png`, screenshotOptions);
-          await page.locator('[data-mobile-tab="about"]').click();
           await screenshotSectionViewport(page, "section#about-me", `${theme}-${viewport.name}-home-about.png`, screenshotOptions);
-          await page.locator('[data-mobile-tab="projects"]').click();
           await screenshotSectionViewport(page, "section#projects", `${theme}-${viewport.name}-home-project-hub.png`, screenshotOptions);
-          await page.locator('[data-mobile-tab="connect"]').click();
           await screenshotSectionViewport(page, "footer#connect", `${theme}-${viewport.name}-home-footer.png`, screenshotOptions);
         } else {
           await screenshotSectionViewport(page, "section#main", `${theme}-${viewport.name}-home-hero.png`, screenshotOptions);
