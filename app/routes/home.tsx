@@ -18,13 +18,5 @@ export const meta: MetaFunction = () => [
 export default function Home() {
   const { isMobile, ready } = useIsMobile();
 
-  if (!ready) {
-    return (
-      <section id="main" className="mx-auto max-w-3xl px-4 py-12">
-        <h1 className="sr-only">Ryan Tran — Portfolio</h1>
-      </section>
-    );
-  }
-
-  return isMobile ? <MobileHome /> : <DesktopHome />;
+  return ready && isMobile ? <MobileHome /> : <DesktopHome />;
 }

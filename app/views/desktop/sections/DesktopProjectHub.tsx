@@ -403,6 +403,26 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
               </div>
             </div>
           )}
+
+          {!ready && (
+            visible.length === 0 ? (
+              <p
+                data-project-empty
+                role="status"
+                className="rounded-sm border border-border bg-surface/50 p-6 text-sm text-muted"
+              >
+                {projects.length === 0 ? "Projects are being prepared." : "No projects in this category yet."}
+              </p>
+            ) : (
+              <div data-project-fallback className="space-y-4">
+                {visible.map((project) => (
+                  <div key={project.id} className="rounded-sm border border-border bg-background/85 p-6">
+                    <ProjectOverviewPanel project={project} />
+                  </div>
+                ))}
+              </div>
+            )
+          )}
         </div>
       </div>
     </section>
