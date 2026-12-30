@@ -48,17 +48,17 @@ export default function MobileShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md transition-colors">
-        <nav aria-label="Primary" className="mx-auto flex w-full items-center justify-between gap-2 px-4 py-2.5">
+        <nav aria-label="Primary" className="mx-auto flex w-full items-center justify-between gap-1.5 px-3 sm:px-4 py-2.5">
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
-            className="inline-flex min-h-11 items-center font-serif text-xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70"
+            className="inline-flex min-h-11 items-center font-serif text-lg font-semibold uppercase tracking-[0.12em] text-foreground transition-opacity hover:opacity-70"
             aria-label="Ryan Tran — Home"
           >
             RT
           </Link>
 
-          <div className="flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.1em] text-muted">
+          <div className="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.08em] text-muted">
             <Link
               to="/#projects"
               onClick={(e) => navigateToHomeSection(e, "projects")}
@@ -82,7 +82,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             <button
               type="button"
               aria-label="Search catalog"
@@ -102,7 +102,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
                   document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
                 }, 260);
               }}
-              className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
+              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
             >
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8" />
@@ -112,7 +112,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
 
             <ThemeToggle
               id="navbar-theme-toggle"
-              className="flex !min-h-0 h-10 w-10 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
+              className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
             />
           </div>
         </nav>
