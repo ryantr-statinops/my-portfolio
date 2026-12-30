@@ -1,101 +1,22 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { useLocation } from "react-router";
-import { navigateToSection } from "../../../src/lib/sectionNavigation";
-import FloatingContact from "../interactive/FloatingContact";
-import Footer from "./Footer";
-import MobileOverlay from "./MobileOverlay";
-import Navbar from "./Navbar";
+import type { ReactNode } from "react";
+import { useIsMobile } from "../../hooks/useIsMobile";
+import DesktopShell from "../../views/desktop/DesktopShell";
+import MobileShell from "../../views/mobile/MobileShell";
 
-export default function SiteShell({ children }: { children: React.ReactNode }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuButton = useRef<HTMLButtonElement>(null);
-  const location = useLocation();
-  const isHomePage = location.pathname === "/";
+/**
+ * Viewport-aware application shell: switches between MobileShell (< 768px) and DesktopShell (>= 768px)
+ * after client mount to avoid prerender hydration mismatches.
+ */
+export default function SiteShell({ children }: { children: ReactNode }) {
+  const { isMobile, ready } = useIsMobile();
 
-  useEffect(() => {
-    if (!menuOpen) return;
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-        menuButton.current?.focus();
-      }
-    };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [menuOpen]);
-
-  useEffect(() => {
-    const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-section]");
-    const sections = ["main", "about-me", "projects", "connect"]
-      .map((id) => document.getElementById(id))
-      .filter((section): section is HTMLElement => section !== null);
-    let frame: number | null = null;
-
-    function updateActiveSection() {
-      frame = null;
-      const readingLine = window.innerHeight * 0.4;
-      let activeId = sections.find((section) => {
-        const bounds = section.getBoundingClientRect();
-        return bounds.top <= readingLine && bounds.bottom > readingLine;
-      })?.id;
-      if (activeId !== "main" && window.scrollY > 0 &&
-          window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
-        activeId = sections.at(-1)?.id;
-      }
-      links.forEach((link) => {
-        if (link.dataset.navSection === activeId) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    }
-
-    function scheduleUpdate() {
-      if (frame === null) frame = requestAnimationFrame(updateActiveSection);
-    }
-    updateActiveSection();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (frame !== null) cancelAnimationFrame(frame);
-    };
-  }, [location.pathname]);
-
-  useEffect(() => {
-    const revealItems = document.querySelectorAll<HTMLElement>(".reveal");
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      revealItems.forEach((item) => item.classList.add("active"));
-      return;
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    revealItems.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, [location.pathname]);
-
-  function navigateToHomeSection(event: MouseEvent<HTMLAnchorElement>, sectionId: string) {
-    navigateToSection(event.nativeEvent, event.currentTarget, sectionId);
-    if (event.nativeEvent.defaultPrevented) event.preventDefault();
+  if (!ready) {
+    return (
+      <main id="main-content" tabIndex={-1} className="min-h-screen">
+        {children}
+      </main>
+    );
   }
 
-  return (
-    <>
-      <a href="#main-content" className="sr-only fixed left-2 top-2 z-[60] rounded-full bg-foreground px-3 py-1 text-background focus:not-sr-only">Skip to content</a>
-      <Navbar menuOpen={menuOpen} menuButtonRef={menuButton} onOpenMenu={() => setMenuOpen(true)} onNavigateToSection={navigateToHomeSection} />
-      <MobileOverlay open={menuOpen} onClose={(restoreFocus = true) => {
-        setMenuOpen(false);
-        if (restoreFocus) menuButton.current?.focus();
-      }} onNavigateToSection={navigateToHomeSection} />
-      <main id="main-content" tabIndex={-1} className={isHomePage ? "relative z-10" : undefined}>{children}</main>
-      <Footer transparentBackground={isHomePage} />
-      <FloatingContact />
-    </>
-  );
+  return isMobile ? <MobileShell>{children}</MobileShell> : <DesktopShell>{children}</DesktopShell>;
 }
