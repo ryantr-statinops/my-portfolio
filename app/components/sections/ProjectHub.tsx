@@ -4,7 +4,7 @@ import type { ProjectCategory } from "../../data/project-hub";
 import type { ProjectOverview } from "../../data/project-schema";
 import { useProjectCatalog } from "../../hooks/useProjectCatalog";
 
-import ProjectStatusBadge from "../ProjectStatusBadge";
+import ProjectStatusBadge from "../shared/ProjectStatusBadge";
 
 type Props = {
   projects: readonly ProjectOverview[];

@@ -1,6 +1,6 @@
 import type { MouseEvent, RefObject } from "react";
 import { Link } from "react-router";
-import ThemeToggle from "./ThemeToggle";
+import ThemeToggle from "../shared/ThemeToggle";
 
 type Props = {
   onOpenMenu: () => void;
