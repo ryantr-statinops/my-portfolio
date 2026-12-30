@@ -30,16 +30,14 @@ test("Hero and desktop navigation lead to the Hub", async ({ page }) => {
   await expect(page.getByRole("link", { name: "STRATEGY", exact: true })).toHaveCount(0);
 });
 
-test("mobile menu and keyboard navigation work without overflow", async ({ page }) => {
+test("mobile bottom tab bar and keyboard navigation work without overflow", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 });
   await page.goto("./");
-  await page.getByRole("button", { name: "Open menu" }).click();
-  await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Projects", exact: true }).click();
-  await expect(page).toHaveURL(/#projects$/);
-  await expect(page.getByRole("button", { name: "Open menu" })).toHaveAttribute("aria-expanded", "false");
-  const expandBtnMobile = page.getByRole("button", { name: /View All Projects/i });
-  await expect(expandBtnMobile).toBeVisible();
-  await expandBtnMobile.click();
+  const projectsTab = page.locator('[data-mobile-tab="projects"]');
+  await expect(projectsTab).toBeVisible();
+  await projectsTab.click();
+  await expect(projectsTab).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#project-catalog-search")).toBeVisible();
   await page.locator('[data-project-category="all"]').focus();
   await page.keyboard.press("Tab");
   await page.keyboard.press("Enter");
@@ -118,12 +116,11 @@ test("About Me navigation and responsive cards work at every breakpoint", async 
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
     if (width === 320) {
-      await page.getByRole("button", { name: "Open menu" }).click();
-      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Experience", exact: true }).click();
+      await page.locator('[data-mobile-tab="about"]').click();
     } else {
       await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Experience", exact: true }).click();
+      await expect(page).toHaveURL(/#about-me$/);
     }
-    await expect(page).toHaveURL(/#about-me$/);
     await expect(page.locator("#about-me-title")).toBeInViewport();
     const title = await page.locator("#about-me-title").boundingBox();
     expect(title!.y).toBeGreaterThan(30);
@@ -181,19 +178,19 @@ test("Connect navigation, compact layout and Back to top work responsively", asy
     await page.setViewportSize({ width, height: 900 });
     await page.goto("./");
     if (width === 320) {
-      await page.getByRole("button", { name: "Open menu" }).click();
-      await page.getByRole("navigation", { name: "Mobile" }).getByRole("link", { name: "Contact", exact: true }).click();
+      await page.locator('[data-mobile-tab="connect"]').click();
+      await page.locator("#connect-title").scrollIntoViewIfNeeded();
+      await expect(page.locator("#connect-title")).toBeInViewport();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     } else {
       await page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Contact", exact: true }).click();
+      await expect(page).toHaveURL(/#connect$/);
+      await expect(page.locator("#connect-title")).toBeInViewport();
+      expect((await page.locator("#connect-title").boundingBox())!.y).toBeGreaterThan(60);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      await page.getByRole("button", { name: "Scroll to top" }).click();
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
     }
-    await expect(page).toHaveURL(/#connect$/);
-    await expect(page.locator("#connect-title")).toBeInViewport();
-    expect((await page.locator("#connect-title").boundingBox())!.y).toBeGreaterThan(60);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const top = page.getByRole("button", { name: "Scroll to top" });
-    if (width === 320) { await top.focus(); await page.keyboard.press("Enter"); }
-    else await top.click();
-    await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   }
 });
 
@@ -264,8 +261,8 @@ test("Floating contact controls allow expanding and collapsing contact options m
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
   await expect(trigger).toBeFocused();
 
-  // Test responsive layout at 320px
-  await page.setViewportSize({ width: 320, height: 600 });
+  // Test tablet breakpoint (768px uses Desktop layout)
+  await page.setViewportSize({ width: 768, height: 900 });
   await trigger.click();
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -276,21 +273,14 @@ test("Floating contact controls allow expanding and collapsing contact options m
   await expect(trigger).toHaveAttribute("aria-expanded", "false");
 });
 
-test("mobile drawer locks scroll, traps focus, and category tabs stay single-row", async ({ page }) => {
+test("mobile tab bar switches screens, keeps category tabs single-row, and renders 6 focus cards", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 740 });
   await page.goto("./");
 
-  // Open mobile menu -> body scroll locked & focus trapped
-  await page.getByRole("button", { name: "Open menu" }).click();
-  const dialog = page.getByRole("dialog", { name: "Mobile navigation" });
-  await expect(dialog).toBeVisible();
-  expect(await page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+  // Bottom tab bar exposes 4 tabs
+  await expect(page.getByRole("navigation", { name: "Mobile navigation" }).getByRole("tab")).toHaveCount(4);
 
-  await page.getByRole("button", { name: "Close menu" }).click();
-  await expect(dialog).toBeHidden();
-  expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
-
-  // Navbar search button opens archive and focuses search input
+  // Header search button switches to Projects tab and focuses search input
   await page.getByRole("button", { name: "Search catalog" }).click();
   const searchInput = page.locator("#project-catalog-search");
   await expect(searchInput).toBeVisible();
@@ -309,22 +299,11 @@ test("mobile drawer locks scroll, traps focus, and category tabs stay single-row
   await searchInput.fill("");
   await expect(page.locator("[data-project-select]").first()).toBeVisible();
 
-  // Current Focus renders only the 6 primary cards on mobile (no duplicate marquee items)
+  // About tab renders the 6 primary Current Focus cards (no duplicate marquee items)
+  await page.locator('[data-mobile-tab="about"]').click();
   const visibleFocusCount = await page.evaluate(() => {
     const buttons = Array.from(document.querySelectorAll("[data-focus-grid] button"));
     return buttons.filter((el) => getComputedStyle(el).display !== "none").length;
   });
   expect(visibleFocusCount).toBe(6);
-
-  // Back to top does not overlap FloatingContact at bottom of page
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  const overlaps = await page.evaluate(() => {
-    const trigger = document.querySelector('[data-testid="floating-controls"] > div > button');
-    const btt = document.getElementById("scroll-to-top");
-    if (!trigger || !btt) return false;
-    const a = trigger.getBoundingClientRect();
-    const b = btt.getBoundingClientRect();
-    return !(a.right < b.left || a.left > b.right || a.bottom < b.top || a.top > b.bottom);
-  });
-  expect(overlaps).toBe(false);
 });
