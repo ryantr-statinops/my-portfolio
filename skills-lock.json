@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "improve-codebase-architecture": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "a29257203a34853650b57382c47021713d7124401f57e8c7c7e5347a0fbd9455",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
