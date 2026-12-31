@@ -18,6 +18,7 @@ vi.mock("react", () => ({
     return [hookState.states[idx], setState];
   },
   useEffect: () => {},
+  useMemo: <T,>(fn: () => T) => fn(),
 }));
 
 import { useProjectCatalog } from "../app/hooks/useProjectCatalog";
