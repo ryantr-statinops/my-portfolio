@@ -47,3 +47,30 @@ test("static homepage includes every published overview, status and repository",
   expect(html.match(/data-project-overview/g)).toHaveLength(projects.length);
   expect(html).not.toContain("Projects are being prepared.");
 });
+
+test("index.html and 404.html asset links and scripts use /my-portfolio/ and return 200", async ({ request, baseURL }) => {
+  for (const pagePath of ["index.html", "404.html"]) {
+    const response = await request.get(new URL(pagePath, baseURL).href);
+    expect([200, 404]).toContain(response.status());
+    const html = await response.text();
+
+    const assetUrls = new Set<string>();
+    for (const match of html.matchAll(/<link\b([^>]*?)>/gi)) {
+      const attrs = match[1];
+      if (/\brel=["']canonical["']/i.test(attrs)) continue;
+      const hrefMatch = attrs.match(/\bhref=["']([^"']+)["']/i);
+      if (hrefMatch) assetUrls.add(hrefMatch[1]);
+    }
+    for (const match of html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
+      assetUrls.add(match[1]);
+    }
+
+    expect(assetUrls.size).toBeGreaterThan(0);
+    for (const assetUrl of assetUrls) {
+      expect(assetUrl.startsWith("/my-portfolio/")).toBe(true);
+      const relative = assetUrl.slice("/my-portfolio/".length);
+      const assetResponse = await request.get(new URL(relative, baseURL).href);
+      expect(assetResponse.status(), `${pagePath} asset ${assetUrl}`).toBe(200);
+    }
+  }
+});

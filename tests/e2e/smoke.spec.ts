@@ -134,7 +134,7 @@ test("About Me is readable without JavaScript", async ({ browser }) => {
   await page.goto("./#about-me");
   const about = page.locator("#about-me");
   await expect(about).toContainText("Statistics Student");
-  await expect(about.getByRole("heading", { name: "Open to work" })).toBeVisible();
+  await expect(about.getByText("Open to work")).toBeVisible();
   await expect(about.locator("[data-focus-card]")).toHaveCount(6);
   await expect(about.getByRole("link", { name: "0987 357 707" })).toBeVisible();
   await context.close();
@@ -311,4 +311,55 @@ test("mobile full-scroll keeps category tabs single-row, searches archive, and r
   await expect(page.locator("#main h1")).toBeVisible();
   await page.locator("#about-me").scrollIntoViewIfNeeded();
   await expect(page.locator("#about-me .reveal")).toHaveClass(/active/);
+});
+
+test("#activity renders live GitHub API events and falls back cleanly on 403", async ({ page }) => {
+  await page.route("**/api.github.com/**", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify([
+        {
+          id: "999001",
+          type: "PushEvent",
+          repo: { name: "ryantr-statinops/live-e2e-repo" },
+          payload: { ref: "refs/heads/e2e-branch" },
+          created_at: new Date().toISOString(),
+        },
+      ]),
+    });
+  });
+
+  await page.goto("./#activity");
+  const activity = page.locator("#activity");
+  await expect(activity).toContainText("ryantr-statinops/live-e2e-repo");
+  await expect(activity).toContainText("Pushed to e2e-branch");
+
+  await page.unroute("**/api.github.com/**");
+  await page.route("**/api.github.com/**", async (route) => {
+    await route.fulfill({
+      status: 403,
+      contentType: "application/json",
+      body: JSON.stringify({ message: "API rate limit exceeded" }),
+    });
+  });
+
+  await page.evaluate(() => sessionStorage.clear());
+  await page.reload();
+  await expect(activity).toContainText("Recent Activity");
+  await expect(activity).not.toContainText("ryantr-statinops/live-e2e-repo");
+  await expect(activity.locator("ul li").first()).toBeVisible();
+});
+
+test("resizing across 768px activates .reveal elements in mobile sections on scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("./");
+
+  await page.setViewportSize({ width: 375, height: 812 });
+  for (const selector of ["#projects", "#activity", "#about-me", "#connect"]) {
+    const reveal = page.locator(`${selector} .reveal`).first();
+    await expect(reveal).toBeAttached();
+    await reveal.scrollIntoViewIfNeeded();
+    await expect(reveal).toHaveClass(/active/);
+  }
 });

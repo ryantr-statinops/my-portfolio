@@ -1,7 +1,24 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useState, useSyncExternalStore, type MouseEvent } from "react";
 
 let activeThemeTransition: ViewTransition | null = null;
 let activeTransitionButton: HTMLButtonElement | null = null;
+
+function subscribeTheme(onStoreChange: () => void) {
+  const observer = new MutationObserver(onStoreChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+}
+
+function getThemeSnapshot(): boolean {
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot(): boolean {
+  return true;
+}
 
 type Props = {
   id: string;
@@ -10,28 +27,9 @@ type Props = {
 };
 
 export default function ThemeToggle({ id, className = "" }: Props) {
-  const [isDark, setIsDark] = useState<boolean>(true);
-  const [visualDark, setVisualDark] = useState<boolean>(true);
+  const isDark = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const [isPriming, setIsPriming] = useState<boolean>(false);
   const [targetFill, setTargetFill] = useState<"dark" | "light" | null>(null);
-
-  useEffect(() => {
-    const currentDark = document.documentElement.classList.contains("dark");
-    setIsDark(currentDark);
-    setVisualDark(currentDark);
-
-    const observer = new MutationObserver(() => {
-      const next = document.documentElement.classList.contains("dark");
-      setIsDark(next);
-      setVisualDark(next);
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"],
-    });
-
-    return () => observer.disconnect();
-  }, []);
 
   function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const root = document.documentElement;
@@ -40,8 +38,6 @@ export default function ThemeToggle({ id, className = "" }: Props) {
     const applyTheme = () => {
       root.classList.toggle("dark", nextDark);
       window.localStorage.setItem("theme", nextDark ? "dark" : "light");
-      setIsDark(nextDark);
-      setVisualDark(nextDark);
     };
 
     const prefersReducedMotion = window.matchMedia(
@@ -125,7 +121,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
       <span className="relative h-4 w-4">
         <svg
           className={`absolute inset-0 h-4 w-4 transition-all duration-400 ease-out ${
-            visualDark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0"
+            isDark ? "rotate-0 scale-100 opacity-100" : "rotate-90 scale-50 opacity-0"
           }`}
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -140,7 +136,7 @@ export default function ThemeToggle({ id, className = "" }: Props) {
         </svg>
         <svg
           className={`absolute inset-0 h-4 w-4 transition-all duration-400 ease-out ${
-            visualDark ? "-rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
+            isDark ? "-rotate-90 scale-50 opacity-0" : "rotate-0 scale-100 opacity-100"
           }`}
           aria-hidden="true"
           viewBox="0 0 24 24"

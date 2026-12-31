@@ -75,3 +75,45 @@ export const aboutContacts = [
   { label: "trankhang2856@gmail.com", href: "mailto:trankhang2856@gmail.com", external: false },
   { label: "0987 357 707", href: "tel:+84987357707", external: false },
 ] as const;
+
+export const contacts = [
+  { label: "Email", value: "trankhang2856@gmail.com", href: "mailto:trankhang2856@gmail.com", external: false },
+  { label: "LinkedIn", value: "Connect on LinkedIn", href: "https://www.linkedin.com/in/ryan-tr/", external: true },
+  { label: "GitHub", value: "ryantr-statinops", href: "https://github.com/ryantr-statinops", external: true },
+  { label: "Phone", value: "0987 357 707", href: "tel:+84987357707", external: false },
+] as const;
+
+export const floatingContactItems = [
+  {
+    kind: "email" as const,
+    title: "Send an Email",
+    subtitle: "Projects & inquiries",
+    detail: "trankhang2856@gmail.com",
+    href: "mailto:trankhang2856@gmail.com?subject=Project%20Inquiry",
+    external: false,
+  },
+  {
+    kind: "linkedin" as const,
+    title: "Connect on LinkedIn",
+    subtitle: "Networking & opportunities",
+    detail: "in/ryan-tr",
+    href: "https://www.linkedin.com/in/ryan-tr/",
+    external: true,
+  },
+  {
+    kind: "phone" as const,
+    title: "Call or Message",
+    subtitle: "Direct line / Zalo",
+    detail: "0987 357 707",
+    href: "tel:+84987357707",
+    external: false,
+  },
+] as const;
+
+export const education = {
+  degree: "BSc in Statistics",
+  institution: "Ton Duc Thang University",
+  faculty: "Faculty of Mathematics & Statistics",
+  period: "2024 - 2028",
+  level: "Undergraduate",
+} as const;

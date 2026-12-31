@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ContributionDay } from "../../../data/github-activity-schema";
-import { githubSnapshot, recentWeeks, useGitHubEvents } from "../../../hooks/useGitHubEvents";
+import { formatRelativeDate, githubSnapshot, recentWeeks, useGitHubEvents, useHydrated } from "../../../hooks/useGitHubEvents";
 
 const levelClasses: Record<ContributionDay["level"], string> = {
   0: "bg-surface border border-border/60",
@@ -10,22 +10,13 @@ const levelClasses: Record<ContributionDay["level"], string> = {
   4: "bg-foreground",
 };
 
-function formatRelativeDate(isoDate: string): string {
-  const timestamp = Date.parse(isoDate);
-  if (Number.isNaN(timestamp)) return isoDate;
-  const diffDays = Math.floor((Date.now() - timestamp) / (1000 * 60 * 60 * 24));
-  if (diffDays <= 0) return "Today";
-  if (diffDays === 1) return "1d ago";
-  if (diffDays < 30) return `${diffDays}d ago`;
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(timestamp));
-}
-
 /**
  * Desktop GitHub Activity section: responsive 30-column heatmap grid + activity feed.
  */
 export default function DesktopGitHubActivity() {
   const [selectedDay, setSelectedDay] = useState<ContributionDay | null>(null);
   const recentEvents = useGitHubEvents();
+  const isHydrated = useHydrated();
 
   return (
     <section
@@ -43,7 +34,7 @@ export default function DesktopGitHubActivity() {
             href={githubSnapshot.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground hover:text-foreground"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>@{githubSnapshot.username}</span>
             <span aria-hidden="true">↗</span>
@@ -99,7 +90,7 @@ export default function DesktopGitHubActivity() {
                       onMouseEnter={() => setSelectedDay(day)}
                       onFocus={() => setSelectedDay(day)}
                       onClick={() => setSelectedDay(day)}
-                      className={`w-full aspect-square rounded-[2px] transition-transform duration-150 cursor-pointer ${
+                      className={`w-full aspect-square rounded-[2px] transition-transform duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         levelClasses[day.level]
                       } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : "hover:scale-110"}`}
                     />
@@ -147,7 +138,7 @@ export default function DesktopGitHubActivity() {
                     href={ev.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex min-h-11 items-center justify-between gap-4 py-3 transition-colors hover:bg-surface/40 px-1 -mx-1 rounded-sm"
+                    className="group flex min-h-11 items-center justify-between gap-4 py-3 transition-colors hover:bg-surface/40 px-1 -mx-1 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <div className="min-w-0 flex flex-row items-baseline gap-3">
                       <div className="flex items-center gap-2 shrink-0">
@@ -160,10 +151,10 @@ export default function DesktopGitHubActivity() {
                     </div>
 
                     <div className="shrink-0 flex items-center gap-2 font-sans text-xs text-muted">
-                      <span>{formatRelativeDate(ev.createdAt)}</span>
+                      <span>{formatRelativeDate(ev.createdAt, isHydrated)}</span>
                       <span
                         aria-hidden="true"
-                        className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                        className="transition-transform duration-200 motion-reduce:transition-none group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
                       >
                         ↗
                       </span>

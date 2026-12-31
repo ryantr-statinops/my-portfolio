@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_MAP } from "../../../../src/lib/constants";
 import ProjectStatusBadge from "../../../components/shared/ProjectStatusBadge";
+import { useCatalogSearchEffect } from "../../../context/CatalogIntentContext";
 import type { ProjectCategory } from "../../../data/project-hub";
 import type { ProjectOverview } from "../../../data/project-schema";
 import { useProjectCatalog } from "../../../hooks/useProjectCatalog";
@@ -68,6 +69,7 @@ function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOv
 export default function DesktopProjectHub({ projects, defaultExpanded = false }: Props) {
   const listRef = useRef<HTMLElement>(null);
   const listInnerRef = useRef<HTMLUListElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
@@ -89,6 +91,8 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
 
   const activeFeaturedId = pinnedFeaturedId ?? hoveredFeaturedId;
 
+  useCatalogSearchEffect(setIsExpanded, searchInputRef);
+
   useEffect(() => {
     const list = listRef.current;
     const button = list?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
@@ -101,7 +105,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
 
   useEffect(() => {
     const ul = listInnerRef.current;
-    if (!ul) {
+    if (!isExpanded || !ul) {
       setIndicatorStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
       return;
     }
@@ -171,11 +175,15 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                       type="button"
                       aria-expanded={isOpen}
                       onFocus={() => setHoveredFeaturedId(project.id)}
-                      onBlur={() => setHoveredFeaturedId(null)}
+                      onBlur={(e) => {
+                        if (!e.currentTarget.parentElement?.contains(e.relatedTarget)) {
+                          setHoveredFeaturedId(null);
+                        }
+                      }}
                       onClick={() => {
                         setPinnedFeaturedId((prev) => (prev === project.id ? null : project.id));
                       }}
-                      className="w-full flex items-center justify-between gap-4 py-4 text-left group cursor-pointer"
+                      className="w-full flex items-center justify-between gap-4 py-4 text-left group cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
                       <h4 className="min-w-0 font-serif text-2xl font-medium tracking-tight text-foreground truncate">
                         {project.title}
@@ -196,7 +204,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                           strokeWidth="2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
-                          className={`h-3.5 w-3.5 text-muted transition-transform duration-[260ms] group-hover:text-foreground ${
+                          className={`h-3.5 w-3.5 text-muted transition-transform duration-[260ms] motion-reduce:transition-none group-hover:text-foreground ${
                             isOpen ? "rotate-90 text-foreground" : ""
                           }`}
                         >
@@ -207,7 +215,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
 
                     <div
                       aria-hidden={!isOpen}
-                      className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out motion-reduce:transition-none ${
                         isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
                       }`}
                     >
@@ -220,7 +228,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={isOpen ? 0 : -1}
-                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85"
+                              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             >
                               View repository <span aria-hidden="true">↗</span>
                               <span className="sr-only"> (opens in a new tab)</span>
@@ -271,7 +279,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                 aria-expanded={isExpanded}
                 aria-controls="all-projects-explorer"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 cursor-pointer"
+                className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
               >
                 <span>{isExpanded ? "Collapse Archive" : `View All Projects (${projects.length})`}</span>
                 <svg
@@ -284,7 +292,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`transition-transform duration-[260ms] ${isExpanded ? "rotate-180" : ""}`}
+                  className={`transition-transform duration-[260ms] motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
                   aria-hidden="true"
                 >
                   <path d="m6 9 6 6 6-6" />
@@ -309,12 +317,13 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                       Search projects by title, stack, or description
                     </label>
                     <input
+                      ref={searchInputRef}
                       id="project-catalog-search"
                       type="search"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Filter by title, tech stack, or keyword..."
-                      className="min-h-10 w-full rounded-sm border border-border bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+                      className="min-h-10 w-full rounded-sm border border-border bg-background px-3.5 py-2 text-sm text-foreground placeholder:text-muted focus:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     />
                   </div>
                   <div role="group" aria-label="Project categories" className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border">
@@ -325,7 +334,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                         data-project-category={id}
                         aria-pressed={category === id}
                         onClick={() => selectCategory(id)}
-                        className={`shrink-0 whitespace-nowrap min-h-9 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                        className={`shrink-0 whitespace-nowrap min-h-9 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                           category === id
                             ? "border-foreground text-foreground font-semibold"
                             : "border-transparent text-muted hover:text-foreground font-medium"
@@ -368,7 +377,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                                     aria-pressed={isCurrent}
                                     aria-controls="project-overview-panel"
                                     onClick={() => selectProject(project.id)}
-                                    className={`w-full min-h-11 pl-3.5 pr-3 py-3 text-left transition-colors cursor-pointer ${
+                                    className={`w-full min-h-11 pl-3.5 pr-3 py-3 text-left transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                                       isCurrent ? "bg-surface/70" : "hover:bg-surface/40"
                                     }`}
                                   >
@@ -383,7 +392,6 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                         </div>
                       </nav>
                       <div
-                        ref={undefined}
                         id="project-overview-panel"
                         aria-live="polite"
                         aria-atomic="true"

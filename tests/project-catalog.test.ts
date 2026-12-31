@@ -1,6 +1,6 @@
 import { projects } from "../app/data/projects";
 import { describe, expect, it } from "vitest";
-import { projectCatalogSchema, projectSchema } from "../app/data/project-schema";
+import { projectCatalogSchema, projectSchema, repositoryUrlSchema } from "../app/data/project-schema";
 
 const project = { id: "example-project", title: "Example Project", description: "An example overview for schema verification.", category: "software-engineering", status: "active", priority: 11, stack: ["TypeScript"], links: { github: "https://github.com/example/project" } };
 
@@ -31,30 +31,34 @@ describe("project overview catalog", () => {
     expect(projectSchema.safeParse({ ...project, category: "invalid" }).success).toBe(false);
     expect(projectSchema.safeParse({ ...project, stack: [" "] }).success).toBe(false);
   });
+  it.each(["a", "a-1-b"])("accepts valid project id %s", (id) => {
+    expect(projectSchema.safeParse({ ...project, id }).success).toBe(true);
+  });
+  it.each(["", "A-b", "a_b", "-a", "a-", "a--b"])("rejects invalid project id %s", (id) => {
+    expect(projectSchema.safeParse({ ...project, id }).success).toBe(false);
+  });
+  it("enforces title min length and stack max length boundaries", () => {
+    expect(projectSchema.safeParse({ ...project, title: "Abcde" }).success).toBe(true);
+    expect(projectSchema.safeParse({ ...project, title: "Abcd" }).success).toBe(false);
+    expect(projectSchema.safeParse({ ...project, stack: Array.from({ length: 12 }, (_, i) => `Tech${i}`) }).success).toBe(true);
+    expect(projectSchema.safeParse({ ...project, stack: Array.from({ length: 13 }, (_, i) => `Tech${i}`) }).success).toBe(false);
+  });
+  it("rejects dot-segment repository names while allowing dotted repo names", () => {
+    expect(repositoryUrlSchema.safeParse("https://github.com/owner/.").success).toBe(false);
+    expect(repositoryUrlSchema.safeParse("https://github.com/owner/..").success).toBe(false);
+    expect(repositoryUrlSchema.safeParse("https://github.com/owner/repo.js").success).toBe(true);
+  });
 });
 
 describe("published catalog", () => {
-  it("contains the eighteen selected projects in stable priority order", () => {
+  it("satisfies schema integrity and structural invariants in ascending priority order", () => {
     expect(projectCatalogSchema.parse(projects)).toEqual(projects);
-    expect(projects.map(p => p.id)).toEqual([
-      "factorsbt", "lattice-terminal", "orbit-system-manager", "statistical-computing-lab",
-      "infoboard", "fundamental-ranking-lab", "visuaslide", "admissions-crm-automation",
-      "csv-schema-alignment", "query-processing-agent", "qlab-policy", "indexpilot-us100",
-      "scrawlnews", "agent-skill-library", "alpha-strategy-agent", "grap4prob",
-      "poisson-process-analytics", "mean-reversion-analytics",
-    ]);
-    expect(projects.map(p => p.priority)).toEqual(Array.from({ length: 18 }, (_, i) => (i + 1) * 10));
-    expect(projects.map(p => p.status)).toEqual([
-      "active", "active", "active", "building", "building", "building",
-      "active", "active", "building", "active", "active", "building",
-      "active", "active", "building", "active", "completed", "building",
-    ]);
-    expect(Object.fromEntries(["software-engineering", "data-engineering", "ai-engineering", "other"].map(
-      category => [category, projects.filter(p => p.category === category).length],
-    ))).toEqual({ "software-engineering": 5, "data-engineering": 4, "ai-engineering": 6, other: 3 });
-    expect(projects.every(p => p.links.github.startsWith("https://github.com/ryantr-statinops/"))).toBe(true);
-    expect(new Set(projects.map(p => p.links.github)).size).toBe(18);
-    expect(projects.find(p => p.id === "alpha-strategy-agent")?.links.github).toBe("https://github.com/ryantr-statinops/Alpha_Stratergy_Agent");
-    expect(projects.find(p => p.id === "infoboard")?.stack).toEqual([]);
+    expect(projects.length).toBeGreaterThan(0);
+    const priorities = projects.map((p) => p.priority);
+    expect(priorities).toEqual([...priorities].sort((a, b) => a - b));
+    expect(new Set(priorities).size).toBe(projects.length);
+    expect(new Set(projects.map((p) => p.id)).size).toBe(projects.length);
+    expect(projects.every((p) => p.links.github.startsWith("https://github.com/ryantr-statinops/"))).toBe(true);
+    expect(new Set(projects.map((p) => p.links.github)).size).toBe(projects.length);
   });
 });

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ContributionDay } from "../../../data/github-activity-schema";
-import { githubSnapshot, recentWeeks, useGitHubEvents } from "../../../hooks/useGitHubEvents";
+import { formatRelativeDate, githubSnapshot, recentWeeks, useGitHubEvents, useHydrated } from "../../../hooks/useGitHubEvents";
 
 const levelClasses: Record<ContributionDay["level"], string> = {
   0: "bg-surface border border-border/60",
@@ -10,16 +10,6 @@ const levelClasses: Record<ContributionDay["level"], string> = {
   4: "bg-foreground",
 };
 
-function formatRelativeDate(isoDate: string): string {
-  const timestamp = Date.parse(isoDate);
-  if (Number.isNaN(timestamp)) return isoDate;
-  const diffDays = Math.floor((Date.now() - timestamp) / (1000 * 60 * 60 * 24));
-  if (diffDays <= 0) return "Today";
-  if (diffDays === 1) return "1d ago";
-  if (diffDays < 30) return `${diffDays}d ago`;
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(timestamp));
-}
-
 /**
  * Mobile GitHub Activity section (< 768px): metrics, horizontal-scroll heatmap, and feed.
  */
@@ -27,6 +17,7 @@ export default function MobileActivitySection() {
   const heatmapScrollRef = useRef<HTMLDivElement>(null);
   const [selectedDay, setSelectedDay] = useState<ContributionDay | null>(null);
   const recentEvents = useGitHubEvents();
+  const isHydrated = useHydrated();
 
   useEffect(() => {
     const el = heatmapScrollRef.current;
@@ -46,7 +37,7 @@ export default function MobileActivitySection() {
             href={githubSnapshot.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-all active:scale-95"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-all active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>@{githubSnapshot.username}</span>
             <span aria-hidden="true">↗</span>
@@ -98,7 +89,7 @@ export default function MobileActivitySection() {
                         role="gridcell"
                         aria-label={`${day.count} contributions on ${day.date}`}
                         onClick={() => setSelectedDay(day)}
-                        className={`h-4 w-4 rounded-[2px] touch-manipulation transition-transform duration-150 cursor-pointer ${
+                        className={`h-4 w-4 rounded-[2px] touch-manipulation transition-transform duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : ""}`}
                       />
@@ -143,7 +134,7 @@ export default function MobileActivitySection() {
                     href={ev.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-between gap-3 py-3 transition-transform active:scale-[0.99]"
+                    className="flex min-h-11 items-center justify-between gap-3 py-3 transition-transform active:scale-[0.99] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">
@@ -155,7 +146,7 @@ export default function MobileActivitySection() {
                       <p className="text-xs text-muted truncate">{ev.summary}</p>
                     </div>
                     <span className="shrink-0 font-sans text-xs text-muted">
-                      {formatRelativeDate(ev.createdAt)} ↗
+                      {formatRelativeDate(ev.createdAt, isHydrated)} ↗
                     </span>
                   </a>
                 </li>

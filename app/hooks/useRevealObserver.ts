@@ -38,10 +38,21 @@ export function useRevealObserver(triggerKey: string) {
     scan();
 
     const root = document.getElementById("main-content") ?? document.body;
-    const mo = new MutationObserver(scan);
+    let debounceTimer: number | null = null;
+    const scheduleScan = (mutations: MutationRecord[]) => {
+      if (!mutations.some((m) => m.addedNodes.length > 0)) return;
+      if (debounceTimer !== null) window.clearTimeout(debounceTimer);
+      debounceTimer = window.setTimeout(() => {
+        debounceTimer = null;
+        scan();
+      }, 60);
+    };
+
+    const mo = new MutationObserver(scheduleScan);
     mo.observe(root, { childList: true, subtree: true });
 
     return () => {
+      if (debounceTimer !== null) window.clearTimeout(debounceTimer);
       mo.disconnect();
       io?.disconnect();
     };

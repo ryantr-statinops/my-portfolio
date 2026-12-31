@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 import { Link } from "react-router";
 import ThemeToggle from "../../components/shared/ThemeToggle";
+import { useCatalogIntent } from "../../context/CatalogIntentContext";
 
 type Props = {
   onNavigateToSection?: (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => void;
@@ -10,12 +11,13 @@ type Props = {
  * Desktop-only top navigation bar (viewports >= 768px).
  */
 export default function DesktopNavbar({ onNavigateToSection }: Props) {
+  const { requestCatalogSearch } = useCatalogIntent();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md transition-colors">
       <nav aria-label="Primary" className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-3.5">
         <Link
           to="/"
-          className="inline-flex items-center font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70"
+          className="inline-flex items-center font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label="Ryan Tran — Home"
         >
           RT
@@ -27,7 +29,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#projects"
               data-nav-section="projects"
               onClick={(e) => onNavigateToSection?.(e, "projects")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Projects
             </Link>
@@ -35,7 +37,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#about-me"
               data-nav-section="about-me"
               onClick={(e) => onNavigateToSection?.(e, "about-me")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Experience
             </Link>
@@ -43,7 +45,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#connect"
               data-nav-section="connect"
               onClick={(e) => onNavigateToSection?.(e, "connect")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Contact
             </Link>
@@ -55,20 +57,8 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
             type="button"
             aria-label="Search catalog"
             title="Search catalog"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
-            onClick={() => {
-              const expandBtn = document.querySelector<HTMLButtonElement>(
-                'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
-              );
-              expandBtn?.click();
-              const projectsSection = document.getElementById("projects");
-              if (projectsSection) {
-                projectsSection.scrollIntoView({ behavior: "smooth" });
-              }
-              window.setTimeout(() => {
-                document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
-              }, 220);
-            }}
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
+            onClick={requestCatalogSearch}
           >
             <svg
               aria-hidden="true"
@@ -88,7 +78,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
 
           <ThemeToggle
             id="navbar-theme-toggle"
-            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
           />
         </div>
       </nav>
