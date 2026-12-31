@@ -1,7 +1,7 @@
 {
   "username": "ryantr-statinops",
   "profileUrl": "https://github.com/ryantr-statinops",
-  "updatedAt": "2026-12-31T12:24:35.690Z",
+  "updatedAt": "2026-12-31T20:57:05.369Z",
   "totalContributions": 7605,
   "activeDays": 231,
   "currentStreak": 92,
@@ -1960,6 +1960,33 @@
   ],
   "recentEvents": [
     {
+      "id": "31930783521",
+      "type": "DeleteEvent",
+      "actionLabel": "Delete",
+      "repo": "ryantr-statinops/ScrawlNews",
+      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
+      "summary": "Activity in ryantr-statinops/ScrawlNews",
+      "createdAt": "2026-12-30T14:52:28Z"
+    },
+    {
+      "id": "31929602808",
+      "type": "PushEvent",
+      "actionLabel": "Push",
+      "repo": "ryantr-statinops/tensorialpha-platform",
+      "repoUrl": "https://github.com/ryantr-statinops/tensorialpha-platform",
+      "summary": "Pushed to main",
+      "createdAt": "2026-12-30T14:13:16Z"
+    },
+    {
+      "id": "31925912151",
+      "type": "CreateEvent",
+      "actionLabel": "Create",
+      "repo": "ryantr-statinops/ScrawlNews",
+      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
+      "summary": "Created branch phase-2/ops-cleanup-and-cli-prune",
+      "createdAt": "2026-12-30T13:50:50Z"
+    },
+    {
       "id": "31915436401",
       "type": "CreateEvent",
       "actionLabel": "Create",
@@ -1976,33 +2003,6 @@
       "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
       "summary": "Created branch phase-4/news-intelligence",
       "createdAt": "2026-12-30T14:34:32Z"
-    },
-    {
-      "id": "31898918380",
-      "type": "CreateEvent",
-      "actionLabel": "Create",
-      "repo": "ryantr-statinops/Flowforge",
-      "repoUrl": "https://github.com/ryantr-statinops/Flowforge",
-      "summary": "Created branch refactor/centralize-tests",
-      "createdAt": "2026-12-30T14:15:09Z"
-    },
-    {
-      "id": "31896539595",
-      "type": "PushEvent",
-      "actionLabel": "Push",
-      "repo": "ryantr-statinops/tensorialpha-platform",
-      "repoUrl": "https://github.com/ryantr-statinops/tensorialpha-platform",
-      "summary": "Pushed to main",
-      "createdAt": "2026-12-30T13:58:50Z"
-    },
-    {
-      "id": "31892830072",
-      "type": "CreateEvent",
-      "actionLabel": "Create",
-      "repo": "ryantr-statinops/ScrawlNews",
-      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
-      "summary": "Created branch phase-3/source-expansion",
-      "createdAt": "2026-12-30T14:12:43Z"
     }
   ]
 }
