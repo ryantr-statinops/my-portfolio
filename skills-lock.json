@@ -1,0 +1,61 @@
+{
+  "skills": {
+    "architecture-patterns": {
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "computedHash": "bfd02e3b52c08838d3a93ac17def96318a41a00f77798f162bfb78669d38e713",
+      "skillPath": "plugins/backend-development/skills/architecture-patterns/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "improve-codebase-architecture": {
+      "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "computedHash": "a29257203a34853650b57382c47021713d7124401f57e8c7c7e5347a0fbd9455",
+      "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "react-router": {
+      "commit": "30e51948fba1cbb78ea9f0744b2b439b046e8707",
+      "computedHash": "06bbe1a320650078d6ad064c38ebe71589bde0775fe2d4417c38929a198c4d60",
+      "skillPath": ".agents/skills/react-router/SKILL.md",
+      "source": "remix-run/react-router",
+      "sourceType": "github"
+    },
+    "system-design": {
+      "commit": "cb46751d664d186b3137c5401e196e177b1401f1",
+      "computedHash": "7a0bc94d67430c4551f4d73649d50ca279f689bce23606720b548b52f52bbd0b",
+      "skillPath": "system-design/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "vitest": {
+      "commit": "ede3e3c9619ba541bad4dd722d5d00cb492e8dff",
+      "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
+      "skillPath": "skills/vitest/SKILL.md",
+      "source": "antfu/skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
