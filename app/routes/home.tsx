@@ -1,8 +1,10 @@
+import { lazy, Suspense } from "react";
 import type { Route } from "./+types/home";
 import { SITE } from "../../src/lib/constants";
-import { useIsMobile } from "../hooks/useIsMobile";
+import { useViewport } from "../context/ViewportContext";
 import DesktopHome from "../views/desktop/DesktopHome";
-import MobileHome from "../views/mobile/MobileHome";
+
+const MobileHome = lazy(() => import("../views/mobile/MobileHome"));
 
 const canonical = `${SITE.site}${SITE.base}/`;
 
@@ -23,7 +25,9 @@ export function meta({ matches }: Route.MetaArgs) {
 }
 
 export default function Home() {
-  const { isMobile, ready } = useIsMobile();
+  const { isMobile, ready } = useViewport();
+  const desktop = <DesktopHome />;
 
-  return ready && isMobile ? <MobileHome /> : <DesktopHome />;
+  if (!ready || !isMobile) return desktop;
+  return <Suspense fallback={desktop}><MobileHome /></Suspense>;
 }

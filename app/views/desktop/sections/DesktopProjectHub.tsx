@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CATEGORY_MAP } from "../../../../src/lib/constants";
 import ProjectStatusBadge from "../../../components/shared/ProjectStatusBadge";
+import { useCatalogSearchEffect } from "../../../context/CatalogIntentContext";
 import type { ProjectCategory } from "../../../data/project-hub";
 import type { ProjectOverview } from "../../../data/project-schema";
 import { useProjectCatalog } from "../../../hooks/useProjectCatalog";
@@ -68,6 +69,7 @@ function ProjectOverviewPanel({ project, baseDelayMs = 0 }: { project: ProjectOv
 export default function DesktopProjectHub({ projects, defaultExpanded = false }: Props) {
   const listRef = useRef<HTMLElement>(null);
   const listInnerRef = useRef<HTMLUListElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [hoveredFeaturedId, setHoveredFeaturedId] = useState<string | null>(null);
   const [pinnedFeaturedId, setPinnedFeaturedId] = useState<string | null>(null);
   const [indicatorStyle, setIndicatorStyle] = useState({ top: 0, height: 0, visible: false });
@@ -88,6 +90,8 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
   } = useProjectCatalog(projects, defaultExpanded);
 
   const activeFeaturedId = pinnedFeaturedId ?? hoveredFeaturedId;
+
+  useCatalogSearchEffect(setIsExpanded, searchInputRef);
 
   useEffect(() => {
     const list = listRef.current;
@@ -313,6 +317,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
                       Search projects by title, stack, or description
                     </label>
                     <input
+                      ref={searchInputRef}
                       id="project-catalog-search"
                       type="search"
                       value={searchQuery}

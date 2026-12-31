@@ -1,6 +1,7 @@
 import type { MouseEvent } from "react";
 import { Link } from "react-router";
 import ThemeToggle from "../../components/shared/ThemeToggle";
+import { useCatalogIntent } from "../../context/CatalogIntentContext";
 
 type Props = {
   onNavigateToSection?: (event: MouseEvent<HTMLAnchorElement>, sectionId: string) => void;
@@ -10,6 +11,7 @@ type Props = {
  * Desktop-only top navigation bar (viewports >= 768px).
  */
 export default function DesktopNavbar({ onNavigateToSection }: Props) {
+  const { requestCatalogSearch } = useCatalogIntent();
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border bg-background/95 backdrop-blur-md transition-colors">
       <nav aria-label="Primary" className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-3.5">
@@ -56,19 +58,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
             aria-label="Search catalog"
             title="Search catalog"
             className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
-            onClick={() => {
-              const expandBtn = document.querySelector<HTMLButtonElement>(
-                'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
-              );
-              expandBtn?.click();
-              const projectsSection = document.getElementById("projects");
-              if (projectsSection) {
-                projectsSection.scrollIntoView({ behavior: "smooth" });
-              }
-              window.setTimeout(() => {
-                document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
-              }, 220);
-            }}
+            onClick={requestCatalogSearch}
           >
             <svg
               aria-hidden="true"

@@ -2,6 +2,7 @@ import type { MouseEvent, ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 import { navigateToSection } from "../../../src/lib/sectionNavigation";
 import ThemeToggle from "../../components/shared/ThemeToggle";
+import { useCatalogIntent } from "../../context/CatalogIntentContext";
 import { useRevealObserver } from "../../hooks/useRevealObserver";
 
 /**
@@ -11,6 +12,7 @@ import { useRevealObserver } from "../../hooks/useRevealObserver";
 export default function MobileShell({ children }: { children: ReactNode }) {
   const location = useLocation();
   const isHomePage = location.pathname === "/";
+  const { requestCatalogSearch } = useCatalogIntent();
 
   useRevealObserver(location.pathname);
 
@@ -68,21 +70,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
               type="button"
               aria-label="Search catalog"
               title="Search catalog"
-              onClick={() => {
-                const expandBtn = document.querySelector<HTMLButtonElement>(
-                  'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
-                );
-                expandBtn?.click();
-                const projectsSection = document.getElementById("projects");
-                if (projectsSection) {
-                  projectsSection.scrollIntoView({
-                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-                  });
-                }
-                window.setTimeout(() => {
-                  document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
-                }, 260);
-              }}
+              onClick={requestCatalogSearch}
               className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

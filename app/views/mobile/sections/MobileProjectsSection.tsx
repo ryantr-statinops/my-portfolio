@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CATEGORY_MAP } from "../../../../src/lib/constants";
 import ProjectStatusBadge from "../../../components/shared/ProjectStatusBadge";
+import { useCatalogSearchEffect } from "../../../context/CatalogIntentContext";
 import type { ProjectCategory } from "../../../data/project-hub";
 import type { ProjectOverview } from "../../../data/project-schema";
 import { useProjectCatalog } from "../../../hooks/useProjectCatalog";
@@ -16,6 +17,7 @@ type Props = {
  */
 export default function MobileProjectsSection({ projects, defaultExpanded = false }: Props) {
   const [openFeaturedId, setOpenFeaturedId] = useState<string | null>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const {
     ready,
     isExpanded,
@@ -29,6 +31,8 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
     selectProject,
     selectCategory,
   } = useProjectCatalog(projects, defaultExpanded);
+
+  useCatalogSearchEffect(setIsExpanded, searchInputRef);
 
   return (
     <section id="projects" data-project-hub aria-labelledby="project-hub-title" className="relative w-full px-4 py-10 scroll-mt-16">
@@ -196,6 +200,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                       Search projects by title, stack, or description
                     </label>
                     <input
+                      ref={searchInputRef}
                       id="project-catalog-search"
                       type="search"
                       value={searchQuery}

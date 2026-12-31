@@ -1,5 +1,7 @@
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
+import { CatalogIntentProvider } from "./context/CatalogIntentContext";
+import { ViewportProvider } from "./context/ViewportContext";
 import SiteShell from "./components/layout/SiteShell";
 import stylesheet from "../src/styles/global.css?url";
 if (import.meta.env.DEV && typeof window !== "undefined") {
@@ -48,7 +50,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  return <SiteShell><Outlet /></SiteShell>;
+  return (
+    <ViewportProvider>
+      <CatalogIntentProvider>
+        <SiteShell>
+          <Outlet />
+        </SiteShell>
+      </CatalogIntentProvider>
+    </ViewportProvider>
+  );
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
