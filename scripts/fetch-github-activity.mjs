@@ -4,6 +4,33 @@ import { resolve } from "node:path";
 const USERNAME = process.env.GITHUB_USERNAME || "ryantr-statinops";
 const OUTPUT_PATH = resolve(process.cwd(), "app/data/github-activity.json");
 
+const CONTRIBUTION_LEVEL_MAP = {
+  NONE: 0,
+  FIRST_QUARTILE: 1,
+  SECOND_QUARTILE: 2,
+  THIRD_QUARTILE: 3,
+  FOURTH_QUARTILE: 4,
+};
+
+const CONTRIBUTIONS_GRAPHQL_QUERY = `
+  query ($login: String!) {
+    user(login: $login) {
+      contributionsCollection {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              contributionCount
+              date
+              contributionLevel
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
 function formatEvent(ev) {
   const repo = ev.repo?.name ?? `${USERNAME}/repository`;
   const repoUrl = `https://github.com/${repo}`;
@@ -63,29 +90,66 @@ function formatEvent(ev) {
   }
 }
 
-async function main() {
-  const apiHeaders = {
-    "User-Agent": "my-portfolio-sync",
-    Accept: "application/vnd.github+json",
-  };
-  if (process.env.GITHUB_TOKEN) {
-    apiHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+async function fetchContributionsViaGraphQL(apiHeaders) {
+  const res = await fetch("https://api.github.com/graphql", {
+    method: "POST",
+    headers: {
+      ...apiHeaders,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      query: CONTRIBUTIONS_GRAPHQL_QUERY,
+      variables: { login: USERNAME },
+    }),
+  });
+
+  if (!res.ok) {
+    throw new Error(`GraphQL request failed: ${res.status}`);
   }
 
-  const [contribRes, eventsRes] = await Promise.all([
-    fetch(`https://github.com/users/${USERNAME}/contributions`, {
-      headers: { "User-Agent": "my-portfolio-sync" },
-    }),
-    fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=8`, {
-      headers: apiHeaders,
-    }),
-  ]);
+  const json = await res.json();
+  if (Array.isArray(json.errors) && json.errors.length > 0) {
+    throw new Error(`GraphQL error: ${json.errors[0]?.message ?? "Unknown error"}`);
+  }
+
+  const calendar = json?.data?.user?.contributionsCollection?.contributionCalendar;
+  if (!calendar || !Array.isArray(calendar.weeks)) {
+    throw new Error("GraphQL response missing contributionCalendar");
+  }
+
+  const weeks = calendar.weeks
+    .map((week) =>
+      (week.contributionDays ?? [])
+        .map((day) => ({
+          date: day.date,
+          count: Number(day.contributionCount) || 0,
+          level: CONTRIBUTION_LEVEL_MAP[day.contributionLevel] ?? 0,
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date))
+    )
+    .filter((days) => days.length > 0);
+
+  if (weeks.length === 0) {
+    throw new Error("Parsed 0 weeks from GitHub GraphQL contributionCalendar");
+  }
+
+  const totalContributions =
+    typeof calendar.totalContributions === "number"
+      ? calendar.totalContributions
+      : weeks.flat().reduce((sum, day) => sum + day.count, 0);
+
+  return { totalContributions, weeks };
+}
+
+async function fetchContributionsViaHtml() {
+  const contribRes = await fetch(`https://github.com/users/${USERNAME}/contributions`, {
+    headers: { "User-Agent": "my-portfolio-sync" },
+  });
 
   if (!contribRes.ok) {
     throw new Error(`Failed to fetch contributions HTML: ${contribRes.status}`);
   }
   const html = await contribRes.text();
-  const events = eventsRes.ok ? await eventsRes.json() : [];
 
   const tooltipCounts = new Map();
   const tipRegex = /for="(contribution-day-component-[^"]+)"[^>]*>([^<]+)<\/tool-tip>/g;
@@ -115,11 +179,48 @@ async function main() {
     throw new Error("Parsed 0 weeks from GitHub contributions response");
   }
 
-  const allDays = weeks.flat().sort((a, b) => a.date.localeCompare(b.date));
+  const allDays = weeks.flat();
   const totalMatch = html.match(/([\d,]+)\s+contributions?\s+in\s+the\s+last\s+year/i);
   const totalContributions = totalMatch
     ? Number(totalMatch[1].replace(/,/g, ""))
     : allDays.reduce((sum, day) => sum + day.count, 0);
+
+  return { totalContributions, weeks };
+}
+
+async function fetchContributions(apiHeaders) {
+  if (process.env.GITHUB_TOKEN) {
+    try {
+      return await fetchContributionsViaGraphQL(apiHeaders);
+    } catch (error) {
+      console.warn(
+        `GraphQL contributions fetch failed, falling back to HTML scraping: ${
+          error instanceof Error ? error.message : String(error)
+        }`
+      );
+    }
+  }
+  return fetchContributionsViaHtml();
+}
+
+async function main() {
+  const apiHeaders = {
+    "User-Agent": "my-portfolio-sync",
+    Accept: "application/vnd.github+json",
+  };
+  if (process.env.GITHUB_TOKEN) {
+    apiHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
+  const [{ totalContributions, weeks }, eventsRes] = await Promise.all([
+    fetchContributions(apiHeaders),
+    fetch(`https://api.github.com/users/${USERNAME}/events/public?per_page=8`, {
+      headers: apiHeaders,
+    }),
+  ]);
+
+  const events = eventsRes.ok ? await eventsRes.json() : [];
+  const allDays = weeks.flat().sort((a, b) => a.date.localeCompare(b.date));
   const activeDays = allDays.filter((day) => day.count > 0).length;
 
   let currentStreak = 0;
