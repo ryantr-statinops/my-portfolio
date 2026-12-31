@@ -15,7 +15,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
       <nav aria-label="Primary" className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-3.5">
         <Link
           to="/"
-          className="inline-flex items-center font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70"
+          className="inline-flex items-center font-serif text-2xl font-semibold uppercase tracking-[0.14em] text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           aria-label="Ryan Tran — Home"
         >
           RT
@@ -27,7 +27,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#projects"
               data-nav-section="projects"
               onClick={(e) => onNavigateToSection?.(e, "projects")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Projects
             </Link>
@@ -35,7 +35,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#about-me"
               data-nav-section="about-me"
               onClick={(e) => onNavigateToSection?.(e, "about-me")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Experience
             </Link>
@@ -43,7 +43,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
               to="/#connect"
               data-nav-section="connect"
               onClick={(e) => onNavigateToSection?.(e, "connect")}
-              className="transition-colors hover:text-foreground"
+              className="transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Contact
             </Link>
@@ -55,7 +55,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
             type="button"
             aria-label="Search catalog"
             title="Search catalog"
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
             onClick={() => {
               const expandBtn = document.querySelector<HTMLButtonElement>(
                 'button[aria-controls="all-projects-explorer"][aria-expanded="false"]',
@@ -88,7 +88,7 @@ export default function DesktopNavbar({ onNavigateToSection }: Props) {
 
           <ThemeToggle
             id="navbar-theme-toggle"
-            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95"
+            className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none"
           />
         </div>
       </nav>

@@ -46,7 +46,7 @@ export default function MobileActivitySection() {
             href={githubSnapshot.profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-all active:scale-95"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/60 px-3 py-1 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted transition-all active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>@{githubSnapshot.username}</span>
             <span aria-hidden="true">↗</span>
@@ -98,7 +98,7 @@ export default function MobileActivitySection() {
                         role="gridcell"
                         aria-label={`${day.count} contributions on ${day.date}`}
                         onClick={() => setSelectedDay(day)}
-                        className={`h-4 w-4 rounded-[2px] touch-manipulation transition-transform duration-150 cursor-pointer ${
+                        className={`h-4 w-4 rounded-[2px] touch-manipulation transition-transform duration-150 motion-reduce:transition-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                           levelClasses[day.level]
                         } ${isSelected ? "ring-1 ring-foreground ring-offset-1 ring-offset-background scale-110" : ""}`}
                       />
@@ -143,7 +143,7 @@ export default function MobileActivitySection() {
                     href={ev.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-11 items-center justify-between gap-3 py-3 transition-transform active:scale-[0.99]"
+                    className="flex min-h-11 items-center justify-between gap-3 py-3 transition-transform active:scale-[0.99] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-center gap-2">

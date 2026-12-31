@@ -33,7 +33,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}
-            className="inline-flex min-h-11 items-center font-serif text-lg font-semibold uppercase tracking-[0.12em] text-foreground transition-opacity hover:opacity-70"
+            className="inline-flex min-h-11 items-center font-serif text-lg font-semibold uppercase tracking-[0.12em] text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             aria-label="Ryan Tran — Home"
           >
             RT
@@ -43,21 +43,21 @@ export default function MobileShell({ children }: { children: ReactNode }) {
             <Link
               to="/#projects"
               onClick={(e) => navigateToHomeSection(e, "projects")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Projects
             </Link>
             <Link
               to="/#about-me"
               onClick={(e) => navigateToHomeSection(e, "about-me")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               About
             </Link>
             <Link
               to="/#connect"
               onClick={(e) => navigateToHomeSection(e, "connect")}
-              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Connect
             </Link>
@@ -83,7 +83,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
                   document.getElementById("project-catalog-search")?.focus({ preventScroll: true });
                 }, 260);
               }}
-              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <circle cx="11" cy="11" r="8" />
@@ -93,7 +93,7 @@ export default function MobileShell({ children }: { children: ReactNode }) {
 
             <ThemeToggle
               id="navbar-theme-toggle"
-              className="flex !min-h-0 h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95"
+              className="flex !min-h-0 h-11 w-11 cursor-pointer items-center justify-center rounded-sm border border-border bg-background text-foreground transition-transform active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             />
           </div>
         </nav>

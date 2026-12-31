@@ -17,12 +17,15 @@ export default function DesktopHero() {
             <img
               src={avatarUrl}
               alt="Ryan Tran"
-              className="h-20 w-20 rounded-full border border-border/80 object-cover shadow-sm transition-transform hover:scale-105"
+              width={80}
+              height={80}
+              className="h-20 w-20 rounded-full border border-border/80 object-cover shadow-sm transition-transform hover:scale-105 motion-reduce:transition-none"
             />
             <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h2 className="font-serif text-2xl font-semibold tracking-tight text-foreground">Ryan Tran</h2>
+                <p className="font-serif text-2xl font-semibold tracking-tight text-foreground">Ryan Tran</p>
                 <svg
+                  role="img"
                   aria-label="Verified"
                   className="h-4 w-4 text-accent fill-accent shrink-0"
                   viewBox="0 0 24 24"
@@ -33,13 +36,13 @@ export default function DesktopHero() {
               <p className="text-[13px] uppercase tracking-[0.14em] text-muted font-medium mt-0.5">
                 Quantitative Research - Financial Engineering
               </p>
-              <div className="mt-2 flex items-center gap-3 text-muted">
+              <div className="mt-1 -ml-2.5 flex items-center gap-1 text-muted">
                 <a
                   href="https://github.com/ryantr-statinops"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex items-center justify-center rounded-sm transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
@@ -51,7 +54,7 @@ export default function DesktopHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex items-center justify-center rounded-sm transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
@@ -62,7 +65,7 @@ export default function DesktopHero() {
                 <a
                   href="mailto:trankhang2856@gmail.com"
                   aria-label="Email"
-                  className="inline-flex items-center justify-center rounded-sm transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -85,13 +88,13 @@ export default function DesktopHero() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               to="/#projects"
-              className="inline-flex min-h-10 items-center justify-center rounded-sm bg-foreground px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-foreground/85"
+              className="inline-flex min-h-10 items-center justify-center rounded-sm bg-foreground px-6 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-background transition-colors hover:bg-foreground/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               VIEW PROJECTS
             </Link>
             <Link
               to="/#connect"
-              className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border bg-background/80 px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground hover:bg-surface"
+              className="inline-flex min-h-10 items-center justify-center rounded-sm border border-border bg-background/80 px-5 font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-foreground transition-colors hover:border-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               GET IN TOUCH →
             </Link>

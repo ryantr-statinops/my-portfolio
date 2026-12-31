@@ -43,10 +43,10 @@ export default function DesktopAboutMe() {
       <div className="w-full space-y-12">
         <article data-about-contact className="info-box p-5 space-y-3">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-accent animate-pulse motion-reduce:animate-none" />
             <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-foreground font-semibold">Active Status</span>
           </div>
-          <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Open to work</h3>
+          <p className="font-serif text-2xl font-medium tracking-tight text-foreground">Open to work</p>
           <p className="text-[15px] text-muted leading-relaxed">
             Open to internship and entry-level opportunities in quantitative research, backend engineering, and applied AI.
           </p>
@@ -57,7 +57,7 @@ export default function DesktopAboutMe() {
                   href={contact.href}
                   target={contact.external ? "_blank" : undefined}
                   rel={contact.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-foreground transition-colors"
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted hover:text-foreground hover:border-foreground transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="break-all">{contact.label}</span>
                   {contact.external && (
@@ -171,11 +171,13 @@ export default function DesktopAboutMe() {
                       onFocus={() => {
                         if (isPrimary) activateHover(area.title);
                       }}
-                      onBlur={() => {
-                        if (isPrimary) setHoveredFocus(null);
+                      onBlur={(e) => {
+                        if (isPrimary && !e.currentTarget.parentElement?.contains(e.relatedTarget)) {
+                          setHoveredFocus(null);
+                        }
                       }}
                       onClick={() => handleTogglePin(area.title)}
-                      className={`inline-flex shrink-0 min-h-11 items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] select-none cursor-pointer ${
+                      className={`inline-flex shrink-0 min-h-11 items-center gap-2 rounded-sm border px-4 py-2.5 text-left transition-all duration-[260ms] motion-reduce:transition-none select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                         isActive
                           ? "border-foreground bg-foreground text-background"
                           : "border-border bg-background/80 text-foreground hover:border-foreground hover:bg-surface"
@@ -189,7 +191,7 @@ export default function DesktopAboutMe() {
                         strokeWidth="2.2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className={`h-3 w-3 shrink-0 transition-transform duration-[260ms] ${isActive ? "rotate-90" : ""}`}
+                        className={`h-3 w-3 shrink-0 transition-transform duration-[260ms] motion-reduce:transition-none ${isActive ? "rotate-90" : ""}`}
                       >
                         <path d="M9 6l6 6-6 6" />
                       </svg>
@@ -218,7 +220,7 @@ export default function DesktopAboutMe() {
                   setLastFocusTitle(null);
                 }
               }}
-              className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+              className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out motion-reduce:transition-none ${
                 isDrawerOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
               }`}
             >
@@ -256,7 +258,7 @@ export default function DesktopAboutMe() {
                           type="button"
                           onClick={() => setPinnedFocus(null)}
                           aria-label={`Close ${displayedFocus.title} details`}
-                          className="shrink-0 inline-flex min-h-9 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer"
+                          className="shrink-0 inline-flex min-h-9 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted hover:border-foreground hover:text-foreground transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                           Close
                         </button>

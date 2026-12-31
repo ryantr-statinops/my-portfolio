@@ -22,7 +22,7 @@ export default function MobileAboutSection() {
       <div className="space-y-10 reveal">
         <article data-about-contact className="info-box p-4 space-y-2.5">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full bg-accent animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-accent animate-pulse motion-reduce:animate-none" />
             <span className="font-sans text-[11px] uppercase tracking-[0.16em] text-foreground font-semibold">
               Active Status
             </span>
@@ -38,7 +38,7 @@ export default function MobileAboutSection() {
                   href={contact.href}
                   target={contact.external ? "_blank" : undefined}
                   rel={contact.external ? "noopener noreferrer" : undefined}
-                  className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted transition-all hover:text-foreground active:scale-[0.98]"
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-border bg-surface/50 px-3.5 py-1.5 text-xs text-muted transition-all hover:text-foreground active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="break-all">{contact.label}</span>
                   {contact.external && (
@@ -130,7 +130,7 @@ export default function MobileAboutSection() {
                   data-focus-card
                   aria-expanded={isActive}
                   onClick={() => toggleFocus(area.title)}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-sm border px-3.5 py-2 text-left transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-sm border px-3.5 py-2 text-left transition-all duration-200 active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer ${
                     isActive
                       ? "border-foreground bg-foreground text-background"
                       : "border-border bg-background/80 text-foreground"
@@ -144,7 +144,7 @@ export default function MobileAboutSection() {
                     strokeWidth="2.2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    className={`h-3 w-3 shrink-0 transition-transform duration-200 ${isActive ? "rotate-90" : ""}`}
+                    className={`h-3 w-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${isActive ? "rotate-90" : ""}`}
                   >
                     <path d="M9 6l6 6-6 6" />
                   </svg>
@@ -163,7 +163,7 @@ export default function MobileAboutSection() {
                 setLastFocusTitle(null);
               }
             }}
-            className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out ${
+            className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out motion-reduce:transition-none ${
               isDrawerOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
             }`}
           >
@@ -184,7 +184,7 @@ export default function MobileAboutSection() {
                       type="button"
                       onClick={() => setSelectedFocusTitle(null)}
                       aria-label={`Close ${displayedFocus.title} details`}
-                      className="shrink-0 inline-flex min-h-11 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted active:scale-95 cursor-pointer"
+                      className="shrink-0 inline-flex min-h-11 items-center rounded-sm border border-border px-3 font-sans text-[11px] uppercase tracking-wider text-muted active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                     >
                       Close
                     </button>

@@ -68,7 +68,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                       type="button"
                       aria-expanded={isOpen}
                       onClick={() => setOpenFeaturedId((prev) => (prev === project.id ? null : project.id))}
-                      className="w-full min-h-12 flex items-center justify-between gap-3 py-3.5 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                      className="w-full min-h-12 flex items-center justify-between gap-3 py-3.5 text-left transition-transform active:scale-[0.99] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                     >
                       <h4 className="min-w-0 font-serif text-xl font-medium tracking-tight text-foreground">
                         {project.title}
@@ -81,7 +81,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                         strokeWidth="2"
                         strokeLinecap="round"
                         strokeLinejoin="round"
-                        className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform duration-300 ${
+                        className={`h-3.5 w-3.5 shrink-0 text-muted transition-transform duration-300 motion-reduce:transition-none ${
                           isOpen ? "rotate-90 text-foreground" : ""
                         }`}
                       >
@@ -91,7 +91,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
 
                     <div
                       aria-hidden={!isOpen}
-                      className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out ${
+                      className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out motion-reduce:transition-none ${
                         isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
                       }`}
                     >
@@ -109,7 +109,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                               target="_blank"
                               rel="noopener noreferrer"
                               tabIndex={isOpen ? 0 : -1}
-                              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-transform active:scale-95"
+                              className="inline-flex min-h-11 items-center gap-1.5 rounded-sm bg-foreground px-3.5 py-1 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-transform active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                             >
                               View repository <span aria-hidden="true">↗</span>
                               <span className="sr-only"> (opens in a new tab)</span>
@@ -158,7 +158,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                 aria-expanded={isExpanded}
                 aria-controls="all-projects-explorer"
                 onClick={() => setIsExpanded((prev) => !prev)}
-                className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-all active:scale-95 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-2 rounded-sm border border-border bg-background px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-foreground transition-all active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
               >
                 <span>{isExpanded ? "Collapse Archive" : `View All Projects (${projects.length})`}</span>
                 <svg
@@ -171,7 +171,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className={`transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}
+                  className={`transition-transform duration-300 motion-reduce:transition-none ${isExpanded ? "rotate-180" : ""}`}
                   aria-hidden="true"
                 >
                   <path d="m6 9 6 6 6-6" />
@@ -185,7 +185,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
               id="all-projects-explorer"
               aria-hidden={!isExpanded}
               inert={!isExpanded}
-              className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out ${
+              className={`grid transition-[grid-template-rows,opacity] duration-[400ms] ease-out motion-reduce:transition-none ${
                 isExpanded ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
               }`}
             >
@@ -201,7 +201,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Filter by title, tech stack, or keyword..."
-                      className="min-h-11 w-full rounded-sm border border-border bg-background px-3.5 py-2 text-base text-foreground placeholder:text-muted focus:border-foreground focus:outline-none"
+                      className="min-h-11 w-full rounded-sm border border-border bg-background px-3.5 py-2 text-base text-foreground placeholder:text-muted focus:border-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     />
                   </div>
 
@@ -217,7 +217,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                         data-project-category={id}
                         aria-pressed={category === id}
                         onClick={() => selectCategory(id)}
-                        className={`shrink-0 whitespace-nowrap min-h-11 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                        className={`shrink-0 whitespace-nowrap min-h-11 pb-2.5 -mb-px border-b-2 text-left font-sans text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                           category === id
                             ? "border-foreground text-foreground font-semibold"
                             : "border-transparent text-muted font-medium"
@@ -249,7 +249,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                               aria-pressed={isSelected}
                               aria-expanded={isSelected}
                               onClick={() => selectProject(project.id)}
-                              className="w-full min-h-12 flex items-center justify-between gap-3 px-4 py-3 text-left transition-transform active:scale-[0.99] cursor-pointer"
+                              className="w-full min-h-12 flex items-center justify-between gap-3 px-4 py-3 text-left transition-transform active:scale-[0.99] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary cursor-pointer"
                             >
                               <div className="min-w-0 space-y-0.5">
                                 <span data-project-title className="block font-serif text-xl font-medium text-foreground">
@@ -264,7 +264,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
 
                             <div
                               aria-hidden={!isSelected}
-                              className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out ${
+                              className={`grid transition-[grid-template-rows,opacity] duration-[360ms] ease-out motion-reduce:transition-none ${
                                 isSelected ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
                               }`}
                             >
@@ -294,7 +294,7 @@ export default function MobileProjectsSection({ projects, defaultExpanded = fals
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       tabIndex={isSelected ? 0 : -1}
-                                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-sm bg-foreground px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-transform active:scale-[0.98]"
+                                      className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-sm bg-foreground px-4 py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-background transition-transform active:scale-[0.98] motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                                     >
                                       View repository <span aria-hidden="true">↗</span>
                                       <span className="sr-only"> (opens in a new tab)</span>
