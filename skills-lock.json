@@ -14,6 +14,13 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "react-router": {
+      "commit": "30e51948fba1cbb78ea9f0744b2b439b046e8707",
+      "computedHash": "06bbe1a320650078d6ad064c38ebe71589bde0775fe2d4417c38929a198c4d60",
+      "skillPath": ".agents/skills/react-router/SKILL.md",
+      "source": "remix-run/react-router",
+      "sourceType": "github"
+    },
     "system-design": {
       "commit": "cb46751d664d186b3137c5401e196e177b1401f1",
       "computedHash": "7a0bc94d67430c4551f4d73649d50ca279f689bce23606720b548b52f52bbd0b",
