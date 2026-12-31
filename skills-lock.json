@@ -13,6 +13,13 @@
       "skillPath": "skills/engineering/improve-codebase-architecture/SKILL.md",
       "source": "mattpocock/skills",
       "sourceType": "github"
+    },
+    "system-design": {
+      "commit": "cb46751d664d186b3137c5401e196e177b1401f1",
+      "computedHash": "7a0bc94d67430c4551f4d73649d50ca279f689bce23606720b548b52f52bbd0b",
+      "skillPath": "system-design/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
     }
   },
   "version": 2
