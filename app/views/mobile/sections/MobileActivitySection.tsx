@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { ContributionDay } from "../../../data/github-activity-schema";
-import { githubSnapshot, recentWeeks, useGitHubEvents } from "../../../hooks/useGitHubEvents";
+import { formatRelativeDate, githubSnapshot, recentWeeks, useGitHubEvents, useHydrated } from "../../../hooks/useGitHubEvents";
 
 const levelClasses: Record<ContributionDay["level"], string> = {
   0: "bg-surface border border-border/60",
@@ -10,16 +10,6 @@ const levelClasses: Record<ContributionDay["level"], string> = {
   4: "bg-foreground",
 };
 
-function formatRelativeDate(isoDate: string): string {
-  const timestamp = Date.parse(isoDate);
-  if (Number.isNaN(timestamp)) return isoDate;
-  const diffDays = Math.floor((Date.now() - timestamp) / (1000 * 60 * 60 * 24));
-  if (diffDays <= 0) return "Today";
-  if (diffDays === 1) return "1d ago";
-  if (diffDays < 30) return `${diffDays}d ago`;
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(timestamp));
-}
-
 /**
  * Mobile GitHub Activity section (< 768px): metrics, horizontal-scroll heatmap, and feed.
  */
@@ -27,6 +17,7 @@ export default function MobileActivitySection() {
   const heatmapScrollRef = useRef<HTMLDivElement>(null);
   const [selectedDay, setSelectedDay] = useState<ContributionDay | null>(null);
   const recentEvents = useGitHubEvents();
+  const isHydrated = useHydrated();
 
   useEffect(() => {
     const el = heatmapScrollRef.current;
@@ -155,7 +146,7 @@ export default function MobileActivitySection() {
                       <p className="text-xs text-muted truncate">{ev.summary}</p>
                     </div>
                     <span className="shrink-0 font-sans text-xs text-muted">
-                      {formatRelativeDate(ev.createdAt)} ↗
+                      {formatRelativeDate(ev.createdAt, isHydrated)} ↗
                     </span>
                   </a>
                 </li>

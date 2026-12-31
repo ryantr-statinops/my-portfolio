@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { aboutContacts, experiences, focusAreas, organizations } from "../../../data/about";
+import { aboutContacts, education, experiences, focusAreas, organizations } from "../../../data/about";
 
 /**
  * Mobile About section (< 768px): full-scroll profile with smooth animated Current Focus drawer.
@@ -83,13 +83,13 @@ export default function MobileAboutSection() {
         <div className="space-y-3">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Education</h3>
-            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Undergraduate</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{education.level}</span>
           </div>
           <div className="space-y-1 text-sm border-l-2 border-border pl-3.5">
-            <div className="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">2024 - 2028</div>
-            <h4 className="text-sm font-semibold text-foreground">BSc in Statistics</h4>
+            <div className="font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{education.period}</div>
+            <h4 className="text-sm font-semibold text-foreground">{education.degree}</h4>
             <p className="text-xs text-muted">
-              Ton Duc Thang University<br />Faculty of Mathematics &amp; Statistics · 2024 - 2028
+              {education.institution}<br />{education.faculty} · {education.period}
             </p>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import rawSnapshot from "../data/github-activity.json";
 import {
   githubActivitySchema,
@@ -13,6 +13,35 @@ export const recentWeeks = githubSnapshot.weeks.slice(-30);
 const EVENTS_CACHE_KEY = "gh_recent_events_v1";
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
+const emptySubscribe = () => () => {};
+
+/**
+ * Returns `false` during SSR/prerender and the initial hydration pass, then `true` on client.
+ */
+export function useHydrated(): boolean {
+  return useSyncExternalStore(emptySubscribe, () => true, () => false);
+}
+
+/**
+ * Formats an ISO timestamp deterministically during initial render and as a relative
+ * label once hydrated on the client.
+ */
+export function formatRelativeDate(isoDate: string, isHydrated: boolean): string {
+  const timestamp = Date.parse(isoDate);
+  if (Number.isNaN(timestamp)) return isoDate;
+  if (!isHydrated) {
+    return new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(timestamp));
+  }
+  const diffDays = Math.floor((Date.now() - timestamp) / (1000 * 60 * 60 * 24));
+  if (diffDays <= 0) return "Today";
+  if (diffDays === 1) return "1d ago";
+  if (diffDays < 30) return `${diffDays}d ago`;
+  return new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" }).format(new Date(timestamp));
+}
 /**
  * Fetches recent public GitHub events with sessionStorage caching, falling back to static snapshot.
  */

@@ -105,7 +105,7 @@ export default function DesktopProjectHub({ projects, defaultExpanded = false }:
 
   useEffect(() => {
     const ul = listInnerRef.current;
-    if (!ul) {
+    if (!isExpanded || !ul) {
       setIndicatorStyle((prev) => (prev.visible ? { ...prev, visible: false } : prev));
       return;
     }

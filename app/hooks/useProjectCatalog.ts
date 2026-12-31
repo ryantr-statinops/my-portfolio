@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { projectsForCategory, resolveSelectedProject, type ProjectCategory } from "../data/project-hub";
 import type { ProjectOverview } from "../data/project-schema";
 
@@ -15,20 +15,28 @@ export function useProjectCatalog(projects: readonly ProjectOverview[], defaultE
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hasSwitchedProject, setHasSwitchedProject] = useState(false);
 
-  const categoryProjects = projectsForCategory(projects, category);
-  const normalizedQuery = searchQuery.trim().toLowerCase();
-  const visible = normalizedQuery
-    ? categoryProjects.filter(
-        (p) =>
-          p.title.toLowerCase().includes(normalizedQuery) ||
-          p.description.toLowerCase().includes(normalizedQuery) ||
-          p.stack.some((tech) => tech.toLowerCase().includes(normalizedQuery)),
-      )
-    : categoryProjects;
+  const categoryProjects = useMemo(
+    () => projectsForCategory(projects, category),
+    [projects, category],
+  );
+  const visible = useMemo(() => {
+    const normalizedQuery = searchQuery.trim().toLowerCase();
+    if (!normalizedQuery) return categoryProjects;
+    return categoryProjects.filter(
+      (p) =>
+        p.title.toLowerCase().includes(normalizedQuery) ||
+        p.description.toLowerCase().includes(normalizedQuery) ||
+        p.stack.some((tech) => tech.toLowerCase().includes(normalizedQuery)),
+    );
+  }, [categoryProjects, searchQuery]);
 
   const selected = resolveSelectedProject(visible, selectedId);
-  const featuredProjects = FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(
-    (p): p is ProjectOverview => Boolean(p),
+  const featuredProjects = useMemo(
+    () =>
+      FEATURED_IDS.map((id) => projects.find((p) => p.id === id)).filter(
+        (p): p is ProjectOverview => Boolean(p),
+      ),
+    [projects],
   );
 
   useEffect(() => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { aboutContacts, experiences, focusAreas, organizations } from "../../../data/about";
+import { aboutContacts, education, experiences, focusAreas, organizations } from "../../../data/about";
 
 /**
  * Desktop AboutMe section: timeline layout + horizontal marquee for Current Focus.
@@ -104,14 +104,14 @@ export default function DesktopAboutMe() {
         <div className="space-y-4">
           <div className="flex items-baseline justify-between gap-4">
             <h3 className="font-serif text-2xl font-medium tracking-tight text-foreground">Education</h3>
-            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">Undergraduate</span>
+            <span className="font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{education.level}</span>
           </div>
           <div className="flex flex-row items-baseline gap-6 text-sm">
-            <div className="w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">2024 - 2028</div>
+            <div className="w-36 shrink-0 font-sans text-[11px] font-medium uppercase tracking-[0.1em] text-muted">{education.period}</div>
             <div className="min-w-0 flex-1 space-y-1">
-              <h4 className="text-sm font-semibold text-foreground">BSc in Statistics</h4>
+              <h4 className="text-sm font-semibold text-foreground">{education.degree}</h4>
               <p className="text-xs text-muted">
-                Ton Duc Thang University<br />Faculty of Mathematics &amp; Statistics · 2024 - 2028
+                {education.institution}<br />{education.faculty} · {education.period}
               </p>
             </div>
           </div>

@@ -1,13 +1,8 @@
+import { contacts } from "../../data/about";
+
 type Props = {
   transparentBackground?: boolean;
 };
-
-const contacts = [
-  { label: "Email", value: "trankhang2856@gmail.com", href: "mailto:trankhang2856@gmail.com", external: false },
-  { label: "LinkedIn", value: "Connect on LinkedIn", href: "https://www.linkedin.com/in/ryan-tr/", external: true },
-  { label: "GitHub", value: "ryantr-statinops", href: "https://github.com/ryantr-statinops", external: true },
-  { label: "Phone", value: "0987 357 707", href: "tel:+84987357707", external: false },
-];
 
 export default function Footer({ transparentBackground = false }: Props) {
   const background = transparentBackground ? "bg-transparent" : "bg-background";
