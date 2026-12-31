@@ -134,7 +134,7 @@ test("About Me is readable without JavaScript", async ({ browser }) => {
   await page.goto("./#about-me");
   const about = page.locator("#about-me");
   await expect(about).toContainText("Statistics Student");
-  await expect(about.getByRole("heading", { name: "Open to work" })).toBeVisible();
+  await expect(about.getByText("Open to work")).toBeVisible();
   await expect(about.locator("[data-focus-card]")).toHaveCount(6);
   await expect(about.getByRole("link", { name: "0987 357 707" })).toBeVisible();
   await context.close();

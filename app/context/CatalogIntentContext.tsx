@@ -49,9 +49,9 @@ export function useCatalogSearchEffect(
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       projectsSection.scrollIntoView({ behavior: reduced ? "instant" : "smooth" });
     }
-    const frame = window.requestAnimationFrame(() => {
+    const timer = window.setTimeout(() => {
       inputRef.current?.focus({ preventScroll: true });
-    });
-    return () => window.cancelAnimationFrame(frame);
+    }, 150);
+    return () => window.clearTimeout(timer);
   }, [searchNonce, setIsExpanded, inputRef]);
 }
