@@ -7,6 +7,13 @@
       "source": "wshobson/agents",
       "sourceType": "github"
     },
+    "frontend-design": {
+      "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
     "improve-codebase-architecture": {
       "commit": "558baad362af1352fb24c7998d758ba15ed8d581",
       "computedHash": "a29257203a34853650b57382c47021713d7124401f57e8c7c7e5347a0fbd9455",
