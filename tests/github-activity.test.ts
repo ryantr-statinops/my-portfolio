@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import GitHubActivity from "../app/components/sections/GitHubActivity";
+import DesktopGitHubActivity from "../app/views/desktop/sections/DesktopGitHubActivity";
 import rawSnapshot from "../app/data/github-activity.json";
 import { githubActivitySchema } from "../app/data/github-activity-schema";
 
@@ -15,7 +15,7 @@ describe("GitHub activity snapshot", () => {
   });
 
   it("prerenders GitHub Activity section with heatmap and recent events", () => {
-    const html = renderToStaticMarkup(createElement(GitHubActivity));
+    const html = renderToStaticMarkup(createElement(DesktopGitHubActivity));
     expect(html).toContain('aria-labelledby="activity-title"');
     expect(html).toContain("GitHub Activity");
     expect(html).toContain("@ryantr-statinops");
