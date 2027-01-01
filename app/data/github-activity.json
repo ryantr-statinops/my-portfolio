@@ -1,7 +1,7 @@
 {
   "username": "ryantr-statinops",
   "profileUrl": "https://github.com/ryantr-statinops",
-  "updatedAt": "2026-12-31T20:57:05.369Z",
+  "updatedAt": "2027-01-01T02:46:57.226Z",
   "totalContributions": 7605,
   "activeDays": 231,
   "currentStreak": 92,
@@ -1955,10 +1955,42 @@
         "date": "2026-12-31",
         "count": 27,
         "level": 1
+      },
+      {
+        "date": "2027-01-01",
+        "count": 0,
+        "level": 0
       }
     ]
   ],
   "recentEvents": [
+    {
+      "id": "31976163543",
+      "type": "CreateEvent",
+      "actionLabel": "Create",
+      "repo": "ryantr-statinops/my-portfolio",
+      "repoUrl": "https://github.com/ryantr-statinops/my-portfolio",
+      "summary": "Created branch feat/mobile-full-scroll",
+      "createdAt": "2026-12-30T14:04:14Z"
+    },
+    {
+      "id": "31975173588",
+      "type": "PushEvent",
+      "actionLabel": "Push",
+      "repo": "ryantr-statinops/ScrawlNews",
+      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
+      "summary": "Pushed to main",
+      "createdAt": "2026-12-30T13:57:51Z"
+    },
+    {
+      "id": "31970724829",
+      "type": "PushEvent",
+      "actionLabel": "Push",
+      "repo": "ryantr-statinops/ScrawlNews",
+      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
+      "summary": "Pushed to phase-1/stabilize-ci-extraction-telegram",
+      "createdAt": "2026-12-30T13:28:39Z"
+    },
     {
       "id": "31930783521",
       "type": "DeleteEvent",
@@ -1976,33 +2008,6 @@
       "repoUrl": "https://github.com/ryantr-statinops/tensorialpha-platform",
       "summary": "Pushed to main",
       "createdAt": "2026-12-30T14:13:16Z"
-    },
-    {
-      "id": "31925912151",
-      "type": "CreateEvent",
-      "actionLabel": "Create",
-      "repo": "ryantr-statinops/ScrawlNews",
-      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
-      "summary": "Created branch phase-2/ops-cleanup-and-cli-prune",
-      "createdAt": "2026-12-30T13:50:50Z"
-    },
-    {
-      "id": "31915436401",
-      "type": "CreateEvent",
-      "actionLabel": "Create",
-      "repo": "ryantr-statinops/ScrawlNews",
-      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
-      "summary": "Created branch phase-1/stabilize-ci-extraction-telegram",
-      "createdAt": "2026-12-30T13:25:32Z"
-    },
-    {
-      "id": "31901916824",
-      "type": "CreateEvent",
-      "actionLabel": "Create",
-      "repo": "ryantr-statinops/ScrawlNews",
-      "repoUrl": "https://github.com/ryantr-statinops/ScrawlNews",
-      "summary": "Created branch phase-4/news-intelligence",
-      "createdAt": "2026-12-30T14:34:32Z"
     }
   ]
 }
